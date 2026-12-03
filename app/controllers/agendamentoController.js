@@ -21,27 +21,31 @@ export default class AgendamentoController {
         }
 
         try {
-            //data escolhida pelo usuario, (chega em formato de string e transforma em uma objeto Date)
-            const dataEscolhida = new Date(req.body.data)
+            //verificando se o usuario enviou a data
+            if(!req.body.data){
+                req.flash('message', 'escolha uma data para o seu agendamento')
+                return res.redirect('/')
+            }
             //transformando string em number
             const dataUser = req.body.data.split('-').map(Number)
+            //data escolhida pelo usuario, 
+            const dataEscolhida = new Date(dataUser[0], dataUser[1] - 1, dataUser[2])
+
+            //comparando dia, mes e ano que o usuario escolheu com dia, mes e ano que o js interpretou
+            if(dataEscolhida.getFullYear() != dataUser[0] || dataEscolhida.getMonth() + 1 != dataUser[1] || dataEscolhida.getDate() != dataUser[2]){
+                req.flash('message', 'Erro interno tente novamente')
+                return res.redirect('/')
+            }
 
             //data de hoje com horario
             const data = new Date()
             //reescrevendo a data de hoje mas sem horario
             const dataHoje = new Date(data.getFullYear(), data.getMonth(), data.getDate())
-
-            if(!dataEscolhida){
-                req.flash('message', 'Escolha uma data para o seu agendamento')
-                return res.redirect('/')
-            } else if (Number.isNaN(dataEscolhida.getTime())){
-                req.flash('message', 'Escolha uma data valida para seu agendamento')
-                return res.redirect('/')
-            }else if(dataEscolhida < dataHoje){
+            //verificando se a data escolhida esta no passado
+            if(dataEscolhida < dataHoje){
                 req.flash('message', 'Não é possivel escolher data anterior a de hoje')
                 return res.redirect('/')
             }
-
 
             //pedir para o fronte enviar um array de Ids
             //pegando o array de ids dos serviços que o usuario escolheu
