@@ -61,6 +61,8 @@ body::before {
     -webkit-backdrop-filter: var(--blur) saturate(180%);
     border-radius: 28px;
     padding: 44px 52px;
+    margin-top: 90px;
+    margin-bottom: 70px;
     width: 580px;
     max-width: 93vw;
     display: flex;
@@ -1021,4 +1023,17 @@ footer {
 .btn-concluir:hover {
     background: linear-gradient(135deg, rgba(138, 158, 58, 0.85), rgba(201, 168, 76, 0.65));
     transform: translateY(-2px);
+}
+
+/* ===== IMAGEM DENTRO DOS FORMULÁRIOS (editar serviço) ===== */
+.form img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 12px;
 }
