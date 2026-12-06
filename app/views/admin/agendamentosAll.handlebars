@@ -8,7 +8,7 @@
             <div class="agendamento-card">
                 <div class="agendamento-card-header">
                     <h2>Agendamento #{{this.id}}</h2>
-                    <span class="status-badge">{{this.status}}</span>
+                    <span class="status-badge {{#if this.concluido}}status-concluido{{else}}status-pendente{{/if}}">{{this.status}}</span>
                 </div>
 
                 <div class="agendamento-info">
@@ -26,6 +26,13 @@
                         </div>
                     {{/each}}
                 {{/if}}
+
+                {{#unless this.concluido}}
+                    <form action="/concluir-agendamento" method="post" class="concluir-form">
+                        <input type="hidden" name="id" value="{{this.id}}">
+                        <button type="submit" class="btn-concluir">Marcar como concluído</button>
+                    </form>
+                {{/unless}}
             </div>
             {{/each}}
         {{else}}

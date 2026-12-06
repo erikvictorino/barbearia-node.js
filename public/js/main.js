@@ -84,8 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
             botaoDia.textContent = String(dia)
             botaoDia.setAttribute('data-value', valorData)
 
-            const passado = dataDoDia < hoje
-            if (passado) {
+                       const passado = dataDoDia < hoje
+            const domingo = dataDoDia.getDay() === 0 // barbearia fechada aos domingos
+            if (passado || domingo) {
                 botaoDia.classList.add('disabled')
                 botaoDia.disabled = true
             }
