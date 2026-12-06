@@ -323,9 +323,11 @@ footer {
         display: flex;
     }
 
-    header {
+        header {
         padding: 12px 20px;
+        min-height: 56px;
         justify-content: flex-start;
+    
     }
 
     header nav {
