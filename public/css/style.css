@@ -27,6 +27,10 @@
     --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html {
+    background-color: #0a0804;
+}
+
 body {
     font-family: var(--font-body);
     min-height: 100vh;
@@ -36,25 +40,32 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-image: url('/imeg/fundo.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     position: relative;
 }
 
+/* Vídeo de fundo (fica atrás de tudo) */
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+    background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat;
+}
+
+/* Camada escura por cima do vídeo */
 body::before {
     content: '';
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.52);
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
 }
 
 /* ===== GLASS CARD ===== */
-
-
 .form {
     position: relative;
     z-index: 1;
