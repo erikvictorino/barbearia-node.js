@@ -1,6 +1,5 @@
 import { DataTypes } from "sequelize";
 import db from '../../config/database.js'
-import Cliente from './Cliente.js'
 
 const resetPass = db.define('resetPassToken', {
     token: {
@@ -8,7 +7,7 @@ const resetPass = db.define('resetPassToken', {
         allowNull: false
     },
     expiresAt: {
-        type: DataTypes.TIME,
+        type: DataTypes.DATE,
         allowNull: false
     },
 })
