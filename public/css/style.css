@@ -1021,35 +1021,47 @@ footer {
 }
 
 .btn-concluir {
-    display: block;
-    width: fit-content;
-    min-width: 180px;
-    margin: 16px auto 0;
-    padding: 14px 28px;
-    border-radius: 12px;
-    border: none;
     background: var(--btn-grad);
+    background-image: var(--btn-grad);
     color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    margin: 16px auto 0;
     cursor: pointer;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
+    min-width: 180px;
+    width: auto;
+    align-self: center;
+    display: block;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
 }
 
 .btn-concluir:hover {
     background: var(--btn-hover);
+    background-image: var(--btn-hover);
+    color: #ffffff;
+    border: none;
     transform: translateY(-2px);
     box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
+}
+
+.btn-concluir:focus {
+    background: var(--btn-grad);
+    background-image: var(--btn-grad);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
 }
 
 .btn-concluir:active {
     transform: translateY(0);
 }
-
 /* ===== IMAGEM DENTRO DOS FORMULÁRIOS (editar serviço) ===== */
 .form img {
     display: block;
