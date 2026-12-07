@@ -209,3 +209,40 @@ document.addEventListener('DOMContentLoaded', () => {
         })
     })
 })
+
+// ===== navbar: troca "Início" por "Produtos" conforme a rolagem da página =====
+document.addEventListener('DOMContentLoaded', () => {
+    const secaoProdutos = document.getElementById('produtos')
+    if (!secaoProdutos) return
+
+    const linkInicio = document.querySelector('header nav a[href="/"]')
+    const linkProdutos = document.querySelector('header nav a[href="/#produtos"]')
+    if (!linkInicio || !linkProdutos) return
+
+    let aguardando = false
+
+    function atualizarNavbar() {
+        aguardando = false
+        const topoDaSecao = secaoProdutos.getBoundingClientRect().top
+        const chegouNoFim = window.scrollY > 0 &&
+            (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+        const naSecaoProdutos = topoDaSecao <= window.innerHeight * 0.45 || chegouNoFim
+
+        linkProdutos.classList.toggle('active', naSecaoProdutos)
+        linkInicio.classList.toggle('active', !naSecaoProdutos)
+    }
+
+    window.addEventListener('scroll', () => {
+        if (aguardando) return
+        aguardando = true
+        window.requestAnimationFrame(atualizarNavbar)
+    }, { passive: true })
+    window.addEventListener('resize', atualizarNavbar)
+
+    linkInicio.addEventListener('click', (evento) => {
+        evento.preventDefault()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+
+    atualizarNavbar()
+})

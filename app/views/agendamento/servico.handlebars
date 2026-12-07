@@ -75,47 +75,43 @@
 
 
 
-    {{!-- ===== PRODUTOS: ficam sempre abaixo dos serviços ===== --}}
+        {{!-- ===== PRODUTOS: ficam sempre abaixo dos serviços ===== --}}
     <section class="produtos-section" id="produtos">
         <h2 class="produtos-title">Produtos</h2>
         <p class="produtos-subtitle">Conheça os produtos disponíveis na barbearia</p>
 
+        {{#if isAdmin}}
+        <div class="produtos-admin-bar">
+            <a href="/addProduto" class="produto-btn">+ Adicionar produto</a>
+        </div>
+        {{/if}}
+
+        {{#if produtos.length}}
         <ul class="produto-list">
+            {{#each produtos}}
             <li class="produto-card">
+                {{#if this.image}}
+                <img src="{{this.image}}" alt="{{this.nome}}">
+                {{else}}
                 <div class="produto-img">&#9986;</div>
-                <h3>Pomada Modeladora</h3>
-                <p class="produto-descricao">Fixação forte com acabamento fosco</p>
-                <span class="produto-preco">R$ 35,00</span>
+                {{/if}}
+                <h3>{{this.nome}}</h3>
+                {{#if this.descricao}}<p class="produto-descricao">{{this.descricao}}</p>{{/if}}
+                <span class="produto-preco">R$ {{this.precoFormatado}}</span>
+                {{#if this.link}}
+                <div class="produto-actions">
+                    <a href="{{this.link}}" target="_blank" rel="noopener noreferrer" class="produto-btn">Ver produto</a>
+                </div>
+                {{/if}}
+                {{#if ../isAdmin}}
+                <div class="produto-actions">
+                    <a href="/editProduto/{{this.id}}" class="produto-btn produto-btn-edit">Editar</a>
+                </div>
+                {{/if}}
             </li>
-            <li class="produto-card">
-                <div class="produto-img">&#9986;</div>
-                <h3>Óleo para Barba</h3>
-                <p class="produto-descricao">Hidrata e deixa os fios macios</p>
-                <span class="produto-preco">R$ 28,00</span>
-            </li>
-            <li class="produto-card">
-                <div class="produto-img">&#9986;</div>
-                <h3>Shampoo Anticaspa</h3>
-                <p class="produto-descricao">Limpeza profunda para o dia a dia</p>
-                <span class="produto-preco">R$ 25,00</span>
-            </li>
-            <li class="produto-card">
-                <div class="produto-img">&#9986;</div>
-                <h3>Balm para Barba</h3>
-                <p class="produto-descricao">Controla o volume e dá brilho</p>
-                <span class="produto-preco">R$ 30,00</span>
-            </li>
-            <li class="produto-card">
-                <div class="produto-img">&#9986;</div>
-                <h3>Cera Capilar</h3>
-                <p class="produto-descricao">Efeito natural e fixação média</p>
-                <span class="produto-preco">R$ 32,00</span>
-            </li>
-            <li class="produto-card">
-                <div class="produto-img">&#9986;</div>
-                <h3>Pente de Madeira</h3>
-                <p class="produto-descricao">Ideal para barba e cabelo</p>
-                <span class="produto-preco">R$ 15,00</span>
-            </li>
+            {{/each}}
         </ul>
+        {{else}}
+        <p class="produto-vazio">Nenhum produto cadastrado no momento.</p>
+        {{/if}}
     </section>
