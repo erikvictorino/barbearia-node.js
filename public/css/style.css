@@ -29,7 +29,6 @@
 
 html {
     background-color: #0a0804;
-    scroll-behavior: smooth;
 }
 
 body {
@@ -339,10 +338,11 @@ footer {
         display: flex;
     }
 
-    header {
+        header {
         padding: 12px 20px;
         min-height: 56px;
         justify-content: flex-start;
+    
     }
 
     header nav {
@@ -792,7 +792,6 @@ footer {
         grid-template-columns: 1fr;
     }
 }
-
 /* ========== FLASH MESSAGE ========== */
 .flash-message {
     position: relative;
@@ -1004,6 +1003,7 @@ footer {
     text-decoration: none;
 }
 
+
 /* ========== ADMIN: STATUS E BOTÃO CONCLUIR ========== */
 .status-pendente {
     background: linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(232, 201, 122, 0.85));
@@ -1051,15 +1051,20 @@ footer {
     margin-bottom: 12px;
 }
 
-/* ========== PRODUTOS (abaixo dos serviços — alinhado ao bloco superior) ========== */
+
+/* ========== PRODUTOS (abaixo dos serviços) ========== */
+html {
+    scroll-behavior: smooth;
+}
+
 .produtos-section {
     position: relative;
     z-index: 1;
     width: 760px;
     max-width: 95vw;
-    margin: 0 auto 40px;
+    margin: 0 0 40px;
     padding: 36px 40px 40px;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 90px; /* o menu fixo não cobre o título ao clicar em "Produtos" */
     background: var(--glass-bg);
     backdrop-filter: var(--blur) saturate(180%);
     -webkit-backdrop-filter: var(--blur) saturate(180%);
@@ -1103,8 +1108,6 @@ footer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    width: 100%;
-    margin: 0 auto;
 }
 
 .produto-card {
@@ -1112,10 +1115,7 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     text-align: center;
-    width: 100%;
-    height: 100%;
     padding: 18px 20px 22px;
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(10px);
@@ -1133,13 +1133,14 @@ footer {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+/* foto do produto (<img>) ou espaço reservado (<div class="produto-img">) */
 .produto-card img,
 .produto-img {
     width: 100%;
     max-width: 140px;
     height: 100px;
     border-radius: 12px;
-    margin: 0 auto 12px;
+    margin-bottom: 12px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
@@ -1163,7 +1164,6 @@ footer {
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 4px;
-    width: 100%;
 }
 
 .produto-descricao {
@@ -1171,9 +1171,6 @@ footer {
     font-size: 12px;
     line-height: 1.4;
     margin-bottom: 8px;
-    width: 100%;
-    overflow-wrap: anywhere;
-    white-space: pre-line;
 }
 
 .produto-preco {
@@ -1181,14 +1178,11 @@ footer {
     font-size: 13px;
     font-weight: 600;
     margin-top: auto;
-    width: 100%;
 }
 
 @media (max-width: 768px) {
     .produtos-section {
-        width: 760px;
-        max-width: 95vw;
-        margin: 0 auto 36px;
+        width: 100%;
         padding: 30px 20px 32px;
         border-radius: 20px;
         scroll-margin-top: 70px;
@@ -1248,7 +1242,6 @@ header nav ul li a.active {
     justify-content: center;
     gap: 8px;
     margin-top: 12px;
-    width: 100%;
 }
 .produto-btn {
     display: inline-block;
@@ -1278,5 +1271,8 @@ header nav ul li a.active {
     color: var(--text-muted);
     font-size: 14px;
     padding: 10px 0;
-    width: 100%;
+}
+.produto-descricao {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
 }
