@@ -193,3 +193,19 @@ document.addEventListener('DOMContentLoaded', () => {
     renderizarHorarios()
     atualizarBotaoSubmit()
 })
+
+
+
+// ===== fecha o menu do celular ao clicar em um link da navbar =====
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.nav-toggle')
+    const nav = document.querySelector('header nav')
+    if (!toggle || !nav) return
+
+    nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            toggle.classList.remove('open')
+            nav.classList.remove('open')
+        })
+    })
+})
