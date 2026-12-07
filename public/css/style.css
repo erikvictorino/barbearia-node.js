@@ -1111,7 +1111,7 @@ html {
 }
 
 .produto-card {
-    position: relative;
+    position: center;
     display: flex;
     flex-direction: column;
     align-items: center;
