@@ -131,16 +131,23 @@ body::before {
 
 /* ===== INPUTS ===== */
 .form input {
-    background: var(--input-bg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--btn-grad);
+    color: #ffffff;
+    border: none;
     border-radius: 12px;
-    padding: 14px 16px;
-    color: var(--text);
-    width: 100%;
-    font-size: 15px;
+    padding: 14px 28px;
     font-family: var(--font-body);
-    outline: none;
-    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 10px auto 0;
+    cursor: pointer;
+    min-width: 180px;
+    width: auto;
+    display: block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
 }
 
 .form input::placeholder {
