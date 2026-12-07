@@ -167,9 +167,7 @@ body::before {
 }
 
 /* ===== BOTÃO DO FORM ===== */
-.form button,
-.form input[type="submit"],
-.form input[type="button"] {
+.form button {
     background: var(--btn-grad);
     color: #ffffff;
     border: none;
@@ -183,23 +181,17 @@ body::before {
     margin: 28px auto 0;
     cursor: pointer;
     min-width: 180px;
-    width: fit-content;
-    display: block;
     transition: all 0.3s ease;
     box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
 }
 
-.form button:hover,
-.form input[type="submit"]:hover,
-.form input[type="button"]:hover {
+.form button:hover {
     background: var(--btn-hover);
     transform: translateY(-2px);
     box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
 }
 
-.form button:active,
-.form input[type="submit"]:active,
-.form input[type="button"]:active {
+.form button:active {
     transform: translateY(0);
 }
 
