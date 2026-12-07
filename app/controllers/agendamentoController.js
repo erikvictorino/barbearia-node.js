@@ -26,8 +26,16 @@ export default class AgendamentoController {
                 req.flash('message', 'escolha uma data para o seu agendamento')
                 return res.redirect('/')
             }
+            //montando expressão regular
+            const regex = /^[0-9]{4}[-][0-9]{2}[-][0-9]{2}$/
+            //verificando se a data enviada esta no formato certo aaaa-mm-dd
+            if(!regex.test(req.body.data)){
+                req.flash('message', 'Formato de data Errado')
+                return res.redirect('/')
+            }
             //transformando string em number
             const dataUser = req.body.data.split('-').map(Number)
+
             //data escolhida pelo usuario, 
             const dataEscolhida = new Date(dataUser[0], dataUser[1] - 1, dataUser[2])
 
