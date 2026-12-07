@@ -6,77 +6,115 @@
     --text: #f0ece4; --text-muted: rgba(240, 236, 228, 0.55); --input-bg: rgba(0, 0, 0, 0.35); --btn-grad: linear-gradient(135deg, #5a7a2e, #8a9e3a);
     --btn-hover: linear-gradient(135deg, #8a9e3a, #c9a84c); --blur: blur(20px); --font-title: Georgia, 'Times New Roman', serif;
     --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+
 html { background-color: #0a0804; }
 body { font-family: var(--font-body); min-height: 100vh; width: 100vw; overflow-x: hidden; display: flex; flex-direction: column; align-items: center;
     justify-content: center; position: relative; }
+
+
 /* Vídeo de fundo (fica atrás de tudo) */
 .bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none;
     background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat; }
+
+
 /* Camada escura por cima do vídeo */
 body::before { content: ''; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.52); z-index: -1; pointer-events: none; }
+
 /* ===== GLASS CARD ===== */
 .form { position: relative; z-index: 1; background: var(--glass-bg); backdrop-filter: var(--blur) saturate(180%);
     -webkit-backdrop-filter: var(--blur) saturate(180%); border-radius: 28px; padding: 44px 52px; margin-top: 90px; margin-bottom: 70px; width: 580px;
     max-width: 93vw; display: flex; flex-direction: column; border: 1px solid var(--glass-border); border-top: 1px solid var(--glass-border-top);
     box-shadow: var(--glass-shadow); background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.00) 50%);
     animation: fadeUp 0.5s ease forwards; }
+
+
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
 }
 .form::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; border-radius: 0 0 4px 4px;
     background: linear-gradient(90deg, transparent, var(--green-mid), var(--gold), transparent); opacity: 0.7; }
+
+
 /* ===== TIPOGRAFIA ===== */
 .form h1 { font-family: var(--font-title); color: var(--text); text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 0.02em;
     margin-bottom: 28px; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5); }
+
+
 .form label { color: var(--text-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 16px;
     margin-bottom: 6px; display: block; }
+
+
 /* ===== INPUTS ===== */
 .form input { background: var(--input-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 14px 16px; color: var(--text);
     width: 100%; font-size: 15px; font-family: var(--font-body); outline: none; transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
+
+
 .form input::placeholder { color: rgba(240, 236, 228, 0.3); }
+
 /* Foco e hover: degradê verde → amarelo */
 .form input:hover { border-color: rgba(138, 158, 58, 0.4); }
+
 .form input:focus { border-color: transparent; background: rgba(0, 0, 0, 0.5);
     box-shadow: var(--focus-shadow), 0 0 0 1.5px #8a9e3a, inset 0 0 0 1px rgba(201, 168, 76, 0.2);
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, #5a7a2e, #c9a84c);
     background-origin: border-box; background-clip: padding-box, border-box; border: 1.5px solid transparent; }
+
+
 /* ===== BOTÃO DO FORM ===== */
 .form button { background: var(--btn-grad); color: #ffffff; border: none; border-radius: 12px; padding: 14px 28px; font-family: var(--font-body);
     font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 28px auto 0; cursor: pointer; min-width: 180px;
     transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); }
+
+
 .form button:hover { background: var(--btn-hover); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55); }
+
 .form button:active { transform: translateY(0); }
+
 /* ===== LINKS DO FORM ===== */
 .form a { color: var(--text-muted); text-align: center; text-decoration: none; font-size: 13px; margin-top: 16px; display: block;
     transition: color 0.25s; }
+
 .form a:hover { color: var(--gold-light); text-decoration: underline; }
+
 /* ===== HEADER / NAV ===== */
 header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px 32px; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.07); display: flex; align-items: center;
     justify-content: center; }
+
+
 /* Botão hamburguer — só aparece no mobile */
 .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: rgba(255, 255, 255, 0.07);
     border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.13); position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+
+
 .nav-toggle span { display: block; width: 22px; height: 2px; background: rgba(240, 236, 228, 0.85); border-radius: 2px; transition: all 0.3s ease; }
+
 /* Animação das 3 linhas → X quando aberto */
 .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle.open span:nth-child(2) { opacity: 0; }
 .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 header nav { width: 100%; display: flex; justify-content: center; }
 header nav ul { list-style: none; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
 /* Botões de vidro líquido no nav */
 header nav ul li a { display: inline-block; color: rgba(240, 236, 228, 0.8); text-decoration: none; font-size: 12px; font-weight: 600;
     letter-spacing: 0.09em; text-transform: uppercase; padding: 8px 20px; background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px); border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.13);
     border-top: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     transition: all 0.25s ease; white-space: nowrap; }
+
+
 header nav ul li a:hover { color: #fff; background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5); border-top-color: rgba(201, 168, 76, 0.7);
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15); transform: translateY(-1px); }
+
+
 /* ===== FOOTER ===== */
 footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; text-align: center; padding: 14px; color: rgba(255, 255, 255, 0.3);
     font-size: 12px; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(6px); }
+
 /* ===== RESPONSIVO — MOBILE ===== */
 @media (max-width: 768px) {
     .form { padding: 32px 22px; border-radius: 20px; margin-top: 70px; margin-bottom: 60px; }
@@ -91,86 +129,132 @@ footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; text-align:
     header nav ul { flex-direction: column; align-items: stretch; gap: 8px; }
     header nav ul li a { display: block; text-align: center; border-radius: 14px; padding: 12px 20px; font-size: 13px; }
 }
+
+
 /* ========== AGENDAMENTO / SERVIÇOS ========== */
 .agendamento-page { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 110px 20px 80px; }
+
 .page-title { font-family: var(--font-title); color: var(--text); font-size: 34px; text-align: center; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
     margin-bottom: 8px; }
+
 .page-subtitle { color: var(--text-muted); font-size: 14px; text-align: center; margin-bottom: 28px; }
 .agendamento-form { width: 760px; max-width: 95vw; }
 .agendamento-form .section-label { color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
     margin-top: 26px; margin-bottom: 14px; display: block; }
 .agendamento-form .section-label:first-of-type { margin-top: 0; }
+
+
 /* ===== LISTA DE SERVIÇOS (CARDS) ===== */
 .service-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .service-item { position: relative; }
 .agendamento-form .service-card { position: relative; display: block; cursor: pointer; margin-top: 0; text-transform: none; }
 .agendamento-form .service-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
 .service-card-inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 14px 20px;
     background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, 0.13); border-top: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08); transition: all 0.25s ease; height: 100%; }
-.service-card:hover .service-card-inner { transform: translateY(-3px); border-color: rgba(138, 158, 58, 0.5);
+
+
+.service-card:hover .service-card-inner { transform: translateY(-3px); 
+    border-color: rgba(138, 158, 58, 0.5);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+
 .service-radio:checked ~ .service-card-inner { background: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18));
     border: 1.5px solid transparent;
     background-image: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18)), linear-gradient(135deg, #5a7a2e, #c9a84c);
-    background-origin: border-box; background-clip: padding-box, border-box; box-shadow: var(--focus-shadow), 0 8px 24px rgba(0, 0, 0, 0.45); }
-.service-card-inner img { width: 100%; max-width: 140px; height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 12px;
+    background-origin: border-box; 
+    background-clip: padding-box, border-box; 
+    box-shadow: var(--focus-shadow), 0 8px 24px rgba(0, 0, 0, 0.45); }
+
+
+.service-card-inner img { width: 100%; max-width: 140px; 
+    height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 12px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
-.service-card-inner h1 { font-family: var(--font-title); color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 4px; text-shadow: none;
+
+.service-card-inner h1 { font-family: var(--font-title); 
+    color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 4px; text-shadow: none;
     letter-spacing: normal; }
+
 .service-card-inner h2 { color: var(--gold-light); font-size: 13px; font-weight: 600; }
-.service-card-inner .edit-link { margin-top: 10px; font-size: 11px; color: var(--text-muted); text-decoration: none; letter-spacing: 0.06em;
+.service-card-inner .edit-link { margin-top: 10px; font-size: 11px; 
+    color: var(--text-muted); text-decoration: none; letter-spacing: 0.06em;
     text-transform: uppercase; display: inline-block; }
+
 .service-card-inner .edit-link:hover { color: var(--gold-light); text-decoration: underline; }
 .check-badge { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--btn-grad); color: #fff;
     font-size: 12px; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.5); transition: all 0.2s ease;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+
 .service-radio:checked ~ .check-badge { opacity: 1; transform: scale(1); }
+
 /* ===== CALENDÁRIO ===== */
 .calendar-card { position: relative; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.13); border-top: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08); padding: 18px 20px 22px; }
+
 .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .calendar-month { color: var(--text); font-family: var(--font-title); font-size: 16px; font-weight: 700; text-transform: capitalize; }
+
 .agendamento-form .calendar-nav { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text); width: 30px;
     height: 30px; border-radius: 50%; padding: 0; margin: 0; min-width: 0; font-size: 16px; font-weight: 400; letter-spacing: normal;
     text-transform: none; box-shadow: none; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; }
+
+
 .agendamento-form .calendar-nav:hover:not(:disabled) { background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5); transform: none; box-shadow: none; }
+
+
 .agendamento-form .calendar-nav:disabled { opacity: 0.25; cursor: not-allowed; }
 .calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: var(--text-muted); font-size: 11px;
     font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+
+
 .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .agendamento-form .calendar-day { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 10px;
     color: var(--text); font-size: 13px; font-weight: 400; letter-spacing: normal; text-transform: none; background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08); padding: 0; margin: 0; min-width: 0; box-shadow: none; cursor: pointer; transition: all 0.2s ease; }
+
+
 .agendamento-form .calendar-day:hover:not(.disabled) { border-color: rgba(138, 158, 58, 0.5); background: rgba(138, 158, 58, 0.15); transform: none;
     box-shadow: none; }
 .agendamento-form .calendar-day.empty { visibility: hidden; cursor: default; }
-.agendamento-form .calendar-day.disabled { color: rgba(240, 236, 228, 0.2); cursor: not-allowed; background: transparent; }
+.agendamento-form .calendar-day.disabled { color: rgba(240, 236, 228, 0.2); 
+    cursor: not-allowed; background: transparent; }
 .agendamento-form .calendar-day.today { border-color: var(--gold); }
-.agendamento-form .calendar-day.selected { background: var(--btn-grad); border-color: transparent; color: #fff; font-weight: 700;
+.agendamento-form .calendar-day.selected { background: var(--btn-grad); 
+    border-color: transparent; color: #fff; font-weight: 700;
     box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5); }
 /* ===== HORÁRIOS ===== */
 .time-slots { display: flex; flex-wrap: wrap; gap: 10px; }
+
 .agendamento-form .time-slot { padding: 10px 16px; margin: 0; min-width: 0; border-radius: 50px; background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.13); color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: normal; text-transform: none;
     box-shadow: none; cursor: pointer; transition: all 0.2s ease; }
+
+
 .agendamento-form .time-slot:hover:not(.disabled) { border-color: rgba(138, 158, 58, 0.5); background: rgba(138, 158, 58, 0.18);
     transform: translateY(-1px); box-shadow: none; }
+
 .agendamento-form .time-slot.selected { background: var(--btn-grad); border-color: transparent; color: #fff;
     box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5); }
+
 .agendamento-form .time-slot.disabled { opacity: 0.25; cursor: not-allowed; }
+
+
 /* ===== ERRO DE FORMULÁRIO ===== */
 .form-error { color: #e07a7a; font-size: 13px; text-align: center; min-height: 16px; margin-top: 18px; }
 /* ===== BOTÃO SUBMIT (input) ===== */
 .agendamento-form input[type="submit"] { background: var(--btn-grad); color: #ffffff; border: none; border-radius: 12px; padding: 14px 28px;
     font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 10px auto 0;
     cursor: pointer; min-width: 180px; width: auto; display: block; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); }
+
+
 .agendamento-form input[type="submit"]:hover:not(:disabled) { background: var(--btn-hover); transform: translateY(-2px);
     box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55); }
 .agendamento-form input[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+
 /* ===== RESPONSIVO — AGENDAMENTO ===== */
 @media (max-width: 768px) {
     .agendamento-page { padding: 90px 14px 70px; }
@@ -178,69 +262,104 @@ footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; text-align:
     .service-list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) { .service-list { grid-template-columns: 1fr; } }
+
+
 /* ========== FLASH MESSAGE ========== */
 .flash-message { position: relative; z-index: 1; margin: 100px auto 0; max-width: 90vw; padding: 12px 24px; text-align: center; color: var(--text);
     font-size: 13px; font-weight: 600; letter-spacing: 0.04em; background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px); border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.15);
     border-top: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+
+
 /* ========== LISTA DE AGENDAMENTOS (DASHBOARD) ========== */
 .agendamento-lista { width: 760px; max-width: 95vw; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .agendamento-card { position: relative; background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.13);
     border-top: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     padding: 20px 22px 22px; transition: all 0.25s ease; }
+
+
 .agendamento-card:hover { transform: translateY(-3px); border-color: rgba(138, 158, 58, 0.45);
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
 .agendamento-card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .agendamento-card-header h2 { font-family: var(--font-title); color: var(--text); font-size: 17px; font-weight: 700; }
 .status-badge { padding: 5px 14px; border-radius: 50px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     color: #fff; background: var(--btn-grad); box-shadow: 0 2px 10px rgba(89, 120, 46, 0.4); white-space: nowrap; }
+
 .agendamento-info p { color: var(--text-muted); font-size: 14px; margin-bottom: 6px; }
 .agendamento-info p strong { color: var(--text); font-weight: 600; }
 .agendamento-servicos-titulo { font-family: var(--font-title); color: var(--gold-light); font-size: 13px; letter-spacing: 0.08em;
     text-transform: uppercase; margin: 16px 0 10px; }
+
 .agendamento-card .servico { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 14px;
     margin-bottom: 8px; }
+
 .agendamento-card .servico p { color: var(--text-muted); font-size: 13px; margin-bottom: 4px; }
 .agendamento-vazio { grid-column: 1 / -1; text-align: center; }
 .agendamento-vazio p { color: var(--text-muted); font-size: 15px; margin-bottom: 12px; }
 .agendamento-vazio a { color: var(--gold-light); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
     text-transform: uppercase; }
 .agendamento-vazio a:hover { text-decoration: underline; }
+
 @media (max-width: 768px) {
     .agendamento-lista { grid-template-columns: 1fr; width: 100%; }
     .flash-message { margin-top: 80px; font-size: 12px; padding: 10px 18px; }
 }
+
+
+
 /* ========== ESTADO VAZIO DE SERVIÇOS ========== */
-.label-opcional { color: var(--gold-light); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: none; margin-left: 6px; }
-.service-empty { position: relative; text-align: center; padding: 26px 22px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); border-radius: 18px; border: 1px dashed rgba(255, 255, 255, 0.18);
-    border-top: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.label-opcional { color: var(--gold-light); font-size: 11px; 
+    font-weight: 600; letter-spacing: 0.06em; text-transform: none; margin-left: 6px; }
+.service-empty { position: relative; text-align: center; 
+    padding: 26px 22px; background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); border-radius: 18px; 
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    border-top: 1px solid rgba(255, 255, 255, 0.25); 
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
 .service-empty p { font-family: var(--font-title); color: var(--text); font-size: 16px; margin-bottom: 8px; }
 .service-empty span { display: block; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+
 /* ========== DEPOIS ========== */
-.service-empty .empty-link { display: inline-block; margin-top: 16px; padding: 14px 28px; border-radius: 12px; border: none;
-    background: var(--btn-grad); color: #ffffff; text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 13px;
-    letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); transition: all 0.3s ease; }
+.service-empty .empty-link { display: inline-block; margin-top: 16px; 
+    padding: 14px 28px; border-radius: 12px; border: none;
+    background: var(--btn-grad); color: #ffffff; text-decoration: none; 
+    font-family: var(--font-body); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; 
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); transition: all 0.3s ease; }
+
+
 .service-empty .empty-link:hover { color: #ffffff; background: var(--btn-hover); transform: translateY(-2px);
     box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55); text-decoration: none; }
 .service-empty .empty-link:active { transform: translateY(0); }
+
+
 /* ========== ADMIN: STATUS E BOTÃO CONCLUIR ========== */
 .status-pendente { background: linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(232, 201, 122, 0.85)); color: #2a2008;
     box-shadow: 0 2px 10px rgba(201, 168, 76, 0.35); }
 .concluir-form { margin-top: 16px; }
-.btn-concluir { background: var(--btn-grad); background-image: var(--btn-grad); color: #ffffff; border: none; border-radius: 12px; padding: 14px 28px;
-    font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 16px auto 0;
-    cursor: pointer; min-width: 180px; width: auto; align-self: center; display: block; transition: all 0.3s ease;
+.btn-concluir { background: var(--btn-grad); background-image: var(--btn-grad);
+     color: #ffffff; border: none; border-radius: 12px; padding: 14px 28px;
+    font-family: var(--font-body); font-weight: 700; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; margin: 16px auto 0;
+    cursor: pointer; min-width: 180px; width: auto; align-self: center; 
+    display: block; transition: all 0.3s ease;
     box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); }
+
 .btn-concluir:hover { background: var(--btn-hover); background-image: var(--btn-hover); color: #ffffff; border: none; transform: translateY(-2px);
     box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55); }
 .btn-concluir:focus { background: var(--btn-grad); background-image: var(--btn-grad); color: #ffffff; border: none;
     box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); }
 .btn-concluir:active { transform: translateY(0); }
+
+
 /* ===== IMAGEM DENTRO DOS FORMULÁRIOS (editar serviço) ===== */
 .form img { display: block; width: 100%; max-width: 100%; height: auto; max-height: 260px; object-fit: cover; border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 12px; }
+
+
 /* ========== PRODUTOS (abaixo dos serviços) ========== */
 html { scroll-behavior: smooth; }
 .produtos-section { position: relative; z-index: 1; width: 760px; max-width: 95vw; margin: 0 auto 40px; padding: 36px 40px 40px;
@@ -248,36 +367,66 @@ html { scroll-behavior: smooth; }
     -webkit-backdrop-filter: var(--blur) saturate(180%); border-radius: 28px; border: 1px solid var(--glass-border);
     border-top: 1px solid var(--glass-border-top); box-shadow: var(--glass-shadow);
     background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.00) 50%); }
-.produtos-section::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, transparent, var(--green-mid), var(--gold), transparent); opacity: 0.7; }
-.produtos-title { font-family: var(--font-title); color: var(--text); text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 0.02em;
+
+
+.produtos-section::before { content: ''; position: absolute; 
+    top: 0; left: 10%; right: 10%; height: 2px; border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent, var(--green-mid), var(--gold), transparent); 
+    opacity: 0.7; }
+
+
+.produtos-title { font-family: var(--font-title); color: var(--text);
+     text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 0.02em;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5); margin-bottom: 6px; }
-.produtos-subtitle { color: var(--text-muted); font-size: 14px; text-align: center; margin-bottom: 26px; }
-.produto-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin: 0 auto; }
+.produtos-subtitle { color: var(--text-muted); font-size: 14px; text-align: center;
+     margin-bottom: 26px; }
+.produto-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+     width: 100%; margin: 0 auto; }
+
 .produto-card { justify-content: flex-start; width: 100%; height: 100%; position: relative; display: flex; flex-direction: column;
     align-items: center; text-align: center; padding: 18px 20px 22px; background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.13);
     border-top: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: all 0.25s ease; }
+
+
 .produto-card:hover { transform: translateY(-3px); border-color: rgba(138, 158, 58, 0.5);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+
+
 /* foto do produto (<img>) ou espaço reservado (<div class="produto-img">) */
-.produto-card img, .produto-img { width: 100%; max-width: 140px; height: 100px; border-radius: 12px; margin: 0 auto 12px;
+.produto-card img, .produto-img { width: 100%; max-width: 140px; height: 100px; 
+    border-radius: 12px; margin: 0 auto 12px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
 .produto-card img { object-fit: cover; }
-.produto-img { display: flex; align-items: center; justify-content: center; font-size: 34px; color: var(--gold-light);
-    background: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18)); border: 1px solid rgba(255, 255, 255, 0.12); }
-.produto-card h3 { font-family: var(--font-title); color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 4px; width: 100%; }
-.produto-descricao { color: var(--text-muted); font-size: 12px; line-height: 1.4; margin-bottom: 8px; width: 100%; }
-.produto-preco { color: var(--gold-light); font-size: 13px; font-weight: 600; margin-top: auto; width: 100%; }
+.produto-img { display: flex; align-items: center; justify-content: center; 
+    font-size: 34px; color: var(--gold-light);
+    background: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18)); 
+    border: 1px solid rgba(255, 255, 255, 0.12); }
+
+.produto-card h3 { font-family: var(--font-title); color: var(--text); font-size: 16px; 
+    font-weight: 700; margin-bottom: 4px; width: 100%; }
+
+.produto-descricao { color: var(--text-muted); font-size: 12px; line-height: 1.4; 
+    margin-bottom: 8px; width: 100%; }
+
+.produto-preco { color: var(--gold-light); font-size: 13px; font-weight: 600; 
+    margin-top: auto; width: 100%; }
+
 @media (max-width: 768px) {
-    .produtos-section { width: 100%; padding: 30px 20px 32px; border-radius: 20px; scroll-margin-top: 70px; }
+    .produtos-section { width: 100%; padding: 30px 20px 32px; border-radius: 20px; 
+        scroll-margin-top: 70px; }
     .produto-list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) { .produto-list { grid-template-columns: 1fr; } }
+
+
 /* ========== NAVBAR: link ativo (Início / Produtos) ========== */
-header nav ul li a.active { color: #fff; background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+header nav ul li a.active { color: #fff; 
+    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5); border-top-color: rgba(201, 168, 76, 0.7); }
+
+
 /* ========== TEXTAREA DOS FORMULÁRIOS ========== */
 .form textarea { background: var(--input-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 14px 16px; color: var(--text);
     width: 100%; font-size: 15px; font-family: var(--font-body); outline: none; resize: vertical; min-height: 90px;
@@ -285,22 +434,37 @@ header nav ul li a.active { color: #fff; background: linear-gradient(135deg, rgb
 .form textarea::placeholder { color: rgba(240, 236, 228, 0.3); }
 .form textarea:hover { border-color: rgba(138, 158, 58, 0.4); }
 .form textarea:focus { border-color: rgba(138, 158, 58, 0.8); background: rgba(0, 0, 0, 0.5); box-shadow: var(--focus-shadow); }
+
+
 /* ========== PRODUTOS: botões, ações e estado vazio ========== */
-.produtos-admin-bar { display: flex; justify-content: center; margin-bottom: 22px; }
-.produto-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-.produto-btn { display: inline-block; color: rgba(240, 236, 228, 0.85); text-decoration: none; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; background: rgba(255, 255, 255, 0.07); border-radius: 50px;
+.produtos-admin-bar { display: flex; justify-content: center;
+     margin-bottom: 22px; }
+.produto-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; 
+    margin-top: 12px; }
+.produto-btn { display: inline-block; color: rgba(240, 236, 228, 0.85); 
+    text-decoration: none; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; 
+    background: rgba(255, 255, 255, 0.07); border-radius: 50px;
     border: 1px solid rgba(255, 255, 255, 0.13); border-top: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1); transition: all 0.25s ease; }
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1); 
+    transition: all 0.25s ease; }
+
+
 .produto-btn:hover { color: #fff; background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5); transform: translateY(-1px); }
 .produto-btn-edit { color: var(--gold-light); }
 .produto-vazio { text-align: center; color: var(--text-muted); font-size: 14px; padding: 10px 0; }
+
+
 .produto-descricao { overflow-wrap: anywhere; white-space: pre-line; }
 form.form > input[type="submit"] { background: var(--btn-grad); background-image: var(--btn-grad); color: #ffffff; border: none; border-radius: 12px;
-    padding: 14px 28px; font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
-    margin: 28px auto 0; cursor: pointer; min-width: 180px; width: auto; align-self: center; display: block; transition: all 0.3s ease;
+    padding: 14px 28px; font-family: var(--font-body); font-weight: 700; font-size: 13px; 
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin: 28px auto 0; cursor: pointer; min-width: 180px; width: auto; align-self: center; 
+    display: block; transition: all 0.3s ease;
     box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4); }
+
+    
 form.form > input[type="submit"]:hover { background: var(--btn-hover); background-image: var(--btn-hover); color: #ffffff; border: none;
     transform: translateY(-2px); box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55); }
 form.form > input[type="submit"]:focus { background: var(--btn-grad); background-image: var(--btn-grad); color: #ffffff; border: none;
