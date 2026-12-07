@@ -679,15 +679,16 @@ footer {
 
 /* ===== HORÁRIOS ===== */
 .time-slots {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
 }
 
 .agendamento-form .time-slot {
-    padding: 10px 16px;
+    padding: 10px 14px;
     margin: 0;
     min-width: 0;
+    width: 100%;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.13);
@@ -774,6 +775,9 @@ footer {
 
     .service-list {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
