@@ -72,3 +72,46 @@
         <input type="submit" value="Agendar" class="btn-agendar" id="submitBtn" disabled>
     </form>
 </div>
+
+
+
+        {{!-- ===== PRODUTOS: ficam sempre abaixo dos serviços ===== --}}
+    <section class="produtos-section" id="produtos">
+        <h2 class="produtos-title">Produtos</h2>
+        <p class="produtos-subtitle">Conheça os produtos disponíveis na barbearia</p>
+
+        {{#if isAdmin}}
+        <div class="produtos-admin-bar">
+            <a href="/addProduto" class="produto-btn">+ Adicionar produto</a>
+        </div>
+        {{/if}}
+
+        {{#if produtos.length}}
+        <ul class="produto-list">
+            {{#each produtos}}
+            <li class="produto-card">
+                {{#if this.image}}
+                <img src="{{this.image}}" alt="{{this.nome}}">
+                {{else}}
+                <div class="produto-img">&#9986;</div>
+                {{/if}}
+                <h3>{{this.nome}}</h3>
+                {{#if this.descricao}}<p class="produto-descricao">{{this.descricao}}</p>{{/if}}
+                <span class="produto-preco">R$ {{this.precoFormatado}}</span>
+                {{#if this.link}}
+                <div class="produto-actions">
+                    <a href="{{this.link}}" target="_blank" rel="noopener noreferrer" class="produto-btn">Ver produto</a>
+                </div>
+                {{/if}}
+                {{#if ../isAdmin}}
+                <div class="produto-actions">
+                    <a href="/editProduto/{{this.id}}" class="produto-btn produto-btn-edit">Editar</a>
+                </div>
+                {{/if}}
+            </li>
+            {{/each}}
+        </ul>
+        {{else}}
+        <p class="produto-vazio">Nenhum produto cadastrado no momento.</p>
+        {{/if}}
+    </section>

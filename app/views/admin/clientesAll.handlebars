@@ -1,5 +1,24 @@
-todos os clientes da barbearia
-{{#each clientesAll}}
-    <h1>{{this.nome}}</h1>
-    <h2>{{this.telefone}}</h2>
-{{/each}}
+<div class="agendamento-page">
+    <h1 class="page-title">Clientes</h1>
+    <p class="page-subtitle">Todos os clientes da barbearia</p>
+
+    <div class="agendamento-lista">
+        {{#if clientesAll.length}}
+            {{#each clientesAll}}
+            <div class="agendamento-card">
+                <div class="agendamento-card-header">
+                    <h2>{{this.nome}}</h2>
+                </div>
+
+                <div class="agendamento-info">
+                    <p><strong>Telefone:</strong> {{this.telefone}}</p>
+                </div>
+            </div>
+            {{/each}}
+        {{else}}
+            <div class="agendamento-card agendamento-vazio">
+                <p>Nenhum cliente cadastrado.</p>
+            </div>
+        {{/if}}
+    </div>
+</div>

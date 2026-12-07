@@ -84,8 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
             botaoDia.textContent = String(dia)
             botaoDia.setAttribute('data-value', valorData)
 
-            const passado = dataDoDia < hoje
-            if (passado) {
+                       const passado = dataDoDia < hoje
+            const domingo = dataDoDia.getDay() === 0 // barbearia fechada aos domingos
+            if (passado || domingo) {
                 botaoDia.classList.add('disabled')
                 botaoDia.disabled = true
             }
@@ -191,4 +192,57 @@ document.addEventListener('DOMContentLoaded', () => {
     renderizarCalendario()
     renderizarHorarios()
     atualizarBotaoSubmit()
+})
+
+
+
+// ===== fecha o menu do celular ao clicar em um link da navbar =====
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.nav-toggle')
+    const nav = document.querySelector('header nav')
+    if (!toggle || !nav) return
+
+    nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            toggle.classList.remove('open')
+            nav.classList.remove('open')
+        })
+    })
+})
+
+// ===== navbar: troca "Início" por "Produtos" conforme a rolagem da página =====
+document.addEventListener('DOMContentLoaded', () => {
+    const secaoProdutos = document.getElementById('produtos')
+    if (!secaoProdutos) return
+
+    const linkInicio = document.querySelector('header nav a[href="/"]')
+    const linkProdutos = document.querySelector('header nav a[href="/#produtos"]')
+    if (!linkInicio || !linkProdutos) return
+
+    let aguardando = false
+
+    function atualizarNavbar() {
+        aguardando = false
+        const topoDaSecao = secaoProdutos.getBoundingClientRect().top
+        const chegouNoFim = window.scrollY > 0 &&
+            (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+        const naSecaoProdutos = topoDaSecao <= window.innerHeight * 0.45 || chegouNoFim
+
+        linkProdutos.classList.toggle('active', naSecaoProdutos)
+        linkInicio.classList.toggle('active', !naSecaoProdutos)
+    }
+
+    window.addEventListener('scroll', () => {
+        if (aguardando) return
+        aguardando = true
+        window.requestAnimationFrame(atualizarNavbar)
+    }, { passive: true })
+    window.addEventListener('resize', atualizarNavbar)
+
+    linkInicio.addEventListener('click', (evento) => {
+        evento.preventDefault()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+
+    atualizarNavbar()
 })

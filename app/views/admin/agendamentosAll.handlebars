@@ -1,17 +1,44 @@
-aqui vai estar todos os agendamentos que o barbeiro vai ver
-{{#each agendamentoAll}}
-<h1>Cliente: {{cliente.nome}}</h1>
-<h2>Agendamento {{this.id}}</h2>
+<div class="agendamento-page">
+    <h1 class="page-title">Agendamentos</h1>
+    <p class="page-subtitle">Todos os horários marcados na barbearia</p>
 
-<p><strong>Data:</strong> {{this.data}}</p>
-<p><strong>Hora:</strong> {{this.hora}}</p>
-<p><strong>Status:</strong> {{this.status}}</p>
+    <div class="agendamento-lista">
+        {{#if agendamentoAll.length}}
+            {{#each agendamentoAll}}
+            <div class="agendamento-card">
+                <div class="agendamento-card-header">
+                    <h2>Agendamento #{{this.id}}</h2>
+                    <span class="status-badge {{#if this.concluido}}status-concluido{{else}}status-pendente{{/if}}">{{this.status}}</span>
+                </div>
 
-<h3>serviço</h3>
-    {{#each this.servicos}}
-        <div class="servico">
-            <p>Nome: {{this.nome}}</p>
-            <p>Preço: R${{this.preco}}</p>
-        </div>
-    {{/each}}
-{{/each}}
+                <div class="agendamento-info">
+                    <p><strong>Cliente:</strong> {{this.cliente.nome}}</p>
+                    <p><strong>Data:</strong> {{this.data}}</p>
+                    <p><strong>Hora:</strong> {{this.hora}}</p>
+                </div>
+
+                {{#if this.servicos.length}}
+                    <h3 class="agendamento-servicos-titulo">Serviço</h3>
+                    {{#each this.servicos}}
+                        <div class="servico">
+                            <p>Nome: {{this.nome}}</p>
+                            <p>Preço: R$ {{this.preco}}</p>
+                        </div>
+                    {{/each}}
+                {{/if}}
+
+                {{#unless this.concluido}}
+                    <form action="/concluir-agendamento" method="post" class="concluir-form">
+                        <input type="hidden" name="id" value="{{this.id}}">
+                        <button type="submit" class="btn-concluir">Marcar como concluído</button>
+                    </form>
+                {{/unless}}
+            </div>
+            {{/each}}
+        {{else}}
+            <div class="agendamento-card agendamento-vazio">
+                <p>Nenhum agendamento encontrado.</p>
+            </div>
+        {{/if}}
+    </div>
+</div>

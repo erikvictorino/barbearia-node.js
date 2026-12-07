@@ -9,6 +9,10 @@
     <script src='/js/main.js' defer></script>
 </head>
 <body>
+    <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="/imeg/fundo.jpeg">
+        <source src="/imeg/fundo.mp4" type="video/mp4">
+    </video>
+    
     <header>
         <button class="nav-toggle" aria-label="Menu">
             <span></span>
@@ -17,16 +21,18 @@
         </button>
         <nav>
             <ul>
-                {{#if user}}
                     <li><a href="/">Início</a></li>
+                    <li><a href="/#produtos">Produtos</a></li>
+                {{#if user}}
                   {{#if isAdmin}}
                     {{!-- botão de Agendamentos que só o barbeiro pode ver --}}
+                    <li><a href="/addServico">+ Adicionar serviço</a></li>
+                    <li><a href="/addProduto" class="produto-btn">+ Adicionar produto</a></li>
                     <li><a href="/agendamentosAll">Agendamentos</a></li>
-                    <li><a href="/addServico">Adicionar serviço</a></li>
                     <li><a href="/clienteAll">Clientes</a></li>
                   {{else}}
-                    <li><a href="/contato">Contato</a></li>
                     <li><a href="/agendamento">Agendamento</a></li>
+                    <li><a href="/contato">Contato</a></li>
                   {{/if}}
                     <li><a href="/logout">Logout</a></li>
                   {{else}}
@@ -43,7 +49,7 @@
         {{{body}}}
     </main>
     <footer>
-        <p>&copy; 2024 The Barber. Todos os direitos reservados.</p>
+        <p>&copy; 2026 The Barber. Todos os direitos reservados.</p>
     </footer>
     <script>
         const toggle = document.querySelector('.nav-toggle');

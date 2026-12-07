@@ -245,7 +245,12 @@ export default class AgendamentoController {
                 ]
             })
             //tranformando os clientes, serviços e agendamentos buscados em uma array e guardando em uma variavel
-            const agendamentoAll = todosAgendamentos.map((result) => result.get({ plain: true }))
+                       const agendamentoAll = todosAgendamentos.map((result) => {
+                const agendamento = result.get({ plain: true })
+                //usado na tela para esconder o botão de concluir
+                agendamento.concluido = agendamento.status === 'concluido'
+                return agendamento
+            })
             return res.render('admin/agendamentosAll', { agendamentoAll })
         } catch (error) {
             console.log(error)
