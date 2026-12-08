@@ -1426,3 +1426,133 @@ header nav ul li.nav-pilula {
         color: rgba(240, 236, 228, 0.72);
     }
 }
+
+
+
+/* ====================================================================
+   VIDRO LÍQUIDO+ (mais brilho, reflexo e "gel" nos botões e componentes)
+   Cole no FINAL do style.css. Só acrescenta camadas visuais: não muda
+   tamanhos, posições nem comportamento.
+   ==================================================================== */
+:root {
+    /* brilho de "gel" na metade de cima (botões grandes e pequenos) */
+    --lgx-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0) 50%);
+    --lgx-gloss-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0) 50%);
+    /* faixa de luz que atravessa o botão ao passar o mouse */
+    --lgx-sweep: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 70%);
+    /* reflexo curvo no canto de cima dos painéis */
+    --lgx-specular: radial-gradient(120% 60% at 10% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%);
+
+    /* essas variáveis já existem no seu CSS: aqui elas ganham as camadas novas,
+       então painéis, cards, botões verdes, selos e contador melhoram juntos */
+    --lg-layers: var(--lgx-specular), var(--lg-glow), var(--lg-shine);
+    --lg-layers-sm: var(--lgx-gloss-soft), var(--lg-glow-sm), var(--lg-shine);
+    --btn-grad-lg: var(--lgx-gloss), var(--lg-glow-sm), linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    --btn-hover-lg: var(--lgx-gloss), var(--lg-glow-sm), linear-gradient(135deg, #8a9e3a, #c9a84c);
+
+    /* aro de luz mais definido (efeito de vidro grosso) */
+    --lg-edge:
+        inset 0 1px 1px rgba(255, 243, 200, 0.6),
+        inset 0 -1px 2px rgba(138, 158, 58, 0.45),
+        inset 1px 0 1px rgba(255, 255, 255, 0.10),
+        inset -1px 0 1px rgba(255, 255, 255, 0.06),
+        inset 0 0 18px rgba(138, 158, 58, 0.09);
+    --lg-edge-btn:
+        inset 0 1px 1px rgba(255, 248, 215, 0.7),
+        inset 0 -2px 5px rgba(232, 201, 122, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+        inset 0 8px 10px -6px rgba(255, 255, 255, 0.22);
+}
+
+/* ----- botões verdes: gel + faixa de luz que desliza no hover ----- */
+.form button,
+form.form > input[type="submit"],
+.btn-concluir,
+.btn-agendar,
+.form input.btn-agendar,
+.form button.btn-agendar {
+    background-image: var(--lgx-sweep), var(--lgx-gloss), var(--lg-glow-sm), linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    background-size: 260% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: 140% 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    transition: background-position 0.75s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form button:hover:not(:disabled),
+form.form > input[type="submit"]:hover:not(:disabled),
+.btn-concluir:hover:not(:disabled),
+.btn-agendar:hover:not(:disabled),
+.form input.btn-agendar:hover:not(:disabled),
+.form button.btn-agendar:hover:not(:disabled) {
+    background-image: var(--lgx-sweep), var(--lgx-gloss), var(--lg-glow-sm), linear-gradient(135deg, #8a9e3a, #c9a84c);
+    background-size: 260% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: -40% 0, 0 0, 0 0, 0 0;
+}
+
+/* efeito de "apertar" ao clicar */
+.form button:active:not(:disabled),
+form.form > input[type="submit"]:active:not(:disabled),
+.btn-concluir:active:not(:disabled),
+.btn-agendar:active:not(:disabled),
+.form input.btn-agendar:active:not(:disabled),
+.form button.btn-agendar:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+}
+
+/* contorno de foco para quem navega pelo teclado */
+.form button:focus-visible,
+form.form > input[type="submit"]:focus-visible,
+.btn-concluir:focus-visible,
+.btn-agendar:focus-visible,
+.produto-btn:focus-visible {
+    outline: 2px solid rgba(232, 201, 122, 0.7);
+    outline-offset: 3px;
+}
+
+/* ----- pílula da navbar ----- */
+header nav ul li.nav-pilula {
+    background: var(--lgx-gloss), var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.6), rgba(201, 168, 76, 0.42));
+}
+
+/* ----- botões pequenos de vidro (Ver produto / Editar / Selecionar) ----- */
+.produto-btn:hover {
+    background-image: var(--lgx-gloss-soft), var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+}
+
+.produto-selecionar input:checked + span {
+    background-image: var(--lgx-gloss-soft), var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.6), rgba(201, 168, 76, 0.4));
+}
+
+/* ----- horários e dias do calendário ----- */
+.agendamento-form .time-slot:hover:not(.disabled) {
+    background-image: var(--lgx-gloss-soft), var(--lg-glow-sm);
+    background-color: rgba(138, 158, 58, 0.18);
+}
+
+.agendamento-form .time-slot.selected,
+.agendamento-form .calendar-day.selected {
+    background-image: var(--lgx-gloss), var(--lg-glow-sm), var(--btn-grad);
+}
+
+.agendamento-form .calendar-day {
+    background-image: var(--lgx-gloss-soft);
+}
+
+/* ----- campos: leve brilho na borda de cima, como vidro côncavo ----- */
+.form input,
+.form textarea {
+    border-top-color: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 0 rgba(232, 201, 122, 0.2);
+}
+
+/* quem prefere menos movimento: sem a faixa de luz deslizando */
+@media (prefers-reduced-motion: reduce) {
+    .form button,
+    form.form > input[type="submit"],
+    .btn-concluir,
+    .btn-agendar,
+    .form input.btn-agendar,
+    .form button.btn-agendar {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+}
