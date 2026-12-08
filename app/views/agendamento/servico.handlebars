@@ -9,6 +9,8 @@
         autocomplete="off"
         id="agendamentoForm"
         data-tem-servicos="{{#if servicos}}true{{else}}false{{/if}}"
+        data-url-ocupados="/horarios-ocupados"
+
     >
 
         <label class="section-label">1. Escolha o serviço {{#unless servicos}}<span class="label-opcional">(Selecione pelo menos um serviço. Você pode combinar mais de um.)</span>{{/unless}}</label>
@@ -23,6 +25,7 @@
                         name="servicosIds"
                         id="servico-{{this.id}}"
                         value="{{this.id}}"
+                        data-duracao="{{this.duracao}}"
                         class="service-radio"
                     >
                     <span class="service-card-inner">

@@ -1384,3 +1384,18 @@ header nav ul li.nav-pilula {
 @media (prefers-reduced-motion: reduce) {
     header nav ul li.nav-pilula { transition: none; }
 }
+
+/* ========== HORÁRIOS BLOQUEADOS (já passou / ocupado / passa do fechamento) ========== */
+.agendamento-form .time-slot.disabled {
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.agendamento-form .time-slot.disabled:hover,
+.agendamento-form .time-slot.disabled:active {
+    background: rgba(255, 255, 255, 0.06);
+    background-image: var(--lg-layers-sm);
+    border-color: rgba(201, 168, 76, 0.26);
+    box-shadow: var(--lg-edge);
+    transform: none;
+}

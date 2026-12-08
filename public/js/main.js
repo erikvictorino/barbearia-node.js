@@ -30,6 +30,18 @@ document.addEventListener('DOMContentLoaded', () => {
         '15:00', '15:30', '16:00', '16:30', '17:00', '17:30',
         '18:00', '18:30'
     ]
+        // ===== bloqueio de horários (já passou / já agendado / passa do fechamento) =====
+    const FECHAMENTO = (18 * 60) + 30 // a barbearia fecha às 18:30 (mesma regra do back-end)
+    const DURACAO_PADRAO = 30         // minutos; só é usado se o back-end mandar apenas "HH:MM"
+    const urlOcupados = form.getAttribute('data-url-ocupados')
+    let ocupados = []                 // agendamentos do dia escolhido: [{ inicio, fim }] em minutos
+
+    const mensagensBloqueio = {
+        passou: 'Esse horário já passou. Escolha um horário mais tarde.',
+        ocupado: 'Esse horário já está ocupado. Escolha outro horário.',
+        fechamento: 'Com o(s) serviço(s) escolhido(s), esse horário passa do horário de atendimento. Escolha um horário mais cedo.'
+    }
+
 
     const hoje = new Date()
     hoje.setHours(0, 0, 0, 0)
@@ -59,7 +71,73 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.disabled = !habilitar
         if (habilitar) limparErro()
     }
+    // "09:30" ou "09:30:00" -> 570
+    function paraMinutos(texto) {
+        const partes = String(texto).split(':').map(Number)
+        return (partes[0] * 60) + (partes[1] || 0)
+    }
 
+    // soma da duração (em minutos) dos serviços marcados
+    function duracaoEscolhida() {
+        let total = 0
+        form.querySelectorAll('.service-radio:checked').forEach((radio) => {
+            total += Number(radio.getAttribute('data-duracao')) || 0
+        })
+        return total
+    }
+
+    // diz por que um horário está bloqueado ('' = livre)
+    function motivoBloqueio(horario) {
+        const dataEscolhida = dataInput.value
+        if (!dataEscolhida) return ''
+
+        const inicio = paraMinutos(horario)
+        const agora = new Date()
+        const dataDeHoje = formatarData(agora.getFullYear(), agora.getMonth(), agora.getDate())
+        if (dataEscolhida === dataDeHoje && inicio <= (agora.getHours() * 60) + agora.getMinutes()) {
+            return 'passou'
+        }
+
+        const fim = inicio + Math.max(duracaoEscolhida(), 1)
+        if (fim > FECHAMENTO) return 'fechamento'
+
+        // mesma regra do back-end: existe conflito se começa antes do outro terminar e termina depois do outro começar
+        const conflito = ocupados.some((o) => inicio < o.fim && fim > o.inicio)
+        if (conflito) return 'ocupado'
+
+        return ''
+    }
+
+    // aceita [{ inicio: "09:00", fim: "09:40" }] ou só ["09:00", "10:30"]
+    function normalizarOcupado(item) {
+        if (typeof item === 'string') {
+            const inicio = paraMinutos(item)
+            return { inicio, fim: inicio + DURACAO_PADRAO }
+        }
+        if (item && item.inicio) {
+            const inicio = paraMinutos(item.inicio)
+            return { inicio, fim: item.fim ? paraMinutos(item.fim) : inicio + DURACAO_PADRAO }
+        }
+        return null
+    }
+
+    // busca no servidor os horários já agendados no dia (se a rota não existir, nada é bloqueado por agendamento)
+    async function carregarOcupados(dataEscolhida) {
+        if (!urlOcupados || !dataEscolhida) return
+        try {
+            const resposta = await fetch(urlOcupados + '?data=' + encodeURIComponent(dataEscolhida), {
+                headers: { Accept: 'application/json' },
+                credentials: 'same-origin'
+            })
+            if (!resposta.ok) return
+            const lista = await resposta.json()
+            if (dataInput.value !== dataEscolhida) return // a pessoa já trocou de dia
+            ocupados = (Array.isArray(lista) ? lista : []).map(normalizarOcupado).filter(Boolean)
+        } catch (erro) {
+            return
+        }
+        renderizarHorarios()
+    }
     function renderizarCalendario() {
         calendarGrid.innerHTML = ''
         calendarMonthLabel.textContent = `${meses[mesAtual]} ${anoAtual}`
@@ -85,8 +163,11 @@ document.addEventListener('DOMContentLoaded', () => {
             botaoDia.setAttribute('data-value', valorData)
 
                        const passado = dataDoDia < hoje
-            const domingo = dataDoDia.getDay() === 0 // barbearia fechada aos domingos
-            if (passado || domingo) {
+             const domingo = dataDoDia.getDay() === 0 // barbearia fechada aos domingos
+              const agora = new Date()
+              const hojeEncerrado = dataDoDia.getTime() === hoje.getTime() &&
+                ((agora.getHours() * 60) + agora.getMinutes()) >= paraMinutos(horariosDisponiveis[horariosDisponiveis.length - 1])
+            if (passado || domingo || hojeEncerrado) {
                 botaoDia.classList.add('disabled')
                 botaoDia.disabled = true
             }
@@ -102,9 +183,11 @@ document.addEventListener('DOMContentLoaded', () => {
             botaoDia.addEventListener('click', () => {
                 calendarGrid.querySelectorAll('.calendar-day.selected').forEach((el) => el.classList.remove('selected'))
                 botaoDia.classList.add('selected')
-                dataInput.value = valorData
+                               dataInput.value = valorData
                 horaInput.value = ''
+                ocupados = []
                 renderizarHorarios()
+                carregarOcupados(valorData)
                 limparErro()
                 atualizarBotaoSubmit()
             })
@@ -118,20 +201,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function renderizarHorarios() {
+        function renderizarHorarios() {
+        // se o horário que estava marcado ficou indisponível (passou, alguém agendou, mudou o serviço), desmarca e avisa
+        if (horaInput.value && motivoBloqueio(horaInput.value)) {
+            horaInput.value = ''
+            atualizarBotaoSubmit()
+            if (formError) formError.textContent = 'O horário escolhido ficou indisponível. Escolha outro horário.'
+        }
+
         timeSlotsWrapper.innerHTML = ''
         horariosDisponiveis.forEach((horario) => {
+            const motivo = motivoBloqueio(horario)
             const botaoHorario = document.createElement('button')
             botaoHorario.type = 'button'
             botaoHorario.className = 'time-slot'
             botaoHorario.textContent = horario
             botaoHorario.setAttribute('data-value', horario)
 
-            if (horaInput.value === horario) {
+            if (motivo) {
+                // fica bloqueado (cinza), mas continua clicável: se a pessoa clicar, aparece o aviso
+                botaoHorario.classList.add('disabled')
+                botaoHorario.setAttribute('aria-disabled', 'true')
+            } else if (horaInput.value === horario) {
                 botaoHorario.classList.add('selected')
             }
 
             botaoHorario.addEventListener('click', () => {
+                const motivoAgora = motivoBloqueio(horario) // confere de novo na hora do clique
+                if (motivoAgora) {
+                    if (formError) formError.textContent = mensagensBloqueio[motivoAgora]
+                    if (!botaoHorario.classList.contains('disabled')) renderizarHorarios()
+                    return
+                }
+
                 timeSlotsWrapper.querySelectorAll('.time-slot.selected').forEach((el) => el.classList.remove('selected'))
                 botaoHorario.classList.add('selected')
                 horaInput.value = horario
@@ -168,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     radios.forEach((radio) => {
         radio.addEventListener('change', () => {
             limparErro()
+            renderizarHorarios()
             atualizarBotaoSubmit()
         })
     })
@@ -192,11 +295,22 @@ document.addEventListener('DOMContentLoaded', () => {
     renderizarCalendario()
     renderizarHorarios()
     atualizarBotaoSubmit()
+
+        // com a página aberta: a cada 30s bloqueia os horários que acabaram de passar,
+    // e a cada 60s confere se alguém agendou enquanto a pessoa escolhia
+    setInterval(() => {
+        if (dataInput.value) renderizarHorarios()
+    }, 30000)
+    setInterval(() => {
+        if (dataInput.value && !document.hidden) carregarOcupados(dataInput.value)
+    }, 60000)
 })
 
 
 
+
 // ===== fecha o menu do celular ao clicar em um link da navbar =====
+
 document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.nav-toggle')
     const nav = document.querySelector('header nav')
