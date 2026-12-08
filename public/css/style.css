@@ -465,6 +465,7 @@ form.form > input[type="submit"]:disabled {
 
 .page-subtitle {
     color: var(--text-muted);
+    text-shadow: 2px 2px 4px rgb(0, 0, 0);
     max-width: 650px;
     margin: 18px auto 35px;
     text-align: center;
