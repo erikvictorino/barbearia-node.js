@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '18:00', '18:30'
     ]
         // ===== bloqueio de horários (já passou / já agendado / passa do fechamento) =====
-    const FECHAMENTO = (18 * 60) + 30 // a barbearia fecha às 18:30 (mesma regra do back-end)
+    const FECHAMENTO = 19 * 60 // fechamento às 19:00
     const DURACAO_PADRAO = 30         // minutos; só é usado se o back-end mandar apenas "HH:MM"
     const urlOcupados = form.getAttribute('data-url-ocupados')
     let ocupados = []                 // agendamentos do dia escolhido: [{ inicio, fim }] em minutos
