@@ -771,3 +771,68 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarPaginaCarrinho()
     iniciarEstoque()
 })
+
+// ========== TRANSICAO DO FUNDO CONFORME A ROLAGEM ==========
+
+document.addEventListener('DOMContentLoaded', () => {
+    const raiz = document.documentElement;
+    let quadroAgendado = false;
+
+    function atualizarFundoPelaRolagem() {
+        quadroAgendado = false;
+
+        const alturaTela =
+            window.innerHeight ||
+            document.documentElement.clientHeight;
+
+        const inicio = Math.max(110, alturaTela * 0.2);
+        const fim = inicio + (alturaTela * 1.55);
+
+        const progressoBruto = Math.min(
+            1,
+            Math.max(
+                0,
+                (window.scrollY - inicio) / (fim - inicio)
+            )
+        );
+
+        const progressoSuave =
+            progressoBruto *
+            progressoBruto *
+            (3 - 2 * progressoBruto);
+
+        raiz.style.setProperty(
+            '--scroll-bg-strength',
+            (progressoSuave * 0.68).toFixed(3)
+        );
+    }
+
+    function solicitarAtualizacao() {
+        if (quadroAgendado) return;
+
+        quadroAgendado = true;
+
+        window.requestAnimationFrame(
+            atualizarFundoPelaRolagem
+        );
+    }
+
+    window.addEventListener(
+        'scroll',
+        solicitarAtualizacao,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'resize',
+        solicitarAtualizacao,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'pageshow',
+        solicitarAtualizacao
+    );
+
+    atualizarFundoPelaRolagem();
+});
