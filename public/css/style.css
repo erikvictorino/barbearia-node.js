@@ -1419,3 +1419,10 @@ header nav ul li.nav-pilula {
         backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
     }
 }
+
+/* ===== NAVBAR: ao passar o cursor, o item selecionado "apaga" para a pílula destacar o que está sob o mouse ===== */
+@media (hover: hover) and (pointer: fine) {
+    header nav ul:hover li a.active:not(:hover) {
+        color: rgba(240, 236, 228, 0.72);
+    }
+}

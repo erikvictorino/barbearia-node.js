@@ -349,6 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let animacao = null
     let travadoAte = 0
     let aguardando = false
+    let emHover = false   // o cursor está em cima da navbar?
 
     // posição de um link dentro da lista
     function medir(link) {
@@ -385,8 +386,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // leva a pílula até o link (animar = false só posiciona)
-    function ir(link, animar) {
-        marcarAtivo(link)
+    // previa = true: só desliza a pílula até o link (hover), sem marcar como selecionado
+    function ir(link, animar, previa) {
+        if (!previa) marcarAtivo(link)
         if (!link) {
             pilula.style.opacity = '0'
             atual = null
@@ -397,11 +399,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const origem = pilula.style.opacity === '1' ? medirPilula() : null
         if (animacao) { animacao.cancel(); animacao = null }
 
-        atual = link
-        pos = destino
+        if (!previa) {
+            atual = link
+            pos = destino
+        }
         aplicar(destino)
         pilula.style.opacity = '1'
-        salvar()
+        if (!previa) salvar()
 
         if (!animar || reduzirMovimento || !origem || !pilula.animate) return
         const mudou = ['x', 'y', 'w', 'h'].some((k) => Math.abs(destino[k] - origem[k]) > 1)
@@ -444,7 +448,16 @@ document.addEventListener('DOMContentLoaded', () => {
         aguardando = false
         if (Date.now() < travadoAte) return
         const alvo = naSecaoProdutos() ? linkProdutos : linkInicio
-        if (alvo !== atual) ir(alvo, true)
+        if (alvo === atual) return
+        if (emHover) {
+            // o cursor está na navbar: troca o selecionado sem tirar a pílula de debaixo do cursor
+            atual = alvo
+            pos = medir(alvo)
+            marcarAtivo(alvo)
+            salvar()
+            return
+        }
+        ir(alvo, true)
     }
 
     // depois de um clique, ignora a rolagem por um instante para a pílula não "voltar" no meio do scroll suave
@@ -503,8 +516,32 @@ document.addEventListener('DOMContentLoaded', () => {
             ir(linkProdutos, true)
         })
     }
-})
 
+    // clicar nos outros links: a pílula para em cima do link clicado
+    // (a próxima página começa dali, sem "pular" de volta para o item antigo)
+    links.forEach((link) => {
+        if (naHome && (link === linkInicio || link === linkProdutos)) return // esses dois já têm tratamento próprio
+        link.addEventListener('click', (evento) => {
+            if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return
+            ir(link, true)
+        })
+    })
+
+    // passar o cursor: a pílula desliza até o link; ao sair da navbar, volta para o selecionado
+    // (só em dispositivos com mouse; no celular continua só no clique)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        links.forEach((link) => {
+            link.addEventListener('mouseenter', () => {
+                emHover = true
+                ir(link, true, true)
+            })
+        })
+        lista.addEventListener('mouseleave', () => {
+            emHover = false
+            if (atual) ir(atual, true)
+        })
+    }
+})
 // ========== CARRINHO / PEDIDOS / ESTOQUE (front-end) ==========
 document.addEventListener('DOMContentLoaded', () => {
     // INTEGRAÇÃO: quando o carrinho vier do back-end, substitua
