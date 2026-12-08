@@ -210,41 +210,185 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 
-// ===== navbar: troca "Início" por "Produtos" conforme a rolagem da página =====
+// ===== navbar: pílula líquida que desliza até a opção selecionada =====
 document.addEventListener('DOMContentLoaded', () => {
+    const lista = document.querySelector('header nav ul')
+    if (!lista) return
+    const links = Array.from(lista.querySelectorAll('li a'))
+    if (!links.length) return
+
     const secaoProdutos = document.getElementById('produtos')
-    if (!secaoProdutos) return
+    const linkInicio = links.find((a) => a.getAttribute('href') === '/')
+    const linkProdutos = links.find((a) => a.getAttribute('href') === '/#produtos')
+    const naHome = !!(secaoProdutos && linkInicio && linkProdutos)
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const CHAVE = 'navPilulaPos'
 
-    const linkInicio = document.querySelector('header nav a[href="/"]')
-    const linkProdutos = document.querySelector('header nav a[href="/#produtos"]')
-    if (!linkInicio || !linkProdutos) return
+    // cria a pílula (um <li> decorativo dentro da lista)
+    const pilula = document.createElement('li')
+    pilula.className = 'nav-pilula'
+    pilula.setAttribute('aria-hidden', 'true')
+    lista.appendChild(pilula)
 
+    let atual = null      // link onde a pílula está agora
+    let pos = null        // posição final da pílula {x, y, w, h}
+    let animacao = null
+    let travadoAte = 0
     let aguardando = false
 
-    function atualizarNavbar() {
-        aguardando = false
-        const topoDaSecao = secaoProdutos.getBoundingClientRect().top
-        const chegouNoFim = window.scrollY > 0 &&
-            (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
-        const naSecaoProdutos = topoDaSecao <= window.innerHeight * 0.45 || chegouNoFim
-
-        linkProdutos.classList.toggle('active', naSecaoProdutos)
-        linkInicio.classList.toggle('active', !naSecaoProdutos)
+    // posição de um link dentro da lista
+    function medir(link) {
+        const l = link.getBoundingClientRect()
+        const u = lista.getBoundingClientRect()
+        return { x: l.left - u.left - lista.clientLeft, y: l.top - u.top - lista.clientTop, w: l.width, h: l.height }
     }
 
-    window.addEventListener('scroll', () => {
-        if (aguardando) return
-        aguardando = true
-        window.requestAnimationFrame(atualizarNavbar)
-    }, { passive: true })
-    window.addEventListener('resize', atualizarNavbar)
+    // posição que a pílula está ocupando neste instante (mesmo no meio da animação)
+    function medirPilula() {
+        const l = pilula.getBoundingClientRect()
+        const u = lista.getBoundingClientRect()
+        return { x: l.left - u.left - lista.clientLeft, y: l.top - u.top - lista.clientTop, w: l.width, h: l.height }
+    }
 
-    linkInicio.addEventListener('click', (evento) => {
-        evento.preventDefault()
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-    })
+    function aplicar(p) {
+        pilula.style.width = p.w + 'px'
+        pilula.style.height = p.h + 'px'
+        pilula.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px)'
+    }
 
-    atualizarNavbar()
+    function quadro(p) {
+        return { width: p.w + 'px', height: p.h + 'px', transform: 'translate(' + p.x + 'px, ' + p.y + 'px)' }
+    }
+
+    function salvar() {
+        try {
+            sessionStorage.setItem(CHAVE, JSON.stringify(Object.assign({ vw: window.innerWidth }, pos)))
+        } catch (e) { /* sem storage: só não anima entre páginas */ }
+    }
+
+    function marcarAtivo(link) {
+        links.forEach((a) => a.classList.toggle('active', a === link))
+    }
+
+    // leva a pílula até o link (animar = false só posiciona)
+    function ir(link, animar) {
+        marcarAtivo(link)
+        if (!link) {
+            pilula.style.opacity = '0'
+            atual = null
+            pos = null
+            return
+        }
+        const destino = medir(link)
+        const origem = pilula.style.opacity === '1' ? medirPilula() : null
+        if (animacao) { animacao.cancel(); animacao = null }
+
+        atual = link
+        pos = destino
+        aplicar(destino)
+        pilula.style.opacity = '1'
+        salvar()
+
+        if (!animar || reduzirMovimento || !origem || !pilula.animate) return
+        const mudou = ['x', 'y', 'w', 'h'].some((k) => Math.abs(destino[k] - origem[k]) > 1)
+        if (!mudou) return
+
+        // "gota": no meio do caminho a pílula estica até cobrir origem e destino, depois encolhe no destino
+        const x1 = Math.min(origem.x, destino.x)
+        const y1 = Math.min(origem.y, destino.y)
+        const meio = {
+            x: x1,
+            y: y1,
+            w: Math.max(origem.x + origem.w, destino.x + destino.w) - x1,
+            h: Math.max(origem.y + origem.h, destino.y + destino.h) - y1
+        }
+        animacao = pilula.animate([
+            Object.assign(quadro(origem), { easing: 'cubic-bezier(.25, .8, .35, 1)' }),
+            Object.assign(quadro(meio), { offset: 0.4, easing: 'cubic-bezier(.3, 1.25, .5, 1)' }),
+            quadro(destino)
+        ], { duration: 560, easing: 'linear' })
+        animacao.onfinish = () => { animacao = null }
+    }
+
+    // na página inicial: está na seção Produtos? (mesma regra de antes)
+    function naSecaoProdutos() {
+        const topo = secaoProdutos.getBoundingClientRect().top
+        const chegouNoFim = window.scrollY > 0 &&
+            (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+        return topo <= window.innerHeight * 0.45 || chegouNoFim
+    }
+
+    // qual link representa a página atual
+    function linkDaPagina() {
+        if (naHome) return naSecaoProdutos() ? linkProdutos : linkInicio
+        return links.find((a) => {
+            try { return !a.hash && new URL(a.href, location.href).pathname === location.pathname } catch (e) { return false }
+        }) || null
+    }
+
+    function atualizarScroll() {
+        aguardando = false
+        if (Date.now() < travadoAte) return
+        const alvo = naSecaoProdutos() ? linkProdutos : linkInicio
+        if (alvo !== atual) ir(alvo, true)
+    }
+
+    // depois de um clique, ignora a rolagem por um instante para a pílula não "voltar" no meio do scroll suave
+    function travar() {
+        travadoAte = Date.now() + 900
+        setTimeout(atualizarScroll, 950)
+    }
+
+    // corrige a posição se o layout mudou (fontes, imagens, tela redimensionada)
+    function remedir() {
+        if (!atual || !pos) return
+        const novo = medir(atual)
+        if (['x', 'y', 'w', 'h'].some((k) => Math.abs(novo[k] - pos[k]) > 1)) ir(atual, false)
+    }
+
+    // --- início: começa de onde a pílula parou na página anterior e desliza até o link desta página ---
+    const alvoInicial = linkDaPagina()
+    let salvo = null
+    try { salvo = JSON.parse(sessionStorage.getItem(CHAVE) || 'null') } catch (e) { salvo = null }
+
+    if (alvoInicial && salvo && salvo.vw === window.innerWidth && !reduzirMovimento) {
+        pilula.style.transition = 'none'
+        aplicar(salvo)
+        pilula.style.opacity = '1'
+        void pilula.offsetWidth          // força o navegador a assentar a posição antiga
+        pilula.style.transition = ''
+        window.requestAnimationFrame(() => ir(alvoInicial, true))
+    } else {
+        ir(alvoInicial, false)
+    }
+
+    // --- eventos ---
+    window.addEventListener('resize', remedir)
+    // no celular, o menu abre e fecha: reposiciona a pílula quando a lista muda de tamanho
+    if ('ResizeObserver' in window) new ResizeObserver(remedir).observe(lista)
+    window.addEventListener('load', remedir)
+    window.addEventListener('pageshow', (e) => { if (e.persisted) ir(linkDaPagina(), false) })
+
+    if (naHome) {
+        window.addEventListener('scroll', () => {
+            if (aguardando) return
+            aguardando = true
+            window.requestAnimationFrame(atualizarScroll)
+        }, { passive: true })
+
+        // clicar em "Início" já estando na página inicial só volta ao topo (sem recarregar)
+        linkInicio.addEventListener('click', (evento) => {
+            evento.preventDefault()
+            travar()
+            ir(linkInicio, true)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        })
+
+        linkProdutos.addEventListener('click', () => {
+            travar()
+            ir(linkProdutos, true)
+        })
+    }
 })
 
 // ========== CARRINHO / PEDIDOS / ESTOQUE (front-end) ==========
