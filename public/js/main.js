@@ -246,3 +246,233 @@ document.addEventListener('DOMContentLoaded', () => {
 
     atualizarNavbar()
 })
+
+// ========== CARRINHO / PEDIDOS / ESTOQUE (front-end) ==========
+document.addEventListener('DOMContentLoaded', () => {
+    // INTEGRAÇÃO: quando o carrinho vier do back-end, substitua
+    // lerCarrinho/salvarCarrinho (ou remova e renderize pelo handlebars).
+    const CHAVE_CARRINHO = 'theBarberCarrinho'
+
+    function lerCarrinho() {
+        try {
+            const dados = JSON.parse(localStorage.getItem(CHAVE_CARRINHO))
+            return Array.isArray(dados) ? dados : []
+        } catch (e) {
+            return []
+        }
+    }
+
+    function salvarCarrinho(itens) {
+        try { localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens)) } catch (e) {}
+    }
+
+    function formatarMoeda(valor) {
+        return 'R$ ' + Number(valor).toFixed(2).replace('.', ',')
+    }
+
+    function limiteDeEstoque(valor) {
+        if (valor === null || valor === undefined || valor === '') return 999
+        const numero = Number(valor)
+        return Number.isNaN(numero) ? 999 : numero
+    }
+
+    function atualizarContadorCarrinho() {
+        const contador = document.getElementById('cartCount')
+        if (!contador) return
+        const total = lerCarrinho().reduce((soma, item) => soma + item.quantidade, 0)
+        contador.textContent = String(total)
+        contador.hidden = total === 0
+    }
+
+    function iniciarSelecaoProdutos() {
+        const form = document.getElementById('produtosForm')
+        if (!form) return
+
+        const botao = document.getElementById('addCarrinhoBtn')
+        const info = document.getElementById('produtosSelInfo')
+        const msg = document.getElementById('produtosMsg')
+        const cards = form.querySelectorAll('.produto-card')
+
+        cards.forEach((card) => {
+            const bruto = card.getAttribute('data-estoque')
+            const rotulo = card.querySelector('.produto-estoque')
+            const check = card.querySelector('.produto-check')
+            if (bruto === null || bruto === '' || !rotulo) return
+
+            const qtd = limiteDeEstoque(bruto)
+            if (qtd <= 0) {
+                rotulo.textContent = 'Esgotado'
+                rotulo.classList.add('esgotado')
+                card.classList.add('produto-esgotado')
+                if (check) check.disabled = true
+            } else {
+                rotulo.textContent = 'Em estoque: ' + qtd
+            }
+        })
+
+        function atualizar() {
+            const marcados = form.querySelectorAll('.produto-check:checked')
+            cards.forEach((card) => {
+                const check = card.querySelector('.produto-check')
+                const texto = card.querySelector('.produto-selecionar span')
+                const ativo = Boolean(check && check.checked)
+                card.classList.toggle('selecionado', ativo)
+                if (texto) texto.textContent = ativo ? '✓ Selecionado' : 'Selecionar'
+            })
+            if (info) {
+                info.textContent = marcados.length === 0
+                    ? 'Nenhum produto selecionado'
+                    : marcados.length + ' produto(s) selecionado(s)'
+            }
+            if (botao) botao.disabled = marcados.length === 0
+        }
+
+        form.addEventListener('change', atualizar)
+
+        form.addEventListener('submit', (evento) => {
+            // INTEGRAÇÃO: apague este bloco inteiro (até o fim do listener) e deixe o
+            // formulário enviar o POST normal; o back-end monta o carrinho.
+            evento.preventDefault()
+            const marcados = form.querySelectorAll('.produto-check:checked')
+            if (marcados.length === 0) return
+
+            const carrinho = lerCarrinho()
+            marcados.forEach((check) => {
+                const card = check.closest('.produto-card')
+                const id = card.getAttribute('data-id')
+                const max = limiteDeEstoque(card.getAttribute('data-estoque'))
+                const existente = carrinho.find((item) => item.id === id)
+
+                if (existente) {
+                    existente.quantidade = Math.min(existente.quantidade + 1, max)
+                    existente.estoque = max
+                } else {
+                    carrinho.push({
+                        id,
+                        nome: card.getAttribute('data-nome'),
+                        preco: Number(card.getAttribute('data-preco')) || 0,
+                        image: card.getAttribute('data-image') || '',
+                        estoque: max,
+                        quantidade: 1
+                    })
+                }
+                check.checked = false
+            })
+
+            salvarCarrinho(carrinho)
+            atualizarContadorCarrinho()
+            atualizar()
+            if (msg) msg.innerHTML = 'Produto(s) adicionado(s) ao carrinho. <a href="/carrinho">Ver carrinho</a>'
+        })
+
+        atualizar()
+    }
+
+    function iniciarPaginaCarrinho() {
+        const lista = document.getElementById('carrinhoItens')
+        const modelo = document.getElementById('tplCarrinhoItem')
+        const form = document.getElementById('carrinhoForm')
+        if (!lista || !modelo || !form) return
+
+        const vazio = document.getElementById('carrinhoVazio')
+        const campos = document.getElementById('carrinhoCampos')
+        const totalEl = document.getElementById('carrinhoTotal')
+        const totalItensEl = document.getElementById('carrinhoTotalItens')
+        const botao = document.getElementById('carrinhoPronto')
+        const erro = document.getElementById('carrinhoErro')
+
+        function desenhar() {
+            const itens = lerCarrinho()
+            lista.innerHTML = ''
+
+            let total = 0
+            let quantidadeTotal = 0
+
+            itens.forEach((item) => {
+                const no = modelo.content.firstElementChild.cloneNode(true)
+                no.setAttribute('data-id', item.id)
+                no.querySelector('.ci-nome').textContent = item.nome
+                no.querySelector('.ci-unit').textContent = formatarMoeda(item.preco)
+                no.querySelector('.ci-subtotal').textContent = formatarMoeda(item.preco * item.quantidade)
+                no.querySelector('.qtd-valor').textContent = String(item.quantidade)
+                no.querySelector('[data-acao="menos"]').disabled = item.quantidade <= 1
+                no.querySelector('[data-acao="mais"]').disabled = item.quantidade >= limiteDeEstoque(item.estoque)
+                lista.appendChild(no)
+
+                total += item.preco * item.quantidade
+                quantidadeTotal += item.quantidade
+            })
+
+            vazio.hidden = itens.length > 0
+            form.hidden = itens.length === 0
+            totalEl.textContent = formatarMoeda(total)
+            totalItensEl.textContent = quantidadeTotal + ' item(ns)'
+            if (erro) erro.textContent = ''
+        }
+
+        lista.addEventListener('click', (evento) => {
+            const alvo = evento.target.closest('button[data-acao]')
+            if (!alvo) return
+
+            const id = alvo.closest('.carrinho-item').getAttribute('data-id')
+            let itens = lerCarrinho()
+            const item = itens.find((i) => i.id === id)
+            if (!item) return
+
+            const acao = alvo.getAttribute('data-acao')
+            if (acao === 'mais' && item.quantidade < limiteDeEstoque(item.estoque)) item.quantidade += 1
+            if (acao === 'menos' && item.quantidade > 1) item.quantidade -= 1
+            if (acao === 'remover') itens = itens.filter((i) => i.id !== id)
+
+            salvarCarrinho(itens)
+            atualizarContadorCarrinho()
+            desenhar()
+        })
+
+        function criarCampo(nome, valor) {
+            const input = document.createElement('input')
+            input.type = 'hidden'
+            input.name = nome
+            input.value = valor
+            return input
+        }
+
+        form.addEventListener('submit', (evento) => {
+            const itens = lerCarrinho()
+            if (itens.length === 0) {
+                evento.preventDefault()
+                if (erro) erro.textContent = 'Seu carrinho está vazio.'
+                return
+            }
+
+            campos.innerHTML = ''
+            itens.forEach((item, i) => {
+                campos.appendChild(criarCampo('itens[' + i + '][produtoId]', item.id))
+                campos.appendChild(criarCampo('itens[' + i + '][quantidade]', item.quantidade))
+            })
+
+            botao.disabled = true
+            botao.value = 'Finalizando...'
+
+            // INTEGRAÇÃO: limpe o carrinho só depois que o back-end confirmar o pedido
+            salvarCarrinho([])
+        })
+
+        desenhar()
+    }
+
+    function iniciarEstoque() {
+        document.querySelectorAll('.estoque-badge[data-estoque]').forEach((el) => {
+            const bruto = el.getAttribute('data-estoque')
+            if (bruto === '') return
+            const qtd = Number(bruto)
+            if (qtd <= 0) el.classList.add('estoque-zero')
+            else if (qtd <= 3) el.classList.add('estoque-baixo')
+        })
+    }
+
+    atualizarContadorCarrinho()
+    iniciarSelecaoProdutos()
+    iniciarPaginaCarrinho()
+    iniciarEstoque()
+})

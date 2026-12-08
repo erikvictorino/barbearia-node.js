@@ -28,9 +28,11 @@
                     {{!-- botão de Agendamentos que só o barbeiro pode ver --}}
                     <li><a href="/addServico">+ Adicionar serviço</a></li>
                     <li><a href="/addProduto">+ Adicionar produto</a></li>
+                    <li><a href="/pedidosAll">Pedidos</a></li>
                     <li><a href="/agendamentosAll">Agendamentos</a></li>
                     <li><a href="/clienteAll">Clientes</a></li>
                   {{else}}
+                    <li><a href="/carrinho">Carrinho <span class="cart-count" id="cartCount" hidden>0</span></a></li>
                     <li><a href="/agendamento">Agendamento</a></li>
                     <li><a href="/contato">Contato</a></li>
                   {{/if}}

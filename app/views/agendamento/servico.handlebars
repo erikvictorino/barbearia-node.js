@@ -75,21 +75,52 @@
 
 
 
-        {{!-- ===== PRODUTOS: ficam sempre abaixo dos serviços ===== --}}
-    <section class="produtos-section" id="produtos">
-        <h2 class="produtos-title">Produtos</h2>
-        <p class="produtos-subtitle">Conheça os produtos disponíveis na barbearia</p>
+       <section class="produtos-section" id="produtos">
+    <h2 class="produtos-title">Produtos</h2>
+    <p class="produtos-subtitle">Conheça os produtos disponíveis na barbearia</p>
 
-        {{#if isAdmin}}
-        <div class="produtos-admin-bar">
-            <a href="/addProduto" class="produto-btn">+ Adicionar produto</a>
-        </div>
-        {{/if}}
+    {{#if isAdmin}}
+    <div class="produtos-admin-bar">
+        <a href="/addProduto" class="produto-btn">+ Adicionar produto</a>
+    </div>
 
+    {{!-- TABELA DE ESTOQUE: fica antes dos cards, só para o admin --}}
+    <div class="estoque-card">
+        <h3 class="estoque-titulo">Controle de estoque</h3>
         {{#if produtos.length}}
+        <div class="tabela-wrap">
+            <table class="tabela">
+                <thead>
+                    <tr><th>Produto</th><th>Preço</th><th>Disponível</th></tr>
+                </thead>
+                <tbody>
+                    {{#each produtos}}
+                    <tr>
+                        <td>{{this.nome}}</td>
+                        <td>R$ {{this.precoFormatado}}</td>
+                        <td><span class="estoque-badge" data-estoque="{{this.estoque}}">{{this.estoque}}</span></td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{else}}
+        <p class="produto-vazio">Nenhum produto cadastrado no momento.</p>
+        {{/if}}
+    </div>
+    {{/if}}
+
+    {{#if produtos.length}}
+    {{!-- INTEGRAÇÃO: action do back-end que adiciona ao carrinho --}}
+    <form action="/carrinho" method="POST" id="produtosForm" autocomplete="off">
         <ul class="produto-list">
             {{#each produtos}}
-            <li class="produto-card">
+            <li class="produto-card"
+                data-id="{{this.id}}"
+                data-nome="{{this.nome}}"
+                data-preco="{{this.preco}}"
+                data-image="{{this.image}}"
+                data-estoque="{{this.estoque}}">
                 {{#if this.image}}
                 <img src="{{this.image}}" alt="{{this.nome}}">
                 {{else}}
@@ -98,11 +129,23 @@
                 <h3>{{this.nome}}</h3>
                 {{#if this.descricao}}<p class="produto-descricao">{{this.descricao}}</p>{{/if}}
                 <span class="produto-preco">R$ {{this.precoFormatado}}</span>
+                <span class="produto-estoque"></span>
+
                 {{#if this.link}}
                 <div class="produto-actions">
                     <a href="{{this.link}}" target="_blank" rel="noopener noreferrer" class="produto-btn">Ver produto</a>
                 </div>
                 {{/if}}
+
+                {{#if ../user}}{{#unless ../isAdmin}}
+                <div class="produto-actions">
+                    <label class="produto-selecionar">
+                        <input type="checkbox" name="produtosIds" value="{{this.id}}" class="produto-check">
+                        <span>Selecionar</span>
+                    </label>
+                </div>
+                {{/unless}}{{/if}}
+
                 {{#if ../isAdmin}}
                 <div class="produto-actions">
                     <a href="/editProduto/{{this.id}}" class="produto-btn produto-btn-edit">Editar</a>
@@ -111,7 +154,16 @@
             </li>
             {{/each}}
         </ul>
-        {{else}}
-        <p class="produto-vazio">Nenhum produto cadastrado no momento.</p>
-        {{/if}}
-    </section>
+
+        {{#if user}}{{#unless isAdmin}}
+        <div class="carrinho-bar">
+            <p class="carrinho-bar-info" id="produtosSelInfo">Nenhum produto selecionado</p>
+            <input type="submit" value="Adicionar ao carrinho" class="btn-agendar" id="addCarrinhoBtn" disabled>
+            <p class="carrinho-msg" id="produtosMsg"></p>
+        </div>
+        {{/unless}}{{/if}}
+    </form>
+    {{else}}
+    <p class="produto-vazio">Nenhum produto cadastrado no momento.</p>
+    {{/if}}
+</section>

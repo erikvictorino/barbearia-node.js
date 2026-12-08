@@ -1363,3 +1363,215 @@ form.form > input[type="submit"]:focus {
 form.form > input[type="submit"]:active {
     transform: translateY(0);
 }
+[hidden] { display: none !important; }
+
+/* botão padrão (igual ao Agendar) */
+.btn-agendar,
+.form input.btn-agendar,
+.form button.btn-agendar {
+    background: var(--btn-grad);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 10px auto 0;
+    cursor: pointer;
+    min-width: 180px;
+    width: auto;
+    display: block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
+}
+.btn-agendar:hover:not(:disabled),
+.form input.btn-agendar:hover:not(:disabled),
+.form button.btn-agendar:hover:not(:disabled) {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
+}
+.btn-agendar:disabled,
+.form input.btn-agendar:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== NAVBAR: contador do carrinho ===== */
+.cart-count {
+    display: inline-block;
+    min-width: 18px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    border-radius: 50px;
+    background: var(--btn-grad);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+/* ===== PRODUTOS: seleção (cliente) ===== */
+.produto-card.selecionado {
+    border-color: rgba(201, 168, 76, 0.7);
+    box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.produto-card.produto-esgotado { opacity: 0.55; }
+.produto-estoque {
+    width: 100%;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+.produto-estoque.esgotado { color: #e07a7a; }
+
+.produto-selecionar { display: inline-block; cursor: pointer; }
+.produto-selecionar input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.produto-selecionar span {
+    display: inline-block;
+    color: rgba(240, 236, 228, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.25s ease;
+}
+.produto-selecionar:hover span { border-color: rgba(138, 158, 58, 0.5); }
+.produto-selecionar input:checked + span {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(90, 122, 46, 0.6), rgba(201, 168, 76, 0.4));
+    border-color: rgba(138, 158, 58, 0.6);
+}
+.produto-selecionar input:focus-visible + span { box-shadow: var(--focus-shadow); }
+.produto-selecionar input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+
+.carrinho-bar { margin-top: 26px; text-align: center; }
+.carrinho-bar-info { color: var(--text-muted); font-size: 13px; }
+.carrinho-msg {
+    min-height: 16px;
+    margin-top: 10px;
+    color: var(--gold-light);
+    font-size: 13px;
+}
+.carrinho-msg a { color: var(--gold-light); text-decoration: underline; }
+
+/* ===== CARRINHO (página do cliente) ===== */
+.carrinho-item { margin-bottom: 16px; }
+.carrinho-resumo { margin-top: 20px; }
+.carrinho-qtd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+.qtd-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.qtd-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    border-color: rgba(138, 158, 58, 0.5);
+}
+.qtd-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.qtd-valor {
+    min-width: 28px;
+    text-align: center;
+    color: var(--text);
+    font-weight: 700;
+}
+.carrinho-remover {
+    padding: 9px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(224, 122, 122, 0.4);
+    background: rgba(224, 122, 122, 0.1);
+    color: #e07a7a;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.carrinho-remover:hover { background: rgba(224, 122, 122, 0.25); color: #fff; }
+
+/* ===== ESTOQUE (tabela do admin) ===== */
+.estoque-card {
+    width: 100%;
+    margin: 0 auto 28px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.estoque-titulo {
+    font-family: var(--font-title);
+    color: var(--text);
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+.tabela-wrap { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela th {
+    text-align: left;
+    padding: 10px 12px;
+    font-family: var(--font-title);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tabela td {
+    padding: 10px 12px;
+    color: var(--text);
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tabela th:last-child,
+.tabela td:last-child { text-align: center; }
+.estoque-badge {
+    display: inline-block;
+    min-width: 36px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: var(--btn-grad);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+.estoque-badge.estoque-baixo {
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(232, 201, 122, 0.85));
+    color: #2a2008;
+}
+.estoque-badge.estoque-zero {
+    background: rgba(224, 122, 122, 0.85);
+    color: #2a0808;
+}
