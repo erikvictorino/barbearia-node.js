@@ -1,9 +1,5 @@
 /* ========== style.css ========== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
     --glass-bg: rgba(20, 15, 10, 0.45);
@@ -26,9 +22,8 @@
     --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-html {
-    background-color: #0a0804;
-}
+html { background-color: #0a0804; scroll-behavior: smooth; }
+[hidden] { display: none !important; }
 
 body {
     font-family: var(--font-body);
@@ -64,14 +59,22 @@ body::before {
     pointer-events: none;
 }
 
-/* ===== GLASS CARD ===== */
-.form {
+/* ===== GLASS CARD (formulários e seção de produtos) ===== */
+.form,
+.produtos-section {
     position: relative;
     z-index: 1;
     background: var(--glass-bg);
     backdrop-filter: var(--blur) saturate(180%);
     -webkit-backdrop-filter: var(--blur) saturate(180%);
     border-radius: 28px;
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-top);
+    box-shadow: var(--glass-shadow);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.00) 50%);
+}
+
+.form {
     padding: 44px 52px;
     margin-top: 90px;
     margin-bottom: 70px;
@@ -79,10 +82,6 @@ body::before {
     max-width: 93vw;
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--glass-border);
-    border-top: 1px solid var(--glass-border-top);
-    box-shadow: var(--glass-shadow);
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.00) 50%);
     animation: fadeUp 0.5s ease forwards;
 }
 
@@ -91,7 +90,8 @@ body::before {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.form::before {
+.form::before,
+.produtos-section::before {
     content: '';
     position: absolute;
     top: 0;
@@ -140,14 +140,12 @@ body::before {
     transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
 
-.form input::placeholder {
-    color: rgba(240, 236, 228, 0.3);
-}
+.form input::placeholder,
+.form textarea::placeholder { color: rgba(240, 236, 228, 0.3); }
 
 /* Foco e hover: degradê verde → amarelo */
-.form input:hover {
-    border-color: rgba(138, 158, 58, 0.4);
-}
+.form input:hover,
+.form textarea:hover { border-color: rgba(138, 158, 58, 0.4); }
 
 .form input:focus {
     border-color: transparent;
@@ -159,7 +157,28 @@ body::before {
     border: 1.5px solid transparent;
 }
 
-/* ===== BOTÃO DO FORM ===== */
+.form textarea {
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    width: 100%;
+    font-size: 15px;
+    font-family: var(--font-body);
+    outline: none;
+    resize: vertical;
+    min-height: 90px;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.form textarea:focus {
+    border-color: rgba(138, 158, 58, 0.8);
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: var(--focus-shadow);
+}
+
+/* ===== BOTÃO DO FORM (login etc.) ===== */
 .form button {
     background: var(--btn-grad);
     color: #ffffff;
@@ -184,9 +203,7 @@ body::before {
     box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
 }
 
-.form button:active {
-    transform: translateY(0);
-}
+.form button:active { transform: translateY(0); }
 
 /* ===== LINKS DO FORM ===== */
 .form a {
@@ -199,9 +216,19 @@ body::before {
     transition: color 0.25s;
 }
 
-.form a:hover {
-    color: var(--gold-light);
-    text-decoration: underline;
+.form a:hover { color: var(--gold-light); text-decoration: underline; }
+
+/* ===== IMAGEM DENTRO DOS FORMULÁRIOS ===== */
+.form img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 12px;
 }
 
 /* ===== HEADER / NAV ===== */
@@ -247,23 +274,11 @@ header {
 }
 
 /* Animação das 3 linhas → X quando aberto */
-.nav-toggle.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-.nav-toggle.open span:nth-child(2) {
-    opacity: 0;
-}
-
-.nav-toggle.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-}
-
-header nav {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
+header nav { width: 100%; display: flex; justify-content: center; }
 
 header nav ul {
     list-style: none;
@@ -303,6 +318,29 @@ header nav ul li a:hover {
     transform: translateY(-1px);
 }
 
+/* link ativo (Início / Produtos) */
+header nav ul li a.active {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    border-color: rgba(138, 158, 58, 0.5);
+    border-top-color: rgba(201, 168, 76, 0.7);
+}
+
+/* contador do carrinho */
+.cart-count {
+    display: inline-block;
+    min-width: 18px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    border-radius: 50px;
+    background: var(--btn-grad);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
 /* ===== FOOTER ===== */
 footer {
     position: fixed;
@@ -318,60 +356,71 @@ footer {
     backdrop-filter: blur(6px);
 }
 
-/* ===== RESPONSIVO — MOBILE ===== */
-@media (max-width: 768px) {
-    .form {
-        padding: 32px 22px;
-        border-radius: 20px;
-        margin-top: 70px;
-        margin-bottom: 60px;
-    }
+/* ========== BOTÃO PRINCIPAL VERDE (Agendar, Cadastrar, Concluir, Pronto) ========== */
+form.form > input[type="submit"],
+.btn-concluir,
+.btn-agendar,
+.form input.btn-agendar,
+.form button.btn-agendar,
+.service-empty .empty-link {
+    background: var(--btn-grad);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 10px auto 0;
+    cursor: pointer;
+    min-width: 180px;
+    width: auto;
+    align-self: center;
+    display: block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
+}
 
-    /* Mostra o hamburguer */
-    .nav-toggle {
-        display: flex;
-    }
+form.form > input[type="submit"] { margin-top: 28px; }
+.btn-concluir { margin-top: 16px; }
 
-    header {
-        padding: 12px 20px;
-        min-height: 56px;
-        justify-content: flex-start;
-    }
+/* link "Cadastrar serviço" (estado vazio) é um <a>, não ocupa a linha toda */
+.service-empty .empty-link {
+    display: inline-block;
+    margin: 16px 0 0;
+    min-width: 0;
+    text-decoration: none;
+}
 
-    header nav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: rgba(10, 8, 4, 0.92);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.35s ease, padding 0.35s ease;
-        padding: 0 20px;
-    }
+form.form > input[type="submit"]:hover:not(:disabled),
+.btn-concluir:hover:not(:disabled),
+.btn-agendar:hover:not(:disabled),
+.form input.btn-agendar:hover:not(:disabled),
+.form button.btn-agendar:hover:not(:disabled),
+.service-empty .empty-link:hover {
+    background: var(--btn-hover);
+    color: #ffffff;
+    border: none;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
+    text-decoration: none;
+}
 
-    /* Menu aberto */
-    header nav.open {
-        max-height: 400px;
-        padding: 16px 20px;
-    }
+form.form > input[type="submit"]:active:not(:disabled),
+.btn-concluir:active:not(:disabled),
+.btn-agendar:active:not(:disabled),
+.form input.btn-agendar:active:not(:disabled),
+.form button.btn-agendar:active:not(:disabled),
+.service-empty .empty-link:active { transform: translateY(0); }
 
-    header nav ul {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-    }
-
-    header nav ul li a {
-        display: block;
-        text-align: center;
-        border-radius: 14px;
-        padding: 12px 20px;
-        font-size: 13px;
-    }
+.btn-agendar:disabled,
+.form input.btn-agendar:disabled,
+form.form > input[type="submit"]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* ========== AGENDAMENTO / SERVIÇOS ========== */
@@ -401,10 +450,7 @@ footer {
     margin-bottom: 28px;
 }
 
-.agendamento-form {
-    width: 760px;
-    max-width: 95vw;
-}
+.agendamento-form { width: 760px; max-width: 95vw; }
 
 .agendamento-form .section-label {
     color: var(--text-muted);
@@ -417,9 +463,7 @@ footer {
     display: block;
 }
 
-.agendamento-form .section-label:first-of-type {
-    margin-top: 0;
-}
+.agendamento-form .section-label:first-of-type { margin-top: 0; }
 
 /* ===== LISTA DE SERVIÇOS (CARDS) ===== */
 .service-list {
@@ -429,9 +473,7 @@ footer {
     gap: 16px;
 }
 
-.service-item {
-    position: relative;
-}
+.service-item { position: relative; }
 
 .agendamento-form .service-card {
     position: relative;
@@ -449,13 +491,14 @@ footer {
     pointer-events: none;
 }
 
-.service-card-inner {
+/* card de vidro (serviço e produto) */
+.service-card-inner,
+.produto-card {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 18px 14px 20px;
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -464,10 +507,12 @@ footer {
     border-top: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: all 0.25s ease;
-    height: 100%;
 }
 
-.service-card:hover .service-card-inner {
+.service-card-inner { padding: 18px 14px 20px; height: 100%; }
+
+.service-card:hover .service-card-inner,
+.produto-card:hover {
     transform: translateY(-3px);
     border-color: rgba(138, 158, 58, 0.5);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -502,11 +547,7 @@ footer {
     letter-spacing: normal;
 }
 
-.service-card-inner h2 {
-    color: var(--gold-light);
-    font-size: 13px;
-    font-weight: 600;
-}
+.service-card-inner h2 { color: var(--gold-light); font-size: 13px; font-weight: 600; }
 
 .service-card-inner .edit-link {
     margin-top: 10px;
@@ -518,10 +559,7 @@ footer {
     display: inline-block;
 }
 
-.service-card-inner .edit-link:hover {
-    color: var(--gold-light);
-    text-decoration: underline;
-}
+.service-card-inner .edit-link:hover { color: var(--gold-light); text-decoration: underline; }
 
 .check-badge {
     position: absolute;
@@ -542,10 +580,7 @@ footer {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
-.service-radio:checked ~ .check-badge {
-    opacity: 1;
-    transform: scale(1);
-}
+.service-radio:checked ~ .check-badge { opacity: 1; transform: scale(1); }
 
 /* ===== CALENDÁRIO ===== */
 .calendar-card {
@@ -575,23 +610,29 @@ footer {
     text-transform: capitalize;
 }
 
-.agendamento-form .calendar-nav {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: var(--text);
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    padding: 0;
+/* reset comum dos botões do calendário e dos horários */
+.agendamento-form .calendar-nav,
+.agendamento-form .calendar-day,
+.agendamento-form .time-slot {
     margin: 0;
     min-width: 0;
-    font-size: 16px;
-    font-weight: 400;
+    color: var(--text);
     letter-spacing: normal;
     text-transform: none;
     box-shadow: none;
     cursor: pointer;
     transition: all 0.2s ease;
+}
+
+.agendamento-form .calendar-nav {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -604,10 +645,7 @@ footer {
     box-shadow: none;
 }
 
-.agendamento-form .calendar-nav:disabled {
-    opacity: 0.25;
-    cursor: not-allowed;
-}
+.agendamento-form .calendar-nav:disabled { opacity: 0.25; cursor: not-allowed; }
 
 .calendar-weekdays {
     display: grid;
@@ -620,11 +658,7 @@ footer {
     margin-bottom: 8px;
 }
 
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-}
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 
 .agendamento-form .calendar-day {
     aspect-ratio: 1 / 1;
@@ -632,19 +666,11 @@ footer {
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    color: var(--text);
     font-size: 13px;
     font-weight: 400;
-    letter-spacing: normal;
-    text-transform: none;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 0;
-    margin: 0;
-    min-width: 0;
-    box-shadow: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
 }
 
 .agendamento-form .calendar-day:hover:not(.disabled) {
@@ -654,10 +680,7 @@ footer {
     box-shadow: none;
 }
 
-.agendamento-form .calendar-day.empty {
-    visibility: hidden;
-    cursor: default;
-}
+.agendamento-form .calendar-day.empty { visibility: hidden; cursor: default; }
 
 .agendamento-form .calendar-day.disabled {
     color: rgba(240, 236, 228, 0.2);
@@ -665,9 +688,7 @@ footer {
     background: transparent;
 }
 
-.agendamento-form .calendar-day.today {
-    border-color: var(--gold);
-}
+.agendamento-form .calendar-day.today { border-color: var(--gold); }
 
 .agendamento-form .calendar-day.selected {
     background: var(--btn-grad);
@@ -678,28 +699,16 @@ footer {
 }
 
 /* ===== HORÁRIOS ===== */
-.time-slots {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-}
+.time-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 
 .agendamento-form .time-slot {
     padding: 10px 14px;
-    margin: 0;
-    min-width: 0;
     width: 100%;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.13);
-    color: var(--text);
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: normal;
-    text-transform: none;
-    box-shadow: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
 }
 
 .agendamento-form .time-slot:hover:not(.disabled) {
@@ -716,10 +725,7 @@ footer {
     box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5);
 }
 
-.agendamento-form .time-slot.disabled {
-    opacity: 0.25;
-    cursor: not-allowed;
-}
+.agendamento-form .time-slot.disabled { opacity: 0.25; cursor: not-allowed; }
 
 /* ===== ERRO DE FORMULÁRIO ===== */
 .form-error {
@@ -728,63 +734,6 @@ footer {
     text-align: center;
     min-height: 16px;
     margin-top: 18px;
-}
-
-/* ===== BOTÃO SUBMIT (input) ===== */
-.agendamento-form input[type="submit"] {
-    background: var(--btn-grad);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 28px;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 10px auto 0;
-    cursor: pointer;
-    min-width: 180px;
-    width: auto;
-    display: block;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-}
-
-.agendamento-form input[type="submit"]:hover:not(:disabled) {
-    background: var(--btn-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
-}
-
-.agendamento-form input[type="submit"]:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-}
-
-/* ===== RESPONSIVO — AGENDAMENTO ===== */
-@media (max-width: 768px) {
-    .agendamento-page {
-        padding: 90px 14px 70px;
-    }
-
-    .agendamento-form {
-        width: 100%;
-    }
-
-    .service-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .time-slots {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .service-list {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* ========== FLASH MESSAGE ========== */
@@ -808,7 +757,7 @@ footer {
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* ========== LISTA DE AGENDAMENTOS (DASHBOARD) ========== */
+/* ========== LISTA DE AGENDAMENTOS / PEDIDOS ========== */
 .agendamento-lista {
     width: 760px;
     max-width: 95vw;
@@ -864,16 +813,14 @@ footer {
     white-space: nowrap;
 }
 
-.agendamento-info p {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 6px;
+.status-pendente {
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(232, 201, 122, 0.85));
+    color: #2a2008;
+    box-shadow: 0 2px 10px rgba(201, 168, 76, 0.35);
 }
 
-.agendamento-info p strong {
-    color: var(--text);
-    font-weight: 600;
-}
+.agendamento-info p { color: var(--text-muted); font-size: 14px; margin-bottom: 6px; }
+.agendamento-info p strong { color: var(--text); font-weight: 600; }
 
 .agendamento-servicos-titulo {
     font-family: var(--font-title);
@@ -892,22 +839,10 @@ footer {
     margin-bottom: 8px;
 }
 
-.agendamento-card .servico p {
-    color: var(--text-muted);
-    font-size: 13px;
-    margin-bottom: 4px;
-}
+.agendamento-card .servico p { color: var(--text-muted); font-size: 13px; margin-bottom: 4px; }
 
-.agendamento-vazio {
-    grid-column: 1 / -1;
-    text-align: center;
-}
-
-.agendamento-vazio p {
-    color: var(--text-muted);
-    font-size: 15px;
-    margin-bottom: 12px;
-}
+.agendamento-vazio { grid-column: 1 / -1; text-align: center; }
+.agendamento-vazio p { color: var(--text-muted); font-size: 15px; margin-bottom: 12px; }
 
 .agendamento-vazio a {
     color: var(--gold-light);
@@ -918,22 +853,9 @@ footer {
     text-transform: uppercase;
 }
 
-.agendamento-vazio a:hover {
-    text-decoration: underline;
-}
+.agendamento-vazio a:hover { text-decoration: underline; }
 
-@media (max-width: 768px) {
-    .agendamento-lista {
-        grid-template-columns: 1fr;
-        width: 100%;
-    }
-
-    .flash-message {
-        margin-top: 80px;
-        font-size: 12px;
-        padding: 10px 18px;
-    }
-}
+.concluir-form { margin-top: 16px; }
 
 /* ========== ESTADO VAZIO DE SERVIÇOS ========== */
 .label-opcional {
@@ -965,145 +887,15 @@ footer {
     margin-bottom: 8px;
 }
 
-.service-empty span {
-    display: block;
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* ========== DEPOIS ========== */
-.service-empty .empty-link {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 14px 28px;
-    border-radius: 12px;
-    border: none;
-    background: var(--btn-grad);
-    color: #ffffff;
-    text-decoration: none;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-    transition: all 0.3s ease;
-}
-
-.service-empty .empty-link:hover {
-    color: #ffffff;
-    background: var(--btn-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
-    text-decoration: none;
-}
-
-.service-empty .empty-link:active {
-    transform: translateY(0);
-}
-
-/* ========== ADMIN: STATUS E BOTÃO CONCLUIR ========== */
-.status-pendente {
-    background: linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(232, 201, 122, 0.85));
-    color: #2a2008;
-    box-shadow: 0 2px 10px rgba(201, 168, 76, 0.35);
-}
-
-.concluir-form {
-    margin-top: 16px;
-}
-
-.btn-concluir {
-    background: var(--btn-grad);
-    background-image: var(--btn-grad);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 28px;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 16px auto 0;
-    cursor: pointer;
-    min-width: 180px;
-    width: auto;
-    align-self: center;
-    display: block;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-}
-
-.btn-concluir:hover {
-    background: var(--btn-hover);
-    background-image: var(--btn-hover);
-    color: #ffffff;
-    border: none;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
-}
-
-.btn-concluir:focus {
-    background: var(--btn-grad);
-    background-image: var(--btn-grad);
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-}
-
-.btn-concluir:active {
-    transform: translateY(0);
-}
-
-/* ===== IMAGEM DENTRO DOS FORMULÁRIOS (editar serviço) ===== */
-.form img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: 260px;
-    object-fit: cover;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    margin-bottom: 12px;
-}
+.service-empty span { display: block; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
 
 /* ========== PRODUTOS (abaixo dos serviços) ========== */
-html {
-    scroll-behavior: smooth;
-}
-
 .produtos-section {
-    position: relative;
-    z-index: 1;
     width: 760px;
     max-width: 95vw;
     margin: 0 auto 40px;
     padding: 36px 40px 40px;
     scroll-margin-top: 90px;
-    background: var(--glass-bg);
-    backdrop-filter: var(--blur) saturate(180%);
-    -webkit-backdrop-filter: var(--blur) saturate(180%);
-    border-radius: 28px;
-    border: 1px solid var(--glass-border);
-    border-top: 1px solid var(--glass-border-top);
-    box-shadow: var(--glass-shadow);
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.00) 50%);
-}
-
-.produtos-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 2px;
-    border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, transparent, var(--green-mid), var(--gold), transparent);
-    opacity: 0.7;
 }
 
 .produtos-title {
@@ -1124,6 +916,8 @@ html {
     margin-bottom: 26px;
 }
 
+.produtos-admin-bar { display: flex; justify-content: center; margin-bottom: 22px; }
+
 .produto-list {
     list-style: none;
     display: grid;
@@ -1137,26 +931,7 @@ html {
     justify-content: flex-start;
     width: 100%;
     height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
     padding: 18px 20px 22px;
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: all 0.25s ease;
-}
-
-.produto-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(138, 158, 58, 0.5);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* foto do produto (<img>) ou espaço reservado (<div class="produto-img">) */
@@ -1170,9 +945,7 @@ html {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
-.produto-card img {
-    object-fit: cover;
-}
+.produto-card img { object-fit: cover; }
 
 .produto-img {
     display: flex;
@@ -1199,6 +972,8 @@ html {
     line-height: 1.4;
     margin-bottom: 8px;
     width: 100%;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
 }
 
 .produto-preco {
@@ -1209,69 +984,15 @@ html {
     width: 100%;
 }
 
-@media (max-width: 768px) {
-    .produtos-section {
-        width: 100%;
-        padding: 30px 20px 32px;
-        border-radius: 20px;
-        scroll-margin-top: 70px;
-    }
+.produto-estoque { width: 100%; margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+.produto-estoque.esgotado { color: #e07a7a; }
 
-    .produto-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.produto-card.selecionado {
+    border-color: rgba(201, 168, 76, 0.7);
+    box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-@media (max-width: 480px) {
-    .produto-list {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ========== NAVBAR: link ativo (Início / Produtos) ========== */
-header nav ul li a.active {
-    color: #fff;
-    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
-    border-color: rgba(138, 158, 58, 0.5);
-    border-top-color: rgba(201, 168, 76, 0.7);
-}
-
-/* ========== TEXTAREA DOS FORMULÁRIOS ========== */
-.form textarea {
-    background: var(--input-bg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 14px 16px;
-    color: var(--text);
-    width: 100%;
-    font-size: 15px;
-    font-family: var(--font-body);
-    outline: none;
-    resize: vertical;
-    min-height: 90px;
-    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
-}
-
-.form textarea::placeholder {
-    color: rgba(240, 236, 228, 0.3);
-}
-
-.form textarea:hover {
-    border-color: rgba(138, 158, 58, 0.4);
-}
-
-.form textarea:focus {
-    border-color: rgba(138, 158, 58, 0.8);
-    background: rgba(0, 0, 0, 0.5);
-    box-shadow: var(--focus-shadow);
-}
-
-/* ========== PRODUTOS: botões, ações e estado vazio ========== */
-.produtos-admin-bar {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 22px;
-}
+.produto-card.produto-esgotado { opacity: 0.55; }
 
 .produto-actions {
     display: flex;
@@ -1281,7 +1002,9 @@ header nav ul li a.active {
     margin-top: 12px;
 }
 
-.produto-btn {
+/* botão de vidro (Ver produto / Editar / Selecionar) */
+.produto-btn,
+.produto-selecionar span {
     display: inline-block;
     color: rgba(240, 236, 228, 0.85);
     text-decoration: none;
@@ -1305,174 +1028,33 @@ header nav ul li a.active {
     transform: translateY(-1px);
 }
 
-.produto-btn-edit {
-    color: var(--gold-light);
-}
-
-.produto-vazio {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 14px;
-    padding: 10px 0;
-}
-
-.produto-descricao {
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-}
-
-form.form > input[type="submit"] {
-    background: var(--btn-grad);
-    background-image: var(--btn-grad);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 28px;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 28px auto 0;
-    cursor: pointer;
-    min-width: 180px;
-    width: auto;
-    align-self: center;
-    display: block;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-}
-
-form.form > input[type="submit"]:hover {
-    background: var(--btn-hover);
-    background-image: var(--btn-hover);
-    color: #ffffff;
-    border: none;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
-}
-
-form.form > input[type="submit"]:focus {
-    background: var(--btn-grad);
-    background-image: var(--btn-grad);
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-}
-
-form.form > input[type="submit"]:active {
-    transform: translateY(0);
-}
-[hidden] { display: none !important; }
-
-/* botão padrão (igual ao Agendar) */
-.btn-agendar,
-.form input.btn-agendar,
-.form button.btn-agendar {
-    background: var(--btn-grad);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 28px;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 10px auto 0;
-    cursor: pointer;
-    min-width: 180px;
-    width: auto;
-    display: block;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
-}
-.btn-agendar:hover:not(:disabled),
-.form input.btn-agendar:hover:not(:disabled),
-.form button.btn-agendar:hover:not(:disabled) {
-    background: var(--btn-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
-}
-.btn-agendar:disabled,
-.form input.btn-agendar:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-}
-
-/* ===== NAVBAR: contador do carrinho ===== */
-.cart-count {
-    display: inline-block;
-    min-width: 18px;
-    padding: 1px 6px;
-    margin-left: 6px;
-    border-radius: 50px;
-    background: var(--btn-grad);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 16px;
-    text-align: center;
-}
-
-/* ===== PRODUTOS: seleção (cliente) ===== */
-.produto-card.selecionado {
-    border-color: rgba(201, 168, 76, 0.7);
-    box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
-}
-.produto-card.produto-esgotado { opacity: 0.55; }
-.produto-estoque {
-    width: 100%;
-    margin-top: 6px;
-    font-size: 11px;
-    color: var(--text-muted);
-}
-.produto-estoque.esgotado { color: #e07a7a; }
+.produto-btn-edit { color: var(--gold-light); }
 
 .produto-selecionar { display: inline-block; cursor: pointer; }
-.produto-selecionar input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-.produto-selecionar span {
-    display: inline-block;
-    color: rgba(240, 236, 228, 0.85);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 10px 16px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transition: all 0.25s ease;
-}
+.produto-selecionar input { position: absolute; opacity: 0; pointer-events: none; }
 .produto-selecionar:hover span { border-color: rgba(138, 158, 58, 0.5); }
+
 .produto-selecionar input:checked + span {
     color: #fff;
     background: linear-gradient(135deg, rgba(90, 122, 46, 0.6), rgba(201, 168, 76, 0.4));
     border-color: rgba(138, 158, 58, 0.6);
 }
+
 .produto-selecionar input:focus-visible + span { box-shadow: var(--focus-shadow); }
 .produto-selecionar input:disabled + span { opacity: 0.4; cursor: not-allowed; }
 
+.produto-vazio { text-align: center; color: var(--text-muted); font-size: 14px; padding: 10px 0; }
+
+/* ===== BARRA "ADICIONAR AO CARRINHO" ===== */
 .carrinho-bar { margin-top: 26px; text-align: center; }
 .carrinho-bar-info { color: var(--text-muted); font-size: 13px; }
-.carrinho-msg {
-    min-height: 16px;
-    margin-top: 10px;
-    color: var(--gold-light);
-    font-size: 13px;
-}
+.carrinho-msg { min-height: 16px; margin-top: 10px; color: var(--gold-light); font-size: 13px; }
 .carrinho-msg a { color: var(--gold-light); text-decoration: underline; }
 
 /* ===== CARRINHO (página do cliente) ===== */
 .carrinho-item { margin-bottom: 16px; }
 .carrinho-resumo { margin-top: 20px; }
+
 .carrinho-qtd {
     display: flex;
     align-items: center;
@@ -1481,6 +1063,7 @@ form.form > input[type="submit"]:active {
     gap: 12px;
     margin-top: 16px;
 }
+
 .qtd-btn {
     width: 34px;
     height: 34px;
@@ -1492,17 +1075,15 @@ form.form > input[type="submit"]:active {
     cursor: pointer;
     transition: all 0.25s ease;
 }
+
 .qtd-btn:hover:not(:disabled) {
     background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5);
 }
+
 .qtd-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.qtd-valor {
-    min-width: 28px;
-    text-align: center;
-    color: var(--text);
-    font-weight: 700;
-}
+.qtd-valor { min-width: 28px; text-align: center; color: var(--text); font-weight: 700; }
+
 .carrinho-remover {
     padding: 9px 16px;
     border-radius: 50px;
@@ -1517,6 +1098,7 @@ form.form > input[type="submit"]:active {
     cursor: pointer;
     transition: all 0.25s ease;
 }
+
 .carrinho-remover:hover { background: rgba(224, 122, 122, 0.25); color: #fff; }
 
 /* ===== ESTOQUE (tabela do admin) ===== */
@@ -1530,6 +1112,7 @@ form.form > input[type="submit"]:active {
     border-top: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+
 .estoque-titulo {
     font-family: var(--font-title);
     color: var(--text);
@@ -1537,8 +1120,10 @@ form.form > input[type="submit"]:active {
     text-align: center;
     margin-bottom: 12px;
 }
+
 .tabela-wrap { overflow-x: auto; }
 .tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+
 .tabela th {
     text-align: left;
     padding: 10px 12px;
@@ -1549,14 +1134,17 @@ form.form > input[type="submit"]:active {
     color: var(--gold-light);
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
+
 .tabela td {
     padding: 10px 12px;
     color: var(--text);
     text-align: left;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .tabela th:last-child,
 .tabela td:last-child { text-align: center; }
+
 .estoque-badge {
     display: inline-block;
     min-width: 36px;
@@ -1567,11 +1155,87 @@ form.form > input[type="submit"]:active {
     font-size: 12px;
     font-weight: 700;
 }
+
 .estoque-badge.estoque-baixo {
     background: linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(232, 201, 122, 0.85));
     color: #2a2008;
 }
-.estoque-badge.estoque-zero {
-    background: rgba(224, 122, 122, 0.85);
-    color: #2a0808;
+
+.estoque-badge.estoque-zero { background: rgba(224, 122, 122, 0.85); color: #2a0808; }
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 768px) {
+    .form {
+        padding: 32px 22px;
+        border-radius: 20px;
+        margin-top: 70px;
+        margin-bottom: 60px;
+    }
+
+    /* menu hamburguer */
+    .nav-toggle { display: flex; }
+
+    header {
+        padding: 12px 20px;
+        min-height: 56px;
+        justify-content: flex-start;
+    }
+
+    header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 8, 4, 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+        padding: 0 20px;
+    }
+
+    header nav.open {
+        max-height: calc(100vh - 70px);
+        max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+        padding: 16px 20px;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    header nav ul li a {
+        display: block;
+        text-align: center;
+        border-radius: 14px;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .agendamento-page { padding: 90px 14px 70px; }
+    .agendamento-form { width: 100%; }
+    .service-list { grid-template-columns: repeat(2, 1fr); }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+    .agendamento-lista { grid-template-columns: 1fr; width: 100%; }
+    .flash-message { margin-top: 80px; font-size: 12px; padding: 10px 18px; }
+
+    .produtos-section {
+        width: 100%;
+        padding: 30px 20px 32px;
+        border-radius: 20px;
+        scroll-margin-top: 70px;
+    }
+
+    .produto-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .service-list,
+    .produto-list { grid-template-columns: 1fr; }
 }
