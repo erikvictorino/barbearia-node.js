@@ -1405,3 +1405,10 @@ header nav ul li.nav-pilula {
     box-shadow: var(--lg-edge);
     transform: none;
 }
+
+@media (max-width: 768px) {
+    html.liquid-ok header nav {
+        -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+        backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+    }
+}
