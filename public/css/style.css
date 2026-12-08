@@ -13,7 +13,7 @@
     --focus-grad: linear-gradient(135deg, #5a7a2e, #c9a84c);
     --focus-shadow: 0 0 0 3px rgba(90, 122, 46, 0.25);
     --text: #f0ece4;
-    --text-muted: rgba(240, 236, 228, 0.55);
+    --text-muted: rgb(255, 255, 255);
     --input-bg: rgba(0, 0, 0, 0.35);
     --btn-grad: linear-gradient(135deg, #5a7a2e, #8a9e3a);
     --btn-hover: linear-gradient(135deg, #8a9e3a, #c9a84c);
