@@ -1564,14 +1564,6 @@ header nav ul li.nav-pilula {
     --scroll-bg-strength: 0;
 }
 
-body {
-    position: relative;
-    isolation: isolate;
-    background-image: url('/imeg/fundo.mp4');
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
-}
 
 body::before {
     content: "";
