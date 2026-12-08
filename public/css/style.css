@@ -1280,3 +1280,30 @@ form.form > input[type="submit"]:disabled {
     .form,
     .produtos-section { background-color: rgba(20, 15, 10, 0.85); }
 }
+/* ========== VIDRO LÍQUIDO COM DISTORÇÃO (só Chromium: classe .liquid-ok) ========== */
+/* Ajustes rápidos:
+   - mais distorção: aumente scale="70" no filtro #liquid-glass (no layout)
+   - fundo mais transparente: diminua o 0.34 abaixo
+   - mais nitidez no fundo: diminua o blur(5px) */
+html.liquid-ok {
+    --glass-bg: rgba(20, 15, 10, 0.34);
+}
+
+/* painéis grandes: formulários e seção de produtos */
+html.liquid-ok .form,
+html.liquid-ok .produtos-section {
+    backdrop-filter: url(#liquid-glass) blur(5px) saturate(170%);
+    -webkit-backdrop-filter: url(#liquid-glass) blur(5px) saturate(170%);
+}
+
+/* cards de agendamento (não ficam dentro de outro painel de vidro) */
+html.liquid-ok .agendamento-card {
+    backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+    -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+}
+
+/* navbar */
+html.liquid-ok header {
+    backdrop-filter: url(#liquid-glass-soft) blur(6px);
+    -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px);
+}
