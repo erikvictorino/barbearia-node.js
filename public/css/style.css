@@ -1407,7 +1407,14 @@ header nav ul li.nav-pilula {
 }
 
 @media (max-width: 768px) {
-    html.liquid-ok header nav {
+    /* Ao abrir o menu, desativa o filtro do elemento pai */
+    html.liquid-ok header:has(nav.open) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    /* Aplica o vidro líquido diretamente ao painel aberto */
+    html.liquid-ok header nav.open {
         -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
         backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
     }
