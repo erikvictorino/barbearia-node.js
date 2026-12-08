@@ -772,51 +772,87 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarEstoque()
 })
 
-// ========== TRANSICAO DO FUNDO CONFORME A ROLAGEM ==========
+/* ==========================================
+   TRANSICAO PROGRESSIVA DO FUNDO
+   VIDEO -> FUNDO BRANCO
+   ========================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
+    'use strict';
+
     const raiz = document.documentElement;
+
     let quadroAgendado = false;
 
-    function atualizarFundoPelaRolagem() {
+    const limitar = (valor, minimo, maximo) =>
+        Math.min(maximo, Math.max(minimo, valor));
+
+    function atualizarFundo() {
+
         quadroAgendado = false;
 
-        const alturaTela =
-            window.innerHeight ||
-            document.documentElement.clientHeight;
+        const alturaBody = document.body
+            ? document.body.scrollHeight
+            : 0;
 
-        const inicio = Math.max(110, alturaTela * 0.2);
-        const fim = inicio + (alturaTela * 1.55);
-
-        const progressoBruto = Math.min(
-            1,
-            Math.max(
-                0,
-                (window.scrollY - inicio) / (fim - inicio)
-            )
+        const alturaDocumento = Math.max(
+            raiz.scrollHeight,
+            alturaBody
         );
 
+        const rolagemMaxima = Math.max(
+            0,
+            alturaDocumento - window.innerHeight
+        );
+
+        /* Sem rolagem, mantém o vídeo original */
+        if (rolagemMaxima === 0) {
+
+            raiz.style.setProperty(
+                '--scroll-bg-strength',
+                '0'
+            );
+
+            return;
+        }
+
+        /* Preserva o vídeo na abertura */
+        const inicio = Math.min(
+            window.innerHeight * 0.08,
+            rolagemMaxima * 0.03
+        );
+
+        /* Calcula o progresso da rolagem */
+        const progresso = limitar(
+            (window.scrollY - inicio) /
+            (rolagemMaxima - inicio),
+            0,
+            1
+        );
+
+        /* Transição suave */
         const progressoSuave =
-            progressoBruto *
-            progressoBruto *
-            (3 - 2 * progressoBruto);
+            progresso * progresso * (3 - 2 * progresso);
+
+        /* Intensidade máxima no final da página */
+        const intensidade = progressoSuave * 0.98;
 
         raiz.style.setProperty(
             '--scroll-bg-strength',
-            (progressoSuave * 0.68).toFixed(3)
+            intensidade.toFixed(3)
         );
     }
 
     function solicitarAtualizacao() {
+
         if (quadroAgendado) return;
 
         quadroAgendado = true;
 
-        window.requestAnimationFrame(
-            atualizarFundoPelaRolagem
-        );
+        window.requestAnimationFrame(atualizarFundo);
     }
 
+    /* Eventos de rolagem e redimensionamento */
     window.addEventListener(
         'scroll',
         solicitarAtualizacao,
@@ -834,5 +870,13 @@ document.addEventListener('DOMContentLoaded', () => {
         solicitarAtualizacao
     );
 
-    atualizarFundoPelaRolagem();
-});
+    window.addEventListener(
+        'load',
+        solicitarAtualizacao,
+        { once: true }
+    );
+
+    /* Atualização inicial */
+    solicitarAtualizacao();
+
+})();
