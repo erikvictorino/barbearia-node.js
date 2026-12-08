@@ -3,8 +3,8 @@
 
 :root {
     --glass-bg: rgba(20, 15, 10, 0.45);
-    --glass-border: rgba(255, 255, 255, 0.15);
-    --glass-border-top: rgba(255, 255, 255, 0.35);
+    --glass-border: rgba(201, 168, 76, 0.24);
+    --glass-border-top: rgba(232, 201, 122, 0.5);
     --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
     --green: #5a7a2e;
     --green-mid: #8a9e3a;
@@ -20,6 +20,20 @@
     --blur: blur(20px);
     --font-title: Georgia, 'Times New Roman', serif;
     --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* ===== VIDRO LÍQUIDO (ajuste aqui a intensidade do efeito) ===== */
+    /* brilho de luz na borda de baixo (centro amarelo -> borda verde): painéis/cards (suave) e botões/pílulas (forte) */
+    --lg-glow: radial-gradient(ellipse 42% 12% at 50% 100%, rgba(232, 201, 122, 0.3), rgba(138, 158, 58, 0.14) 60%, rgba(90, 122, 46, 0) 100%);
+    --lg-glow-sm: radial-gradient(ellipse 50% 32% at 50% 100%, rgba(232, 201, 122, 0.6), rgba(138, 158, 58, 0.25) 60%, rgba(90, 122, 46, 0) 100%);
+    /* reflexo diagonal na superfície (verde -> amarelo) */
+    --lg-shine: linear-gradient(145deg, rgba(138, 158, 58, 0.18) 0%, rgba(201, 168, 76, 0.07) 40%, rgba(201, 168, 76, 0) 65%);
+    --lg-layers: var(--lg-glow), var(--lg-shine);
+    --lg-layers-sm: var(--lg-glow-sm), var(--lg-shine);
+    /* aro de luz interno (borda "gelo") */
+    --lg-edge: inset 0 1px 1px rgba(232, 201, 122, 0.5), inset 0 -1px 2px rgba(138, 158, 58, 0.4), inset 0 0 14px rgba(138, 158, 58, 0.07);
+    --lg-edge-btn: inset 0 1px 1px rgba(232, 201, 122, 0.55), inset 0 -2px 5px rgba(232, 201, 122, 0.22);
+    --btn-grad-lg: var(--lg-glow-sm), linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    --btn-hover-lg: var(--lg-glow-sm), linear-gradient(135deg, #8a9e3a, #c9a84c);
 }
 
 html { background-color: #0a0804; scroll-behavior: smooth; }
@@ -70,8 +84,8 @@ body::before {
     border-radius: 28px;
     border: 1px solid var(--glass-border);
     border-top: 1px solid var(--glass-border-top);
-    box-shadow: var(--glass-shadow);
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.00) 50%);
+    box-shadow: var(--glass-shadow), var(--lg-edge);
+    background-image: var(--lg-layers);
 }
 
 .form {
@@ -137,6 +151,7 @@ body::before {
     font-size: 15px;
     font-family: var(--font-body);
     outline: none;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(201, 168, 76, 0.14);
     transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
 
@@ -169,6 +184,7 @@ body::before {
     outline: none;
     resize: vertical;
     min-height: 90px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(201, 168, 76, 0.14);
     transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
 
@@ -180,7 +196,7 @@ body::before {
 
 /* ===== BOTÃO DO FORM (login etc.) ===== */
 .form button {
-    background: var(--btn-grad);
+    background: var(--btn-grad-lg);
     color: #ffffff;
     border: none;
     border-radius: 12px;
@@ -194,13 +210,13 @@ body::before {
     cursor: pointer;
     min-width: 180px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4), var(--lg-edge-btn);
 }
 
 .form button:hover {
-    background: var(--btn-hover);
+    background: var(--btn-hover-lg);
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
+    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55), var(--lg-edge-btn);
 }
 
 .form button:active { transform: translateY(0); }
@@ -242,7 +258,8 @@ header {
     background: rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+    box-shadow: inset 0 -1px 1px rgba(201, 168, 76, 0.16), 0 8px 30px rgba(0, 0, 0, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -257,7 +274,8 @@ header {
     padding: 6px;
     background: rgba(255, 255, 255, 0.07);
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    box-shadow: var(--lg-edge);
     position: absolute;
     right: 20px;
     top: 50%;
@@ -299,29 +317,30 @@ header nav ul li a {
     text-transform: uppercase;
     padding: 8px 20px;
     background: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.55);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
     transition: all 0.25s ease;
     white-space: nowrap;
 }
 
 header nav ul li a:hover {
     color: #fff;
-    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5);
     border-top-color: rgba(201, 168, 76, 0.7);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), var(--lg-edge);
     transform: translateY(-1px);
 }
 
 /* link ativo (Início / Produtos) */
 header nav ul li a.active {
     color: #fff;
-    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5);
     border-top-color: rgba(201, 168, 76, 0.7);
 }
@@ -333,7 +352,8 @@ header nav ul li a.active {
     padding: 1px 6px;
     margin-left: 6px;
     border-radius: 50px;
-    background: var(--btn-grad);
+    background: var(--btn-grad-lg);
+    box-shadow: var(--lg-edge-btn);
     color: #fff;
     font-size: 11px;
     font-weight: 700;
@@ -363,7 +383,7 @@ form.form > input[type="submit"],
 .form input.btn-agendar,
 .form button.btn-agendar,
 .service-empty .empty-link {
-    background: var(--btn-grad);
+    background: var(--btn-grad-lg);
     color: #ffffff;
     border: none;
     border-radius: 12px;
@@ -380,7 +400,7 @@ form.form > input[type="submit"],
     align-self: center;
     display: block;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4);
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4), var(--lg-edge-btn);
 }
 
 form.form > input[type="submit"] { margin-top: 28px; }
@@ -400,11 +420,11 @@ form.form > input[type="submit"]:hover:not(:disabled),
 .form input.btn-agendar:hover:not(:disabled),
 .form button.btn-agendar:hover:not(:disabled),
 .service-empty .empty-link:hover {
-    background: var(--btn-hover);
+    background: var(--btn-hover-lg);
     color: #ffffff;
     border: none;
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55);
+    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55), var(--lg-edge-btn);
     text-decoration: none;
 }
 
@@ -500,12 +520,13 @@ form.form > input[type="submit"]:disabled {
     align-items: center;
     text-align: center;
     background: rgba(255, 255, 255, 0.06);
+    background-image: var(--lg-layers);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
     transition: all 0.25s ease;
 }
 
@@ -515,7 +536,7 @@ form.form > input[type="submit"]:disabled {
 .produto-card:hover {
     transform: translateY(-3px);
     border-color: rgba(138, 158, 58, 0.5);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), var(--lg-edge);
 }
 
 .service-radio:checked ~ .service-card-inner {
@@ -586,12 +607,13 @@ form.form > input[type="submit"]:disabled {
 .calendar-card {
     position: relative;
     background: rgba(255, 255, 255, 0.05);
+    background-image: var(--lg-layers);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
     padding: 18px 20px 22px;
 }
 
@@ -626,7 +648,9 @@ form.form > input[type="submit"]:disabled {
 
 .agendamento-form .calendar-nav {
     background: rgba(255, 255, 255, 0.08);
+    background-image: var(--lg-layers-sm);
     border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: var(--lg-edge);
     width: 30px;
     height: 30px;
     border-radius: 50%;
@@ -639,10 +663,10 @@ form.form > input[type="submit"]:disabled {
 }
 
 .agendamento-form .calendar-nav:hover:not(:disabled) {
-    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5);
     transform: none;
-    box-shadow: none;
+    box-shadow: var(--lg-edge);
 }
 
 .agendamento-form .calendar-nav:disabled { opacity: 0.25; cursor: not-allowed; }
@@ -668,6 +692,7 @@ form.form > input[type="submit"]:disabled {
     border-radius: 10px;
     font-size: 13px;
     font-weight: 400;
+    box-shadow: inset 0 1px 1px rgba(232, 201, 122, 0.22);
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 0;
@@ -706,16 +731,18 @@ form.form > input[type="submit"]:disabled {
     width: 100%;
     border-radius: 50px;
     background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.13);
+    background-image: var(--lg-layers-sm);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    box-shadow: var(--lg-edge);
     font-size: 13px;
     font-weight: 600;
 }
 
 .agendamento-form .time-slot:hover:not(.disabled) {
     border-color: rgba(138, 158, 58, 0.5);
-    background: rgba(138, 158, 58, 0.18);
+    background: var(--lg-glow-sm), rgba(138, 158, 58, 0.18);
     transform: translateY(-1px);
-    box-shadow: none;
+    box-shadow: var(--lg-edge);
 }
 
 .agendamento-form .time-slot.selected {
@@ -749,12 +776,13 @@ form.form > input[type="submit"]:disabled {
     font-weight: 600;
     letter-spacing: 0.04em;
     background: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-radius: 50px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-top: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), var(--lg-edge);
 }
 
 /* ========== LISTA DE AGENDAMENTOS / PEDIDOS ========== */
@@ -769,12 +797,13 @@ form.form > input[type="submit"]:disabled {
 .agendamento-card {
     position: relative;
     background: rgba(255, 255, 255, 0.06);
+    background-image: var(--lg-layers);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), var(--lg-edge);
     padding: 20px 22px 22px;
     transition: all 0.25s ease;
 }
@@ -782,7 +811,7 @@ form.form > input[type="submit"]:disabled {
 .agendamento-card:hover {
     transform: translateY(-3px);
     border-color: rgba(138, 158, 58, 0.45);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), var(--lg-edge);
 }
 
 .agendamento-card-header {
@@ -808,8 +837,8 @@ form.form > input[type="submit"]:disabled {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #fff;
-    background: var(--btn-grad);
-    box-shadow: 0 2px 10px rgba(89, 120, 46, 0.4);
+    background: var(--btn-grad-lg);
+    box-shadow: 0 2px 10px rgba(89, 120, 46, 0.4), var(--lg-edge-btn);
     white-space: nowrap;
 }
 
@@ -872,12 +901,13 @@ form.form > input[type="submit"]:disabled {
     text-align: center;
     padding: 26px 22px;
     background: rgba(255, 255, 255, 0.05);
+    background-image: var(--lg-layers);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-radius: 18px;
     border: 1px dashed rgba(255, 255, 255, 0.18);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
 }
 
 .service-empty p {
@@ -989,7 +1019,7 @@ form.form > input[type="submit"]:disabled {
 
 .produto-card.selecionado {
     border-color: rgba(201, 168, 76, 0.7);
-    box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4), var(--lg-edge);
 }
 
 .produto-card.produto-esgotado { opacity: 0.55; }
@@ -1014,16 +1044,17 @@ form.form > input[type="submit"]:disabled {
     text-transform: uppercase;
     padding: 10px 16px;
     background: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
     border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.55);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
     transition: all 0.25s ease;
 }
 
 .produto-btn:hover {
     color: #fff;
-    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5);
     transform: translateY(-1px);
 }
@@ -1070,6 +1101,8 @@ form.form > input[type="submit"]:disabled {
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
+    box-shadow: var(--lg-edge);
     color: var(--text);
     font-size: 18px;
     cursor: pointer;
@@ -1077,7 +1110,7 @@ form.form > input[type="submit"]:disabled {
 }
 
 .qtd-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
     border-color: rgba(138, 158, 58, 0.5);
 }
 
@@ -1107,10 +1140,11 @@ form.form > input[type="submit"]:disabled {
     margin: 0 auto 28px;
     padding: 18px 20px;
     background: rgba(255, 255, 255, 0.06);
+    background-image: var(--lg-layers);
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
 }
 
 .estoque-titulo {
@@ -1150,7 +1184,8 @@ form.form > input[type="submit"]:disabled {
     min-width: 36px;
     padding: 3px 10px;
     border-radius: 50px;
-    background: var(--btn-grad);
+    background: var(--btn-grad-lg);
+    box-shadow: var(--lg-edge-btn);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
@@ -1238,4 +1273,10 @@ form.form > input[type="submit"]:disabled {
 @media (max-width: 480px) {
     .service-list,
     .produto-list { grid-template-columns: 1fr; }
+}
+
+/* navegadores sem backdrop-filter: fundo mais sólido para manter a leitura */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .form,
+    .produtos-section { background-color: rgba(20, 15, 10, 0.85); }
 }
