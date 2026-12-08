@@ -26,11 +26,11 @@
     --lg-glow: radial-gradient(ellipse 42% 12% at 50% 100%, rgba(232, 201, 122, 0.3), rgba(138, 158, 58, 0.14) 60%, rgba(90, 122, 46, 0) 100%);
     --lg-glow-sm: radial-gradient(ellipse 50% 32% at 50% 100%, rgba(232, 201, 122, 0.6), rgba(138, 158, 58, 0.25) 60%, rgba(90, 122, 46, 0) 100%);
     /* reflexo diagonal na superfície (verde -> amarelo) */
-    --lg-shine: linear-gradient(145deg, rgba(138, 158, 58, 0.18) 0%, rgba(201, 168, 76, 0.07) 40%, rgba(201, 168, 76, 0) 65%);
+    --lg-shine: linear-gradient(145deg, rgba(101, 111, 60, 0.18) 0%, rgba(194, 169, 100, 0.07) 40%, rgba(185, 162, 100, 0) 65%);
     --lg-layers: var(--lg-glow), var(--lg-shine);
     --lg-layers-sm: var(--lg-glow-sm), var(--lg-shine);
     /* aro de luz interno (borda "gelo") */
-    --lg-edge: inset 0 1px 1px rgba(232, 201, 122, 0.5), inset 0 -1px 2px rgba(138, 158, 58, 0.4), inset 0 0 14px rgba(138, 158, 58, 0.07);
+    --lg-edge: inset 0 1px 1px rgba(232, 201, 122, 0.5), inset 0 -1px 2px rgba(140, 156, 79, 0.4), inset 0 0 14px rgba(138, 158, 58, 0.07);
     --lg-edge-btn: inset 0 1px 1px rgba(232, 201, 122, 0.55), inset 0 -2px 5px rgba(232, 201, 122, 0.22);
     --btn-grad-lg: var(--lg-glow-sm), linear-gradient(135deg, #5a7a2e, #8a9e3a);
     --btn-hover-lg: var(--lg-glow-sm), linear-gradient(135deg, #8a9e3a, #c9a84c);
