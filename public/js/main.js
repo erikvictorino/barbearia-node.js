@@ -771,3 +771,28 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarPaginaCarrinho()
     iniciarEstoque()
 })
+
+(() => {
+    const atualizarFundo = () => {
+        const inicio = 100;
+        const distancia = 500;
+
+        const progresso = Math.min(
+            1,
+            Math.max(0, (window.scrollY - inicio) / distancia)
+        );
+
+        document.documentElement.style.setProperty(
+            '--scroll-bg-strength',
+            progresso
+        );
+    };
+
+    window.addEventListener('scroll', atualizarFundo, {
+        passive: true
+    });
+
+    window.addEventListener('load', atualizarFundo);
+
+    atualizarFundo();
+})();

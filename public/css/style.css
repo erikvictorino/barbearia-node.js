@@ -1558,3 +1558,35 @@ header nav ul li.nav-pilula {
 }
 
 
+/* TRANSIÇÃO DO FUNDO PARA A IMAGEM BRANCA */
+
+:root {
+    --scroll-bg-strength: 0;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    background-image: url('/imeg/fundo.mp4');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url('/imeg/fundoBranco.webp');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: var(--scroll-bg-strength);
+    transition: opacity 0.15s linear;
+    will-change: opacity;
+}
+
