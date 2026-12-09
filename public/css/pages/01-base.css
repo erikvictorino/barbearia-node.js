@@ -2,78 +2,38 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    /*
-     * Reflexos superiores neutros.
-     * Não usam verde nem amarelo.
-     */
-    --lgx-gloss:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.22) 0%,
-            rgba(255, 255, 255, 0.07) 45%,
-            rgba(255, 255, 255, 0) 52%
-        );
+    --glass-bg: rgba(20, 15, 10, 0.45);
+    --glass-border: rgba(201, 168, 76, 0.24);
+    --glass-border-top: rgba(232, 201, 122, 0.5);
+    --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --green: #5a7a2e;
+    --green-mid: #8a9e3a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --focus-grad: linear-gradient(135deg, #5a7a2e, #c9a84c);
+    --focus-shadow: 0 0 0 3px rgba(90, 122, 46, 0.25);
+    --text: #f0ece4;
+    --text-muted: rgb(255, 255, 255);
+    --input-bg: rgba(0, 0, 0, 0.35);
+    --btn-grad: linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    --btn-hover: linear-gradient(135deg, #8a9e3a, #c9a84c);
+    --blur: blur(20px);
+    --font-title: Georgia, 'Times New Roman', serif;
+    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-    --lgx-gloss-soft:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.12) 0%,
-            rgba(255, 255, 255, 0.035) 45%,
-            rgba(255, 255, 255, 0) 52%
-        );
-
-    /*
-     * Faixa de luz branca que passa no hover.
-     */
-    --lgx-sweep:
-        linear-gradient(
-            110deg,
-            rgba(255, 255, 255, 0) 30%,
-            rgba(255, 255, 255, 0.32) 50%,
-            rgba(255, 255, 255, 0) 70%
-        );
-
-    /*
-     * Reflexo branco no canto superior dos cards.
-     */
-    --lgx-specular:
-        radial-gradient(
-            120% 60% at 10% 0%,
-            rgba(255, 255, 255, 0.13) 0%,
-            rgba(255, 255, 255, 0) 58%
-        );
-
-    /*
-     * Camadas neutras dos painéis.
-     */
-    --lg-layers:
-        var(--lgx-specular),
-        var(--lg-glow),
-        var(--lg-shine);
-
-    --lg-layers-sm:
-        var(--lgx-gloss-soft),
-        var(--lg-glow-sm),
-        var(--lg-shine);
-
-    /*
-     * Borda interna neutra dos cards.
-     */
-    --lg-edge:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 2px rgba(210, 218, 228, 0.18),
-        inset 1px 0 1px rgba(255, 255, 255, 0.08),
-        inset -1px 0 1px rgba(255, 255, 255, 0.04),
-        inset 0 0 18px rgba(180, 190, 205, 0.05);
-
-    /*
-     * Borda interna neutra dos botões.
-     */
-    --lg-edge-btn:
-        inset 0 1px 1px rgba(255, 255, 255, 0.52),
-        inset 0 -2px 5px rgba(255, 255, 255, 0.14),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-        inset 0 8px 10px -6px rgba(255, 255, 255, 0.18);
+    /* ===== VIDRO LÍQUIDO (ajuste aqui a intensidade do efeito) ===== */
+    /* brilho de luz na borda de baixo (centro amarelo -> borda verde): painéis/cards (suave) e botões/pílulas (forte) */
+    --lg-glow: radial-gradient(ellipse 42% 12% at 50% 100%, rgba(232, 201, 122, 0.3), rgba(138, 158, 58, 0.14) 60%, rgba(90, 122, 46, 0) 100%);
+    --lg-glow-sm: radial-gradient(ellipse 50% 32% at 50% 100%, rgba(232, 201, 122, 0.6), rgba(138, 158, 58, 0.25) 60%, rgba(90, 122, 46, 0) 100%);
+    /* reflexo diagonal na superfície (verde -> amarelo) */
+    --lg-shine: linear-gradient(145deg, rgba(138, 158, 58, 0.18) 0%, rgba(201, 168, 76, 0.07) 40%, rgba(201, 168, 76, 0) 65%);
+    --lg-layers: var(--lg-glow), var(--lg-shine);
+    --lg-layers-sm: var(--lg-glow-sm), var(--lg-shine);
+    /* aro de luz interno (borda "gelo") */
+    --lg-edge: inset 0 1px 1px rgba(232, 201, 122, 0.5), inset 0 -1px 2px rgba(138, 158, 58, 0.4), inset 0 0 14px rgba(138, 158, 58, 0.07);
+    --lg-edge-btn: inset 0 1px 1px rgba(232, 201, 122, 0.55), inset 0 -2px 5px rgba(232, 201, 122, 0.22);
+    --btn-grad-lg: var(--lg-glow-sm), linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    --btn-hover-lg: var(--lg-glow-sm), linear-gradient(135deg, #8a9e3a, #c9a84c);
 }
 
 html { background-color: #0a0804; scroll-behavior: smooth; }
