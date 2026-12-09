@@ -55,7 +55,7 @@ body {
    FUNDO COM VÍDEO E TRANSIÇÃO CONTROLADA PELA ROLAGEM
    ========================================================= */
 
-/* Vídeo original */
+/* Vídeo original de fundo */
 .bg-video {
     position: fixed;
     inset: 0;
@@ -67,7 +67,7 @@ body {
     background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat;
 }
 
-/* Camada escura que continua sobre o vídeo */
+/* Camada escura sobre o vídeo */
 body::before {
     content: '';
     position: fixed;
@@ -78,8 +78,8 @@ body::before {
 }
 
 /*
- * Imagem branca controlada pelo JavaScript.
- * Começa invisível e aparece conforme a rolagem.
+ * A imagem branca aparece diretamente conforme
+ * a opacidade muda durante a rolagem.
  */
 .bg-white-transition {
     position: fixed;
@@ -88,24 +88,18 @@ body::before {
     pointer-events: none;
     opacity: 0;
 
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.82),
-            rgba(245, 245, 245, 0.94)
-        ),
-        url('/imeg/fundoBranco.jpg');
-
-    background-position: center;
+    background-image: url('/imeg/fundoBranco.jpg');
+    background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
 
-    transition: opacity 0.25s ease-out;
+    transition: opacity 0.12s linear;
+    will-change: opacity;
 }
 
 /*
- * Todo o conteúdo fica acima das camadas de fundo.
- * Assim, a imagem branca não cobre cards, navbar ou textos.
+ * Mantém a navbar, cards, textos e conteúdo
+ * acima das camadas de fundo.
  */
 header,
 main,
