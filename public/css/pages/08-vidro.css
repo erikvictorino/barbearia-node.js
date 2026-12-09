@@ -438,7 +438,22 @@ header nav ul li.nav-pilula {
 .fidelidade-painel {
     background-color: rgba(10, 10, 12, 0.52);
 }
+/* Formulário grande transparente; cards internos permanecem com vidro */
+.agendamento-page > .agendamento-form,
+html.liquid-ok .agendamento-page > .agendamento-form {
+    background: transparent !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
 
+/* Remove somente a linha decorativa do formulário grande */
+.agendamento-page > .agendamento-form::before {
+    content: none !important;
+    display: none !important;
+}
 
 
 
