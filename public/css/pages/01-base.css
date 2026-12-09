@@ -52,69 +52,68 @@ body {
 }
 
 /* =========================================================
-   FUNDO COM VÍDEO E TRANSIÇÃO GRADUAL PARA A IMAGEM BRANCA
+   FUNDO COM VÍDEO E TRANSIÇÃO CONTROLADA PELA ROLAGEM
    ========================================================= */
 
-/* Vídeo original de fundo */
+/* Vídeo original */
 .bg-video {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: -3;
+    z-index: 0;
     pointer-events: none;
     background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat;
 }
 
-/* Camada escura que permanece sobre o vídeo */
+/* Camada escura que continua sobre o vídeo */
 body::before {
     content: '';
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.52);
-    z-index: -2;
+    z-index: 1;
     pointer-events: none;
 }
 
 /*
- * Camada branca animada.
- * Começa invisível, deixando o vídeo aparecer.
- * Aos poucos, a imagem fundoBranco.jpg aparece por cima.
+ * Imagem branca controlada pelo JavaScript.
+ * Começa invisível e aparece conforme a rolagem.
  */
-body::after {
-    content: '';
+.bg-white-transition {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 2;
     pointer-events: none;
     opacity: 0;
 
     background:
         linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.78),
-            rgba(245, 245, 245, 0.90)
+            rgba(255, 255, 255, 0.82),
+            rgba(245, 245, 245, 0.94)
         ),
-        url('/imeg/fundoBranco.jpg') center / cover no-repeat;
+        url('/imeg/fundoBranco.jpg');
 
-    animation: transicaoVideoParaBranco 24s ease-in-out 2s forwards;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transition: opacity 0.25s ease-out;
 }
 
-/* Transição suave do vídeo para a imagem branca */
-@keyframes transicaoVideoParaBranco {
-    0% {
-        opacity: 0;
-    }
-
-    55% {
-        opacity: 0.35;
-    }
-
-    100% {
-        opacity: 0.92;
-    }
+/*
+ * Todo o conteúdo fica acima das camadas de fundo.
+ * Assim, a imagem branca não cobre cards, navbar ou textos.
+ */
+header,
+main,
+footer {
+    position: relative;
+    z-index: 10;
 }
+
 /* ===== GLASS CARD (formulários e seção de produtos) ===== */
 .form,
 .produtos-section {

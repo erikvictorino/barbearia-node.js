@@ -1052,3 +1052,70 @@ document.addEventListener('DOMContentLoaded', () => {
     prepararCliente()
     prepararAdministrador()
 })
+
+// ================================================================
+// TRANSIÇÃO DO VÍDEO PARA A IMAGEM BRANCA DURANTE A ROLAGEM
+// ================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    const camadaBranca = document.querySelector(
+        '.bg-white-transition'
+    )
+
+    if (!camadaBranca) return
+
+    /*
+     * Distância necessária para a imagem branca
+     * chegar à opacidade máxima.
+     *
+     * Quanto menor o valor, mais rápida será a transição.
+     */
+    const DISTANCIA_TRANSICAO = 420
+
+    function atualizarFundo() {
+        const rolagemAtual = Math.max(
+            window.scrollY || 0,
+            0
+        )
+
+        const progresso = Math.min(
+            rolagemAtual / DISTANCIA_TRANSICAO,
+            1
+        )
+
+        /*
+         * No topo:
+         * progresso = 0
+         * imagem branca invisível
+         *
+         * Após 420px:
+         * progresso = 1
+         * imagem branca totalmente visível
+         */
+        camadaBranca.style.opacity = String(progresso)
+    }
+
+    let quadroAgendado = false
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (quadroAgendado) return
+
+            quadroAgendado = true
+
+            window.requestAnimationFrame(() => {
+                atualizarFundo()
+                quadroAgendado = false
+            })
+        },
+        { passive: true }
+    )
+
+    window.addEventListener(
+        'resize',
+        atualizarFundo
+    )
+
+    atualizarFundo()
+})
