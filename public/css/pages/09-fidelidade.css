@@ -1,28 +1,44 @@
 /* ========== PROGRAMA DE FIDELIDADE ========== */
 
+.fidelidade-area {
+    width: 760px;
+    max-width: 95vw;
+    margin: 0 auto 36px;
+}
+
+.fidelidade-titulo {
+    color: var(--text);
+    font-family: var(--font-title);
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+    margin: 0 0 14px;
+}
+
 .fidelidade-painel {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    margin: 0 0 24px;
-    padding: 16px 18px;
+    padding: 18px 20px;
     background: rgba(255, 255, 255, 0.06);
     background-image: var(--lg-layers);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
     border: 1px solid rgba(201, 168, 76, 0.26);
     border-top: 1px solid rgba(232, 201, 122, 0.5);
-    border-radius: 16px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
+    border-radius: 18px;
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.45),
+        var(--lg-edge);
 }
 
 .fidelidade-painel[hidden],
 .fidelidade-preco-final[hidden],
-.fidelidade-desconto[hidden] {
+.fidelidade-desconto[hidden],
+.fidelidade-admin-beneficio[hidden],
+.fidelidade-admin-servico[hidden] {
     display: none !important;
-}
-
-.fidelidade-titulo {
-    color: var(--gold-light);
-    font-family: var(--font-title);
-    font-size: 17px;
-    margin-bottom: 6px;
 }
 
 .fidelidade-contador,
@@ -50,6 +66,7 @@
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.05em;
+    line-height: 1.4;
     text-transform: uppercase;
     box-shadow: var(--lg-edge-btn);
 }
@@ -97,8 +114,29 @@
     font-weight: 700;
 }
 
+.fidelidade-admin-servico {
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .fidelidade-area {
+        width: 100%;
+        max-width: 95vw;
+    }
+}
+
 @media (max-width: 480px) {
+    .fidelidade-area {
+        width: 100%;
+        margin-bottom: 28px;
+    }
+
+    .fidelidade-titulo {
+        font-size: 21px;
+    }
+
     .fidelidade-painel {
         padding: 14px;
+        border-radius: 16px;
     }
 }
