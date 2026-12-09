@@ -23,10 +23,29 @@
 
     /* ===== VIDRO LÍQUIDO (ajuste aqui a intensidade do efeito) ===== */
     /* brilho de luz na borda de baixo (centro amarelo -> borda verde): painéis/cards (suave) e botões/pílulas (forte) */
-    --lg-glow: radial-gradient(ellipse 42% 12% at 50% 100%, rgba(232, 201, 122, 0.3), rgba(138, 158, 58, 0.14) 60%, rgba(90, 122, 46, 0) 100%);
-    --lg-glow-sm: radial-gradient(ellipse 50% 32% at 50% 100%, rgba(232, 201, 122, 0.6), rgba(138, 158, 58, 0.25) 60%, rgba(90, 122, 46, 0) 100%);
-    /* reflexo diagonal na superfície (verde -> amarelo) */
-    --lg-shine: linear-gradient(145deg, rgba(138, 158, 58, 0.18) 0%, rgba(201, 168, 76, 0.07) 40%, rgba(201, 168, 76, 0) 65%);
+    --lg-glow:
+    radial-gradient(
+        ellipse 42% 12% at 50% 100%,
+        rgba(255, 255, 255, 0.12),
+        rgba(220, 225, 232, 0.05) 60%,
+        rgba(180, 188, 200, 0) 100%
+    );
+
+--lg-glow-sm:
+    radial-gradient(
+        ellipse 50% 32% at 50% 100%,
+        rgba(255, 255, 255, 0.18),
+        rgba(220, 225, 232, 0.07) 60%,
+        rgba(180, 188, 200, 0) 100%
+    );
+
+--lg-shine:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.035) 40%,
+        rgba(255, 255, 255, 0) 68%
+    );
     --lg-layers: var(--lg-glow), var(--lg-shine);
     --lg-layers-sm: var(--lg-glow-sm), var(--lg-shine);
     /* aro de luz interno (borda "gelo") */
