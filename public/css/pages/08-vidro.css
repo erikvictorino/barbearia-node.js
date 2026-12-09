@@ -455,5 +455,13 @@ html.liquid-ok .agendamento-page > .agendamento-form {
     display: none !important;
 }
 
+/* Distorção líquida nos três componentes do agendamento */
+html.liquid-ok .agendamento-form .service-card-inner,
+html.liquid-ok .agendamento-form .calendar-card,
+html.liquid-ok .agendamento-form .time-slot {
+    backdrop-filter: url(#liquid-glass-soft) blur(8px) saturate(150%);
+    -webkit-backdrop-filter: url(#liquid-glass-soft) blur(8px) saturate(150%);
+}
+
 
 
