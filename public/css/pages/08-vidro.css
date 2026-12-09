@@ -26,81 +26,252 @@ html.liquid-ok header {
     -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px);
 }
 /* ========== NAVBAR EM CÁPSULA DE VIDRO + PÍLULA LÍQUIDA ========== */
-/* a lista vira uma cápsula de vidro (mesmo visual de antes: dourado/verde) */
-header nav ul {
-    position: relative;
-    gap: 4px;
-    padding: 5px;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.07);
-    background-image: var(--lg-layers-sm);
-    border: 1px solid rgba(201, 168, 76, 0.26);
-    border-top: 1px solid rgba(232, 201, 122, 0.55);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
+/* =========================================================
+   NAVBAR EXISTENTE COMO MENU LATERAL DIREITO
+   ========================================================= */
+
+/* Mantém somente o botão visível no canto superior direito */
+header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 0;
+    height: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    z-index: 100;
+    pointer-events: none;
 }
 
-/* os links deixam de ser botões individuais: ficam só o texto por cima da pílula */
+/* Botão existente dos três riscos */
+header .nav-toggle {
+    display: flex;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    left: auto;
+    z-index: 120;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transform: none;
+
+    background: rgba(12, 14, 18, 0.76);
+    background-image: var(--lg-layers-sm);
+    backdrop-filter: blur(8px) saturate(150%);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 14px;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.42),
+        var(--lg-edge);
+}
+
+/* Menu fechado: fica escondido fora da tela, à direita */
+header nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+
+    width: 285px;
+    height: 100vh;
+    min-height: 100vh;
+
+    padding: 84px 18px 24px;
+    display: block;
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(105%);
+
+    transition:
+        transform 0.38s cubic-bezier(0.22, 0.8, 0.25, 1),
+        opacity 0.25s ease,
+        visibility 0.38s ease;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 23, 28, 0.88),
+            rgba(7, 9, 13, 0.82)
+        );
+
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+
+    box-shadow:
+        -18px 0 45px rgba(0, 0, 0, 0.42),
+        inset 1px 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Menu aberto */
+header nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* Lista vertical existente */
+header nav ul {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    padding: 8px;
+    margin: 0;
+
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.045);
+    background-image: var(--lg-layers-sm);
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.28),
+        var(--lg-edge);
+}
+
+/* Itens existentes */
+header nav ul li {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* Links existentes */
 header nav ul li a,
 header nav ul li a:hover,
 header nav ul li a.active {
-    position: relative;
-    z-index: 1;
-    padding: 8px 18px;
-    background: none;
+    display: block;
+    width: 100%;
+
+    padding: 12px 15px;
+
+    color: rgba(240, 236, 228, 0.78);
+    text-align: left;
+
+    border-radius: 14px;
+    background: transparent;
     background-image: none;
     border: none;
     box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     transform: none;
-    transition: color 0.3s ease;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        padding-right 0.25s ease;
 }
 
-header nav ul li a { color: rgba(240, 236, 228, 0.72); }
-header nav ul li a:hover { color: #fff; }
-header nav ul li a.active { color: #fff; }
+/* Reflexo ao passar o mouse */
+header nav ul li a:hover {
+    color: #fff;
+    padding-right: 21px;
 
-/* a pílula que desliza até a opção selecionada */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.18),
+            rgba(255, 255, 255, 0.05)
+        );
+}
+
+/* Link ativo */
+header nav ul li a.active {
+    color: #fff;
+}
+
+/* Pílula criada pelo JavaScript */
 header nav ul li.nav-pilula {
     position: absolute;
     top: 0;
     left: 0;
     z-index: 0;
+
+    width: 0;
+    height: 0;
+
     margin: 0;
     padding: 0;
-    pointer-events: none;
+
     opacity: 0;
-    border-radius: 50px;
-    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.6), rgba(201, 168, 76, 0.42));
-    border: 1px solid rgba(232, 201, 122, 0.45);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), var(--lg-edge-btn), inset 0 0 12px rgba(232, 201, 122, 0.12);
+    pointer-events: none;
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.20),
+            rgba(255, 255, 255, 0.06)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.30),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -1px 2px rgba(210, 218, 228, 0.16);
+
     transition: opacity 0.25s ease;
-    will-change: transform, width, height;
 }
 
-@media (max-width: 768px) {
-    header nav ul {
-        width: 100%;
-        max-width: 360px;
-        justify-content: flex-start;
-        border-radius: 22px;
-    }
-
-    header nav ul li a,
-    header nav ul li a:hover,
-    header nav ul li a.active {
-        display: block;
-        text-align: center;
-        padding: 10px 20px;
-        border-radius: 16px;
-    }
-
-    header nav ul li.nav-pilula { border-radius: 16px; }
+/* Botão quando o menu está aberto */
+header .nav-toggle.open {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.20),
+            rgba(255, 255, 255, 0.07)
+        );
 }
 
-/* quem prefere menos movimento: a pílula só aparece no lugar, sem deslizar */
+/* Linhas do botão */
+header .nav-toggle span {
+    width: 22px;
+    height: 2px;
+}
+
+/* Usuários que preferem menos movimento */
 @media (prefers-reduced-motion: reduce) {
-    header nav ul li.nav-pilula { transition: none; }
+    header nav,
+    header nav ul li a,
+    header .nav-toggle {
+        transition: none;
+    }
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 480px) {
+    header .nav-toggle {
+        top: 14px;
+        right: 14px;
+    }
+
+    header nav {
+        width: min(285px, 86vw);
+        padding-left: 12px;
+        padding-right: 12px;
+    }
 }
 
 /* ========== HORÁRIOS BLOQUEADOS (já passou / ocupado / passa do fechamento) ========== */
