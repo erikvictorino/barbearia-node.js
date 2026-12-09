@@ -140,3 +140,12 @@
         border-radius: 16px;
     }
 }
+/* =========================================================
+   DISTORÇÃO DE VIDRO NO CARD DE FIDELIDADE
+   Ativado quando o sistema adiciona a classe html.liquid-ok
+   ========================================================= */
+
+html.liquid-ok .fidelidade-painel {
+    backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+    -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+}
