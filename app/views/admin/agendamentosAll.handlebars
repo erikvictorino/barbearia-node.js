@@ -28,7 +28,7 @@
                 {{/if}}
 
                 {{#unless this.concluido}}
-                    <form action="/concluir-agendamento" method="post" class="concluir-form">
+                    <form action="/concluir_agendamento" method="post" class="concluir-form">
                         <input type="hidden" name="id" value="{{this.id}}">
                         <button type="submit" class="btn-concluir">Marcar como concluído</button>
                     </form>

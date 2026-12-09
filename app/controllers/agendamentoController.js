@@ -22,14 +22,14 @@ export default class AgendamentoController {
 
         try {
             //verificando se o usuario enviou a data
-            if(!req.body.data){
+            if (!req.body.data) {
                 req.flash('message', 'escolha uma data para o seu agendamento')
                 return res.redirect('/')
             }
             //montando expressão regular
             const regex = /^[0-9]{4}[-][0-9]{2}[-][0-9]{2}$/
             //verificando se a data enviada esta no formato certo aaaa-mm-dd
-            if(!regex.test(req.body.data)){
+            if (!regex.test(req.body.data)) {
                 req.flash('message', 'Formato de data Errado')
                 return res.redirect('/')
             }
@@ -40,7 +40,7 @@ export default class AgendamentoController {
             const dataEscolhida = new Date(dataUser[0], dataUser[1] - 1, dataUser[2])
 
             //comparando dia, mes e ano que o usuario escolheu com dia, mes e ano que o js interpretou
-            if(dataEscolhida.getFullYear() != dataUser[0] || dataEscolhida.getMonth() + 1 != dataUser[1] || dataEscolhida.getDate() != dataUser[2]){
+            if (dataEscolhida.getFullYear() !== dataUser[0] || dataEscolhida.getMonth() + 1 !== dataUser[1] || dataEscolhida.getDate() !== dataUser[2]) {
                 req.flash('message', 'Erro interno tente novamente')
                 return res.redirect('/')
             }
@@ -50,7 +50,7 @@ export default class AgendamentoController {
             //reescrevendo a data de hoje mas sem horario
             const dataHoje = new Date(data.getFullYear(), data.getMonth(), data.getDate())
             //verificando se a data escolhida esta no passado
-            if(dataEscolhida < dataHoje){
+            if (dataEscolhida < dataHoje) {
                 req.flash('message', 'Não é possivel escolher data anterior a de hoje')
                 return res.redirect('/')
             }
@@ -96,6 +96,10 @@ export default class AgendamentoController {
                 for (let i = 0; i < servicos.length; i++) {
                     duracaoNovo = duracaoNovo + servicos[i].duracao
                 }
+
+
+
+
                 //separando as horas dos minutos
                 const horaInicio = req.body.hora.split(':')
                 //convertendo para o tipo numero
@@ -245,7 +249,7 @@ export default class AgendamentoController {
                 ]
             })
             //tranformando os clientes, serviços e agendamentos buscados em uma array e guardando em uma variavel
-                       const agendamentoAll = todosAgendamentos.map((result) => {
+            const agendamentoAll = todosAgendamentos.map((result) => {
                 const agendamento = result.get({ plain: true })
                 //usado na tela para esconder o botão de concluir
                 agendamento.concluido = agendamento.status === 'concluido'
@@ -263,8 +267,39 @@ export default class AgendamentoController {
 
     }*/
 
-    /* método para o barbeiro mudar o status do serviço
-    static async servicoConcluido(req, res){
-        
-    }*/
+    //método para o barbeiro mudar o status do serviço
+    static async agendamentoConcluido(req, res) {
+        try {
+            //pegando id do agendamento que foi concluido
+            const idAgendamento = req.body.id
+
+            //verificando se o agendamento existe no banco
+            let verifyAgendamento = await Agendamento.findOne({ where: { id: idAgendamento } })
+
+            //verificando se o agendamento existe no banco e se ja esta concluido
+            if (!verifyAgendamento) {
+                req.flash('message', 'Agendamento Inexistente')
+                return res.redirect('/agendamentosAll')
+            } else if(verifyAgendamento.status === 'concluido'){
+                req.flash('message', 'Serviço já foi concluido')
+                return res.redirect('/agendamentosAll')
+            }
+
+            //mudando coluna status para concluido
+            const data = {
+                status: 'concluido'
+            }
+
+            //atualizando status do agendamento
+            const agendamentoConcluido = await Agendamento.update(data, { where: { id: idAgendamento } })
+            
+            req.flash('message', 'Agendamento Concluido com sucesso!')
+            return res.redirect('/agendamentosAll')
+        } catch (error) {
+            req.flash('message', 'Erro! tente novamente mais tarde')
+            return res.redirect('/agendamentosAll')
+        }
+
+
+    }
 }
