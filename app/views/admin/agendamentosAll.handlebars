@@ -15,6 +15,28 @@
                     <p><strong>Cliente:</strong> {{this.cliente.nome}}</p>
                     <p><strong>Data:</strong> {{this.data}}</p>
                     <p><strong>Hora:</strong> {{this.hora}}</p>
+
+                    <div
+                        class="fidelidade-admin-info"
+                        data-fidelidade-contagem="{{this.cliente.agendamentosConcluidos}}"
+                        data-fidelidade-beneficio="{{this.cliente.beneficioDisponivel}}"
+                        data-fidelidade-servico="{{this.servicoBeneficiado}}">
+
+                        <p>
+                            <strong>Agendamentos concluídos:</strong>
+                            <span class="fidelidade-admin-contador">0</span>
+                        </p>
+
+                        <p class="fidelidade-admin-beneficio" hidden>
+                            Benefício disponível:
+                            o próximo serviço terá 100% de desconto.
+                        </p>
+
+                        <p class="fidelidade-admin-servico" hidden>
+                            <strong>Serviço beneficiado:</strong>
+                            <span></span>
+                        </p>
+                     </div>
                 </div>
 
                 {{#if this.servicos.length}}

@@ -12,6 +12,8 @@
         id="agendamentoForm"
         data-tem-servicos="{{#if servicos}}true{{else}}false{{/if}}"
         data-url-ocupados="/horarios-ocupados"
+        data-fidelidade-contagem="{{fidelidade.contagemConcluidos}}"
+        data-fidelidade-beneficio="{{fidelidade.beneficioDisponivel}}"
 
     >
 
@@ -35,7 +37,11 @@
                         <img src="{{this.image}}" alt="{{this.nome}}">
                         {{/if}}
                         <h1>{{this.nome}}</h1>
-                        <h2>R$ {{this.preco}}</h2>
+                        <h2
+                        class="fidelidade-preco-original"
+                         data-fidelidade-preco="{{this.preco}}"> R$ {{this.preco}}
+                        </h2>
+                        <span class="fidelidade-preco-final" hidden></span>
                         {{#if ../isAdmin}}
                         <a href="/editServico/{{this.id}}" class="edit-link" onclick="event.stopPropagation()">Editar</a>
                         {{/if}}
@@ -76,6 +82,42 @@
 
         <input type="submit" value="Agendar" class="btn-agendar" id="submitBtn" disabled>
     </form>
+      
+    <section
+        class="fidelidade-painel"
+        id="fidelidadePainel"
+        data-fidelidade-contagem="{{fidelidade.contagemConcluidos}}"
+        data-fidelidade-beneficio="{{fidelidade.beneficioDisponivel}}">
+
+        <h2 class="fidelidade-titulo">
+            Programa de fidelidade
+        </h2>
+
+        <p class="fidelidade-contador">
+            Agendamentos concluídos:
+            <strong id="fidelidadeContador">0/11</strong>
+        </p>
+
+        <p class="fidelidade-mensagem" id="fidelidadeMensagem">
+            Complete 11 agendamentos para liberar o próximo serviço gratuito.
+        </p>
+
+        <span class="fidelidade-alerta" id="fidelidadeAlerta" hidden>
+            O próximo serviço terá 100% de desconto
+        </span>
+
+        <div class="fidelidade-resumo" id="fidelidadeResumo" hidden>
+            <p>
+                Total normal:
+                <strong id="fidelidadeTotalNormal">R$ 0,00</strong>
+            </p>
+
+            <p>
+                Total com benefício:
+                <strong id="fidelidadeTotalFinal">R$ 0,00</strong>
+            </p>
+        </div>
+    </section>
 </div>
 
 

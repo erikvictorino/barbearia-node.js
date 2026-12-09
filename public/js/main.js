@@ -771,3 +771,284 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarPaginaCarrinho()
     iniciarEstoque()
 })
+// ================================================================
+// PROGRAMA DE FIDELIDADE
+// ================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    const LIMITE_FIDELIDADE = 11
+
+    function numeroSeguro(valor, padrao = 0) {
+        if (valor === null || valor === undefined || valor === '') {
+            return padrao
+        }
+
+        const numero = Number(String(valor).replace(',', '.'))
+
+        return Number.isFinite(numero) ? numero : padrao
+    }
+
+    function booleanoSeguro(valor) {
+        return ['true', '1', 'sim', 'yes', 'on']
+            .includes(String(valor).toLowerCase())
+    }
+
+    function formatarMoeda(valor) {
+        return Number(valor).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        })
+    }
+
+    function obterEstadoFidelidade(elemento) {
+        const contagem = numeroSeguro(
+            elemento?.dataset.fidelidadeContagem
+        )
+
+        const beneficioInformado = booleanoSeguro(
+            elemento?.dataset.fidelidadeBeneficio
+        )
+
+        // CONECTAR COM OS DADOS REAIS AQUI:
+        // A contagem deve vir do cliente autenticado.
+        // Devem ser considerados somente agendamentos concluídos.
+        // O benefício deve ser salvo e validado no backend.
+
+        return {
+            contagem,
+            beneficioDisponivel:
+                beneficioInformado || contagem >= LIMITE_FIDELIDADE
+        }
+    }
+
+    function prepararCliente() {
+        const form = document.getElementById('agendamentoForm')
+        const painel = document.getElementById('fidelidadePainel')
+
+        if (!form || !painel) return
+
+        const estado = obterEstadoFidelidade(form)
+
+        const contador = document.getElementById(
+            'fidelidadeContador'
+        )
+
+        const mensagem = document.getElementById(
+            'fidelidadeMensagem'
+        )
+
+        const alerta = document.getElementById(
+            'fidelidadeAlerta'
+        )
+
+        const resumo = document.getElementById(
+            'fidelidadeResumo'
+        )
+
+        const totalNormal = document.getElementById(
+            'fidelidadeTotalNormal'
+        )
+
+        const totalFinal = document.getElementById(
+            'fidelidadeTotalFinal'
+        )
+
+        const servicos = Array.from(
+            form.querySelectorAll('.service-radio')
+        )
+
+        if (contador) {
+            contador.textContent =
+                `${Math.min(
+                    estado.contagem,
+                    LIMITE_FIDELIDADE
+                )}/${LIMITE_FIDELIDADE}`
+        }
+
+        if (alerta) {
+            alerta.hidden = !estado.beneficioDisponivel
+        }
+
+        if (mensagem) {
+            mensagem.textContent = estado.beneficioDisponivel
+                ? 'Benefício disponível: selecione seu próximo serviço e receba 100% de desconto em 1 serviço.'
+                : `Faltam ${Math.max(
+                    LIMITE_FIDELIDADE - estado.contagem,
+                    0
+                )} agendamento(s) concluído(s) para liberar o benefício.`
+        }
+
+        function atualizarPrecos() {
+            const marcados = servicos.filter(
+                (radio) => radio.checked
+            )
+
+            const itens = marcados.map((radio) => {
+                const card = radio.closest('.service-card')
+
+                const precoElement = card?.querySelector(
+                    '[data-fidelidade-preco]'
+                )
+
+                return {
+                    card,
+                    precoElement,
+                    finalElement: card?.querySelector(
+                        '.fidelidade-preco-final'
+                    ),
+                    preco: numeroSeguro(
+                        precoElement?.dataset.fidelidadePreco
+                    )
+                }
+            })
+
+            const total = itens.reduce(
+                (soma, item) => soma + item.preco,
+                0
+            )
+
+            /*
+             * Se houver vários serviços, somente o serviço
+             * de menor valor recebe o desconto.
+             */
+            const beneficiado =
+                estado.beneficioDisponivel && itens.length
+                    ? itens.reduce(
+                        (menor, item) =>
+                            item.preco < menor.preco
+                                ? item
+                                : menor,
+                        itens[0]
+                    )
+                    : null
+
+            servicos.forEach((radio) => {
+                const card = radio.closest('.service-card')
+
+                if (!card) return
+
+                card.classList.remove(
+                    'fidelidade-aplicada'
+                )
+
+                const finalElement = card.querySelector(
+                    '.fidelidade-preco-final'
+                )
+
+                if (finalElement) {
+                    finalElement.hidden = true
+                    finalElement.textContent = ''
+                }
+            })
+
+            if (beneficiado) {
+                beneficiado.card.classList.add(
+                    'fidelidade-aplicada'
+                )
+
+                if (beneficiado.finalElement) {
+                    beneficiado.finalElement.textContent =
+                        'GRÁTIS — 100% DE DESCONTO'
+
+                    beneficiado.finalElement.hidden = false
+                }
+            }
+
+            if (resumo) {
+                resumo.hidden = !itens.length
+            }
+
+            if (totalNormal) {
+                totalNormal.textContent =
+                    formatarMoeda(total)
+            }
+
+            if (totalFinal) {
+                totalFinal.textContent =
+                    formatarMoeda(
+                        total -
+                        (beneficiado
+                            ? beneficiado.preco
+                            : 0)
+                    )
+            }
+        }
+
+        servicos.forEach((radio) => {
+            radio.addEventListener(
+                'change',
+                atualizarPrecos
+            )
+        })
+
+        form.addEventListener('submit', () => {
+            if (!estado.beneficioDisponivel) return
+
+            const servicoSelecionado = servicos.find(
+                (radio) => radio.checked
+            )
+
+            if (!servicoSelecionado) return
+
+            // CONECTAR COM OS DADOS REAIS AQUI:
+            // Depois da confirmação aceita pelo servidor:
+            // 1. consumir o benefício;
+            // 2. registrar o serviço beneficiado;
+            // 3. reiniciar o ciclo do cliente;
+            // 4. atualizar a contagem real.
+
+            form.dataset.fidelidadeConsumoPendente = 'true'
+        })
+
+        atualizarPrecos()
+    }
+
+    function prepararAdministrador() {
+        document
+            .querySelectorAll('.fidelidade-admin-info')
+            .forEach((bloco) => {
+                const estado =
+                    obterEstadoFidelidade(bloco)
+
+                const contador = bloco.querySelector(
+                    '.fidelidade-admin-contador'
+                )
+
+                const beneficio = bloco.querySelector(
+                    '.fidelidade-admin-beneficio'
+                )
+
+                const servico = bloco.querySelector(
+                    '.fidelidade-admin-servico'
+                )
+
+                const nomeServico =
+                    bloco.dataset.fidelidadeServico
+
+                if (contador) {
+                    contador.textContent =
+                        String(estado.contagem)
+                }
+
+                if (beneficio) {
+                    beneficio.hidden =
+                        !estado.beneficioDisponivel
+                }
+
+                if (servico) {
+                    servico.hidden = !nomeServico
+
+                    const texto =
+                        servico.querySelector('span')
+
+                    if (texto) {
+                        texto.textContent =
+                            nomeServico || ''
+                    }
+                }
+            })
+    }
+
+    prepararCliente()
+    prepararAdministrador()
+})
