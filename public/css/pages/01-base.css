@@ -51,28 +51,70 @@ body {
     position: relative;
 }
 
-/* Vídeo de fundo (fica atrás de tudo) */
+/* =========================================================
+   FUNDO COM VÍDEO E TRANSIÇÃO GRADUAL PARA A IMAGEM BRANCA
+   ========================================================= */
+
+/* Vídeo original de fundo */
 .bg-video {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: -2;
+    z-index: -3;
     pointer-events: none;
     background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat;
 }
 
-/* Camada escura por cima do vídeo */
+/* Camada escura que permanece sobre o vídeo */
 body::before {
     content: '';
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.52);
-    z-index: -1;
+    z-index: -2;
     pointer-events: none;
 }
 
+/*
+ * Camada branca animada.
+ * Começa invisível, deixando o vídeo aparecer.
+ * Aos poucos, a imagem fundoBranco.jpg aparece por cima.
+ */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.78),
+            rgba(245, 245, 245, 0.90)
+        ),
+        url('/imeg/fundoBranco.jpg') center / cover no-repeat;
+
+    animation: transicaoVideoParaBranco 24s ease-in-out 2s forwards;
+}
+
+/* Transição suave do vídeo para a imagem branca */
+@keyframes transicaoVideoParaBranco {
+    0% {
+        opacity: 0;
+    }
+
+    55% {
+        opacity: 0.35;
+    }
+
+    100% {
+        opacity: 0.92;
+    }
+}
 /* ===== GLASS CARD (formulários e seção de produtos) ===== */
 .form,
 .produtos-section {
