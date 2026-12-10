@@ -83,15 +83,15 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.11);
     background-image: var(--lg-layers);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
+   backdrop-filter: blur(9px) saturate(170%);
+-webkit-backdrop-filter: blur(9px) saturate(170%);
     border-radius: 18px;
     border: 1px solid rgba(201, 168, 76, 0.26);
     border-top: 1px solid rgba(232, 201, 122, 0.5);
     box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.45),
+   0 8px 28px rgba(0, 0, 0, 0.28),
     var(--lg-edge);
     transition: all 0.25s ease;
 }
@@ -175,15 +175,14 @@
 /* ===== CALENDÁRIO ===== */
 .calendar-card {
     position: relative;
-   background: rgba(255, 255, 255, 0.06);
+   background: rgba(255, 255, 255, 0.11);
     background-image: var(--lg-layers);
-    backdrop-filter: blur(14px) saturate(160%);
--webkit-backdrop-filter: blur(14px) saturate(160%);
-    border-radius: 18px;
+    backdrop-filter: blur(9px) saturate(170%);
+-webkit-backdrop-filter: blur(9px) saturate(170%);
     border: 1px solid rgba(201, 168, 76, 0.26);
     border-top: 1px solid rgba(232, 201, 122, 0.5);
    box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.45),
+    0 8px 28px rgba(0, 0, 0, 0.28),
     var(--lg-edge);
     padding: 18px 20px 22px;
 }
