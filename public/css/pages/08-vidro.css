@@ -319,9 +319,9 @@ header .nav-toggle span {
     linear-gradient(
         135deg,
         rgba(90, 122, 46, 0.12) 0%,
-        rgba(90, 122, 46, 0.04) 32%,
-        rgba(201, 168, 76, 0.11) 58%,
-        rgba(201, 168, 76, 0) 82%
+        rgba(101, 130, 60, 0.04) 32%,
+        rgba(206, 179, 105, 0.11) 58%,
+        rgba(181, 155, 84, 0) 82%
     );
 
     /* essas variáveis já existem no seu CSS: aqui elas ganham as camadas novas,
