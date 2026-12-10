@@ -1084,8 +1084,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return
     }
 
-    const DISTANCIA_TRANSICAO = 540
-    const DISTANCIA_DESAPARECIMENTO = 220
+    const DISTANCIA_TRANSICAO = 440
+    const DISTANCIA_DESAPARECIMENTO = 200
 
     function atualizarFundo() {
         const rolagemAtual = Math.max(
