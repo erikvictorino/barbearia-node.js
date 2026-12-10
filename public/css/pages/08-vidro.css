@@ -441,8 +441,9 @@ header nav ul li.nav-pilula {
 
 /* ===== DISTORÇÃO NOS CAMPOS DE PESQUISA ===== */
 
+/* ===== DISTORÇÃO E ESTILO DO BOTÃO LIMPAR ===== */
+
 html.liquid-ok .agendamento-filtro-data #filtro-data-agendamento,
-html.liquid-ok .agendamento-filtro-data #limpar-filtro-data,
 html.liquid-ok .clientes-filtro #filtro-nome-cliente {
     background-image: var(--lg-layers-sm);
 
@@ -460,19 +461,62 @@ html.liquid-ok .clientes-filtro #filtro-nome-cliente {
     box-shadow: var(--lg-edge);
 }
 
-/* Reflexo discreto ao passar o cursor */
-html.liquid-ok .agendamento-filtro-data #limpar-filtro-data:hover,
-html.liquid-ok .clientes-filtro #filtro-nome-cliente:focus,
-html.liquid-ok .agendamento-filtro-data #filtro-data-agendamento:focus {
+html.liquid-ok .agendamento-filtro-data #limpar-filtro-data {
+    display: inline-block;
+    min-height: 42px;
+    padding: 8px 20px;
+
+    color: rgba(240, 236, 228, 0.8);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+
+    background-color: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
+
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top-color: rgba(232, 201, 122, 0.55);
+    border-radius: 50px;
+
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.3),
+        var(--lg-edge);
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+
+    backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+
+    -webkit-backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+}
+
+html.liquid-ok .agendamento-filtro-data #limpar-filtro-data:hover {
+    color: #fff;
+
+    background-color: rgba(90, 122, 46, 0.28);
     background-image:
         var(--lgx-gloss-soft),
         var(--lg-glow-sm),
-        var(--lg-shine);
+        linear-gradient(
+            135deg,
+            rgba(90, 122, 46, 0.4),
+            rgba(201, 168, 76, 0.3)
+        );
 
-    border-color: rgba(232, 201, 122, 0.7);
-    box-shadow: var(--lg-edge-btn);
+    border-color: rgba(138, 158, 58, 0.5);
+    border-top-color: rgba(201, 168, 76, 0.7);
+
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.4),
+        var(--lg-edge);
+
+    transform: translateY(-1px);
 }
-
-
-
-
