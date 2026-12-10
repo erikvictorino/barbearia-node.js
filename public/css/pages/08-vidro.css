@@ -315,7 +315,7 @@ header .nav-toggle span {
     /* faixa de luz que atravessa o botão ao passar o mouse */
     --lgx-sweep: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 70%);
     /* reflexo curvo no canto de cima dos painéis */
-    --lgx-specular: radial-gradient(100% 50% at 10% 0%, rgba(255, 255, 255, 0.199) 0%, rgba(255, 255, 255, 0) 58%);
+    --lgx-specular: radial-gradient(100% 50% at 10% 0%, rgba(255, 255, 255, 0.143) 0%, rgba(255, 255, 255, 0) 58%);
 
     /* essas variáveis já existem no seu CSS: aqui elas ganham as camadas novas,
        então painéis, cards, botões verdes, selos e contador melhoram juntos */
@@ -326,14 +326,14 @@ header .nav-toggle span {
 
     /* aro de luz mais definido (efeito de vidro grosso) */
    --lg-edge:
-    inset 0 1px 1px rgba(255, 255, 255, 0.207),
+    inset 0 1px 1px rgba(255, 255, 255, 0.184),
     inset 0 -1px 2px rgba(210, 218, 228, 0.16),
     inset 1px 0 1px rgba(255, 255, 255, 0.08),
     inset -1px 0 1px rgba(255, 255, 255, 0.04),
     inset 0 0 18px rgba(180, 190, 205, 0.05);
     --lg-edge-btn:
-        inset 0 1px 1px rgba(255, 248, 215, 0.7),
-        inset 0 -2px 5px rgba(232, 201, 122, 0.28),
+        inset 0 1px 1px rgba(255, 248, 215, 0.746),
+        inset 0 -2px 5px rgba(232, 201, 122, 0.303),
         inset 0 0 0 1px rgba(255, 255, 255, 0.10),
         inset 0 8px 10px -6px rgba(255, 255, 255, 0.22);
 }
@@ -400,7 +400,7 @@ header nav ul li.nav-pilula {
 /* ----- horários e dias do calendário ----- */
 .agendamento-form .time-slot:hover:not(.disabled) {
     background-image: var(--lgx-gloss-soft), var(--lg-glow-sm);
-    background-color: rgba(138, 158, 58, 0.18);
+    background-color: rgba(138, 158, 58, 0.285);
 }
 
 .agendamento-form .time-slot.selected,
