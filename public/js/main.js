@@ -1098,7 +1098,7 @@ if (window.location.pathname !== '/') {
         return
     }
 
-    const DISTANCIA_TRANSICAO = 600
+    const DISTANCIA_TRANSICAO = 570
 
     function atualizarFundo() {
             const rolagemAtual = Math.max(
@@ -1336,7 +1336,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!elementos.length) return
 
-    const DISTANCIA_DESAPARECIMENTO = 20
+    const DISTANCIA_DESAPARECIMENTO = 10
 
     elementos.forEach((elemento) => {
         elemento.classList.add('scroll-fade-item')
