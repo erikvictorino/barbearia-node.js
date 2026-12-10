@@ -1227,3 +1227,66 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     )
 })
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const campoNome = document.querySelector(
+        '#filtro-nome-cliente'
+    )
+
+    const listaClientes = document.querySelector(
+        '.agendamento-page .agendamento-lista'
+    )
+
+    const mensagemVazia = document.querySelector(
+        '#clientes-filtro-vazio'
+    )
+
+    if (!campoNome || !listaClientes) return
+
+    const clientes = Array.from(
+        listaClientes.querySelectorAll(
+            '.agendamento-card[data-cliente-nome]'
+        )
+    )
+
+    clientes.sort((a, b) => {
+        const nomeA = a.dataset.clienteNome || ''
+        const nomeB = b.dataset.clienteNome || ''
+
+        return nomeA.localeCompare(
+            nomeB,
+            'pt-BR',
+            { sensitivity: 'base' }
+        )
+    })
+
+    clientes.forEach((cliente) => {
+        listaClientes.appendChild(cliente)
+    })
+
+    campoNome.addEventListener('input', () => {
+        const pesquisa = campoNome.value
+            .trim()
+            .toLocaleLowerCase('pt-BR')
+
+        let encontrados = 0
+
+        clientes.forEach((cliente) => {
+            const nome = (
+                cliente.dataset.clienteNome || ''
+            ).toLocaleLowerCase('pt-BR')
+
+            const visivel = nome.includes(pesquisa)
+
+            cliente.hidden = !visivel
+
+            if (visivel) encontrados += 1
+        })
+
+        if (mensagemVazia) {
+            mensagemVazia.hidden = encontrados > 0
+        }
+    })
+})
