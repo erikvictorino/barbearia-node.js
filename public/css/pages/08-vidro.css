@@ -643,3 +643,20 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
         var(--lg-edge);
 }
 
+/* Mesmo reflexo verde e dourado nos horários */
+.agendamento-form .time-slot:not(.selected) {
+    background-image:
+        var(--lgx-specular),
+        var(--lgx-gloss-soft),
+        var(--lg-glow-sm),
+        var(--lg-shine);
+}
+
+.agendamento-form .time-slot:hover:not(.disabled):not(.selected) {
+    background-image:
+        var(--lgx-specular),
+        var(--lgx-gloss-soft),
+        var(--lg-glow-sm),
+        var(--lg-shine);
+}
+
