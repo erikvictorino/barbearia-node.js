@@ -644,30 +644,13 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
 }
 /* Retoma somente a cor do serviço selecionado */
 .agendamento-form .service-radio:checked ~ .service-card-inner {
-    background-image:
-        linear-gradient(
-            160deg,
-            rgba(90, 122, 46, 0.35),
-            rgba(201, 168, 76, 0.18)
-        ),
-        var(--lg-layers),
-        linear-gradient(
-            135deg,
-            #5a7a2e,
-            #c9a84c
-        ) !important;
+    background: var(--btn-grad) !important;
+    background-image: var(--btn-grad) !important;
 
-    background-origin: border-box;
-    background-clip:
-        padding-box,
-        padding-box,
-        border-box;
-
-    border: 1.5px solid transparent !important;
+    border-color: transparent !important;
 
     box-shadow:
-        var(--focus-shadow),
-        0 8px 24px rgba(0, 0, 0, 0.45),
+        0 4px 14px rgba(89, 120, 46, 0.5),
         var(--lg-edge);
 }
 
