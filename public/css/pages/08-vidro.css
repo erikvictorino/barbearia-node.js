@@ -520,9 +520,88 @@ html.liquid-ok .agendamento-filtro-data #limpar-filtro-data:hover {
 
     transform: translateY(-1px);
 }
-.form-delete-servico {
+/* ===== BOTÃO EXCLUIR DENTRO DO CARD DE EDIÇÃO ===== */
+
+.form .form-delete-servico {
     width: 100%;
     margin: 18px 0 0;
     display: flex;
     justify-content: center;
 }
+
+.form .form-delete-servico > input.btn-excluir-servico {
+    flex: 0 0 auto;
+    align-self: center;
+
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    height: 48px;
+
+    padding: 14px 20px !important;
+
+    color: #ffffff !important;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+
+    background-image:
+        var(--lgx-gloss),
+        linear-gradient(
+            135deg,
+            rgba(125, 35, 35, 0.95),
+            rgba(175, 55, 45, 0.95)
+        ) !important;
+
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 150, 130, 0.42) !important;
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 20px rgba(100, 20, 15, 0.4),
+        var(--lg-edge-btn);
+
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition:
+        background-image 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form .form-delete-servico > input.btn-excluir-servico:hover {
+    background-image:
+        var(--lgx-gloss),
+        linear-gradient(
+            135deg,
+            rgba(175, 55, 45, 0.98),
+            rgba(215, 78, 58, 0.98)
+        ) !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 28px rgba(110, 20, 15, 0.55),
+        var(--lg-edge-btn);
+}
+
+.form .form-delete-servico > input.btn-excluir-servico:active {
+    transform: translateY(0);
+}
+
+html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
+    backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+
+    -webkit-backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+}
+
