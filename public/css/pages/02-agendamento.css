@@ -292,21 +292,22 @@
     box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5);
 }
 
-/* Vidro mais transparente somente nos serviços e calendário */
+/* Mesmo vidro do painel de fidelidade nos serviços e calendário */
 .agendamento-form .service-card-inner,
 .agendamento-form .calendar-card {
-    background-color: rgba(255, 255, 255, 0.035);
-    background-image: var(--lg-layers-sm);
+    background: rgba(255, 255, 255, 0.06);
+    background-image: var(--lg-layers);
 
-    backdrop-filter: blur(6px) saturate(175%);
-    -webkit-backdrop-filter: blur(6px) saturate(175%);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
 
-    border-top-color: rgba(255, 243, 200, 0.62);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+
+    border-radius: 18px;
 
     box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.28),
-        inset 0 1px 1px rgba(255, 255, 255, 0.24),
-        inset 0 -2px 5px rgba(232, 201, 122, 0.14),
+        0 8px 28px rgba(0, 0, 0, 0.45),
         var(--lg-edge);
 }
 
