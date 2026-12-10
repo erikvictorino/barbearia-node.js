@@ -624,8 +624,8 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
             135deg,
             rgba(90, 122, 46, 0.10),
             rgba(90, 122, 46, 0.025) 42%,
-            rgba(201, 168, 76, 0.09) 78%,
-            rgba(201, 168, 76, 0) 100%
+            rgba(200, 170, 87, 0.09) 78%,
+            rgba(199, 171, 93, 0) 100%
         ),
         var(--lg-layers) !important;
 }
@@ -637,8 +637,8 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
             135deg,
             rgba(90, 122, 46, 0.12),
             rgba(90, 122, 46, 0.035) 45%,
-            rgba(201, 168, 76, 0.10) 80%,
-            rgba(201, 168, 76, 0) 100%
+            rgba(199, 169, 89, 0.1) 80%,
+            rgba(200, 171, 93, 0) 100%
         ),
         var(--lg-layers-sm) !important;
 }
