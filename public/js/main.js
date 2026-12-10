@@ -1119,3 +1119,111 @@ document.addEventListener('DOMContentLoaded', () => {
 
     atualizarFundo()
 })
+
+// ================================================================
+// FILTRO DE AGENDAMENTOS DO ADMINISTRADOR POR DATA
+// ================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    const filtroData = document.querySelector(
+        '#filtro-data-agendamento'
+    )
+
+    const limparFiltro = document.querySelector(
+        '#limpar-filtro-data'
+    )
+
+    const listaAgendamentos = document.querySelector(
+        '.agendamento-lista'
+    )
+
+    if (
+        !filtroData ||
+        !limparFiltro ||
+        !listaAgendamentos
+    ) {
+        return
+    }
+
+    const cards = Array.from(
+        listaAgendamentos.querySelectorAll(
+            '.agendamento-card[data-agendamento-data]'
+        )
+    )
+
+    const mensagemVazia = document.querySelector(
+        '#agendamento-filtro-vazio'
+    )
+
+    function normalizarData(data) {
+        const valor = String(data || '').trim()
+
+        if (!valor) {
+            return ''
+        }
+
+        // Formato usado pelo Sequelize DATEONLY:
+        // YYYY-MM-DD
+        if (/^\d{4}-\d{2}-\d{2}/.test(valor)) {
+            return valor.slice(0, 10)
+        }
+
+        // Compatibilidade caso a data seja exibida como DD/MM/YYYY
+        const partes = valor.split(/[/-]/)
+
+        if (
+            partes.length === 3 &&
+            partes[0].length === 2 &&
+            partes[2].length === 4
+        ) {
+            return [
+                partes[2],
+                partes[1].padStart(2, '0'),
+                partes[0].padStart(2, '0')
+            ].join('-')
+        }
+
+        return valor
+    }
+
+    function aplicarFiltroData() {
+        const dataSelecionada = filtroData.value
+        let quantidadeVisivel = 0
+
+        cards.forEach((card) => {
+            const dataAgendamento =
+                normalizarData(
+                    card.dataset.agendamentoData
+                )
+
+            const deveExibir =
+                !dataSelecionada ||
+                dataAgendamento === dataSelecionada
+
+            card.hidden = !deveExibir
+
+            if (deveExibir) {
+                quantidadeVisivel += 1
+            }
+        })
+
+        if (mensagemVazia) {
+            mensagemVazia.hidden =
+                !dataSelecionada ||
+                quantidadeVisivel > 0
+        }
+    }
+
+    filtroData.addEventListener(
+        'change',
+        aplicarFiltroData
+    )
+
+    limparFiltro.addEventListener(
+        'click',
+        () => {
+            filtroData.value = ''
+            aplicarFiltroData()
+        }
+    )
+})

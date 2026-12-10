@@ -2,10 +2,32 @@
     <h1 class="page-title">Agendamentos</h1>
     <p class="page-subtitle">Todos os horários marcados na barbearia</p>
 
+    <div class="agendamento-filtro-data">
+    <label for="filtro-data-agendamento">
+        Pesquisar agendamentos por data
+    </label>
+
+    <div class="agendamento-filtro-controles">
+        <input
+            type="date"
+            id="filtro-data-agendamento"
+            aria-label="Pesquisar agendamentos por data"
+        >
+
+        <button
+            type="button"
+            id="limpar-filtro-data"
+        >
+            Limpar
+        </button>
+    </div>
+</div>
+
     <div class="agendamento-lista">
         {{#if agendamentoAll.length}}
             {{#each agendamentoAll}}
-            <div class="agendamento-card">
+            <div class="agendamento-card" 
+            data-agendamento-data="{{this.data}}">
                 <div class="agendamento-card-header">
                     <h2>Agendamento #{{this.id}}</h2>
                     <span class="status-badge {{#if this.concluido}}status-concluido{{else}}status-pendente{{/if}}">{{this.status}}</span>
@@ -35,6 +57,10 @@
                 {{/unless}}
             </div>
             {{/each}}
+                    <p class="agendamento-filtro-vazio"
+                        id="agendamento-filtro-vazio"
+                        hidden > Nenhum agendamento encontrado para esta data.
+                    </p>
         {{else}}
             <div class="agendamento-card agendamento-vazio">
                 <p>Nenhum agendamento encontrado.</p>
