@@ -1316,7 +1316,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!elementos.length) return
 
-    const DISTANCIA_DESAPARECIMENTO = 220
+    const DISTANCIA_DESAPARECIMENTO = 190
 
     elementos.forEach((elemento) => {
         elemento.classList.add('scroll-fade-item')
