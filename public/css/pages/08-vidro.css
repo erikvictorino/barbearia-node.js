@@ -315,7 +315,7 @@ header .nav-toggle span {
     /* faixa de luz que atravessa o botão ao passar o mouse */
     --lgx-sweep: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 70%);
     /* reflexo curvo no canto de cima dos painéis */
-    --lgx-specular: radial-gradient(100% 50% at 10% 0%, rgba(255, 255, 255, 0.143) 0%, rgba(255, 255, 255, 0) 58%);
+    --lgx-specular: radial-gradient(100% 60% at 18% 0%, rgba(255, 255, 255, 0.143) 0%, rgba(255, 255, 255, 0) 58%);
 
     /* essas variáveis já existem no seu CSS: aqui elas ganham as camadas novas,
        então painéis, cards, botões verdes, selos e contador melhoram juntos */
