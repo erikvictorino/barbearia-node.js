@@ -620,7 +620,7 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
         ),
         radial-gradient(
             100% 65% at 12% 0%,
-            rgba(255, 255, 255, 0.26),
+            rgba(255, 255, 255, 0.18),
             rgba(255, 255, 255, 0) 62%
         ),
         var(--lg-layers);
