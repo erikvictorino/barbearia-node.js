@@ -114,7 +114,7 @@ body::before {
         rgba(90, 122, 46, 0.08) 48%,
         rgba(201, 168, 76, 0.08) 100%
     ),
-    url('/imeg/fundoBranco.jpg');
+    url('/imeg/fundoBranco.jpeg');
     
     background-position: center center;
     background-size: cover;
