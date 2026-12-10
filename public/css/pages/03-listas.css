@@ -287,3 +287,29 @@
     text-align: center;
 }
 
+/* Vidro dos campos de pesquisa */
+#filtro-data-agendamento,
+#filtro-nome-cliente {
+    color: var(--text) !important;
+
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-image: var(--lg-layers) !important;
+
+    border: 1px solid rgba(201, 168, 76, 0.26) !important;
+    border-top-color: rgba(232, 201, 122, 0.5) !important;
+    border-radius: 18px !important;
+
+    backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(14px)
+        saturate(160%) !important;
+
+    -webkit-backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(14px)
+        saturate(160%) !important;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.45),
+        var(--lg-edge) !important;
+}
