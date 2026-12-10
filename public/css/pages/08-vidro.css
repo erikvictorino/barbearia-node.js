@@ -15,9 +15,19 @@ html.liquid-ok .produtos-section {
 }
 
 /* cards de agendamento (não ficam dentro de outro painel de vidro) */
-html.liquid-ok .agendamento-card {
-    backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
-    -webkit-backdrop-filter: url(#liquid-glass-soft) blur(6px) saturate(160%);
+html.liquid-ok .agendamento-card,
+html.liquid-ok .agendamento-form .service-card-inner,
+html.liquid-ok .agendamento-form .calendar-card,
+html.liquid-ok .agendamento-form .time-slot {
+    backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+
+    -webkit-backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
 }
 
 /* navbar */
@@ -455,13 +465,6 @@ html.liquid-ok .agendamento-page > .agendamento-form {
     display: none !important;
 }
 
-/* Distorção líquida nos três componentes do agendamento */
-html.liquid-ok .agendamento-form .service-card-inner,
-html.liquid-ok .agendamento-form .calendar-card,
-html.liquid-ok .agendamento-form .time-slot {
-    backdrop-filter: url(#liquid-glass-soft) blur(8px) saturate(150%);
-    -webkit-backdrop-filter: url(#liquid-glass-soft) blur(8px) saturate(150%);
-}
 
 
 
