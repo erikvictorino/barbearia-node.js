@@ -120,7 +120,7 @@ body::before {
     background-size: cover;
     background-repeat: no-repeat;
 
-    transition: opacity 0.12s linear;
+    transition: opacity 0.5s linear;
     will-change: opacity;
 }
 
