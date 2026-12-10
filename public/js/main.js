@@ -1064,13 +1064,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!camadaBranca) return
 
-    /*
-     * Distância necessária para a imagem branca
-     * chegar à opacidade máxima.
-     *
-     * Quanto menor o valor, mais rápida será a transição.
-     */
-    const DISTANCIA_TRANSICAO = 420
+    const caminhoAtual = window.location.pathname
+
+    const paginasSemTransicao = [
+        '/login',
+        '/register',
+        '/addServico'
+    ]
+
+    const telaEditandoServico =
+        caminhoAtual.startsWith('/editServico')
+
+    const bloquearTransicao =
+        paginasSemTransicao.includes(caminhoAtual) ||
+        telaEditandoServico
+
+    if (bloquearTransicao) {
+        camadaBranca.style.opacity = '0'
+        return
+    }
+
+    const DISTANCIA_TRANSICAO = 360
 
     function atualizarFundo() {
         const rolagemAtual = Math.max(
@@ -1083,15 +1097,6 @@ document.addEventListener('DOMContentLoaded', () => {
             1
         )
 
-        /*
-         * No topo:
-         * progresso = 0
-         * imagem branca invisível
-         *
-         * Após 420px:
-         * progresso = 1
-         * imagem branca totalmente visível
-         */
         camadaBranca.style.opacity = String(progresso)
     }
 
@@ -1119,7 +1124,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     atualizarFundo()
 })
-
 // ================================================================
 // FILTRO DE AGENDAMENTOS DO ADMINISTRADOR POR DATA
 // ================================================================
