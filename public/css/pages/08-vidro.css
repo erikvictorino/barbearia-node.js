@@ -635,10 +635,10 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
     background-image:
         linear-gradient(
             135deg,
-            rgba(90, 122, 46, 0.12),
-            rgba(90, 122, 46, 0.035) 45%,
-            rgba(199, 169, 89, 0.1) 80%,
-            rgba(200, 171, 93, 0) 100%
+            rgba(99, 139, 44, 0.12),
+            rgba(104, 146, 45, 0.035) 45%,
+            rgba(151, 135, 90, 0.1) 80%,
+            rgba(173, 151, 92, 0) 100%
         ),
         var(--lg-layers-sm) !important;
 }
@@ -650,7 +650,7 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
     border-color: transparent !important;
 
     box-shadow:
-        0 4px 14px rgba(89, 120, 46, 0.5),
+        0 4px 14px rgba(93, 128, 44, 0.5),
         var(--lg-edge);
 }
 
