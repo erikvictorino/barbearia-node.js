@@ -87,7 +87,7 @@ body {
 }
 
 .bg-video {
-    transition: opacity 0.09s linear;
+    transition: opacity 0.05s linear;
 }
 
 /* Camada escura sobre o vídeo */
