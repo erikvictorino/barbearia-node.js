@@ -1088,7 +1088,7 @@ if (!camadaBranca) return
         return
     }
 
-    const DISTANCIA_TRANSICAO = 640
+    const DISTANCIA_TRANSICAO = 600
 
     function atualizarFundo() {
             const rolagemAtual = Math.max(
@@ -1336,7 +1336,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!elementos.length) return
 
-    const DISTANCIA_DESAPARECIMENTO = 40
+    const DISTANCIA_DESAPARECIMENTO = 20
 
     elementos.forEach((elemento) => {
         elemento.classList.add('scroll-fade-item')
