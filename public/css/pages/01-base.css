@@ -86,6 +86,10 @@ body {
     background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat;
 }
 
+.bg-video {
+    transition: opacity 0.09s linear;
+}
+
 /* Camada escura sobre o vídeo */
 body::before {
     content: '';

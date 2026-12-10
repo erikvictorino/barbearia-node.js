@@ -1058,11 +1058,15 @@ document.addEventListener('DOMContentLoaded', () => {
 // ================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    const camadaBranca = document.querySelector(
-        '.bg-white-transition'
-    )
+   const camadaBranca = document.querySelector(
+    '.bg-white-transition'
+)
 
-    if (!camadaBranca) return
+const videoFundo = document.querySelector(
+    '.bg-video'
+)
+
+if (!camadaBranca) return
 
     const caminhoAtual = window.location.pathname
 
@@ -1088,17 +1092,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const DISTANCIA_DESAPARECIMENTO = 160
 
     function atualizarFundo() {
-        const rolagemAtual = Math.max(
-            window.scrollY || 0,
-            0
-        )
+            const rolagemAtual = Math.max(
+                window.scrollY || 0,
+                0
+            )
 
-        const progresso = Math.min(
-            rolagemAtual / DISTANCIA_TRANSICAO,
-            1
-        )
+            const progresso = Math.min(
+                rolagemAtual / DISTANCIA_TRANSICAO,
+                1
+            )
 
-        camadaBranca.style.opacity = String(progresso)
+            camadaBranca.style.opacity = String(progresso)
+
+            const telasComTransicaoDoVideo = [
+                '/agendamentosAll',
+                '/clienteAll'
+            ]
+
+            const telaAtual = window.location.pathname
+
+            if (
+                videoFundo &&
+                telasComTransicaoDoVideo.includes(telaAtual)
+            ) {
+                videoFundo.style.opacity = String(
+                    1 - progresso
+                )
+            }
     }
 
     let quadroAgendado = false
