@@ -83,7 +83,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-   background: rgba(255, 255, 255, 0.053);
+   background: rgba(75, 75, 75, 0.053);
     background-image: var(--lg-layers);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
