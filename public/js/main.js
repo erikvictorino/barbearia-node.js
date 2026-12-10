@@ -1084,7 +1084,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return
     }
 
-    const DISTANCIA_TRANSICAO = 440
+    const DISTANCIA_TRANSICAO = 540
     const DISTANCIA_DESAPARECIMENTO = 160
 
     function atualizarFundo() {
@@ -1317,7 +1317,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!elementos.length) return
 
-    const DISTANCIA_DESAPARECIMENTO = 90
+    const DISTANCIA_DESAPARECIMENTO = 70
 
     elementos.forEach((elemento) => {
         elemento.classList.add('scroll-fade-item')
