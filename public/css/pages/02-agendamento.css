@@ -95,14 +95,6 @@
 .service-card-inner {
     padding: 18px 14px 20px;
     height: 100%;
-
-    background-color: rgba(10, 10, 12, 0.16);
-    background-image: var(--lg-layers);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-top: 1px solid rgba(255, 255, 255, 0.34);
-    box-shadow:
-        0 4px 18px rgba(0, 0, 0, 0.34),
-        var(--lg-edge);
 }
 
 .service-card:hover .service-card-inner,
@@ -179,15 +171,15 @@
 /* ===== CALENDÁRIO ===== */
 .calendar-card {
     position: relative;
-    background-color: rgba(10, 10, 12, 0.16);
+    background: rgba(255, 255, 255, 0.05);
     background-image: var(--lg-layers);
-    backdrop-filter: blur(8px) saturate(150%);
-    -webkit-backdrop-filter: blur(8px) saturate(150%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-top: 1px solid rgba(255, 255, 255, 0.34);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
     box-shadow:
-        0 4px 18px rgba(0, 0, 0, 0.34),
+        0 2px 12px rgba(0, 0, 0, 0.3),
         var(--lg-edge);
     padding: 18px 20px 22px;
 }
@@ -305,15 +297,10 @@
     padding: 10px 14px;
     width: 100%;
     border-radius: 50px;
-
-    background-color: rgba(10, 10, 12, 0.16);
-    background-image: var(--lg-layers);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-top: 1px solid rgba(255, 255, 255, 0.34);
-    box-shadow:
-        0 4px 18px rgba(0, 0, 0, 0.34),
-        var(--lg-edge);
-
+    background: rgba(255, 255, 255, 0.06);
+    background-image: var(--lg-layers-sm);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    box-shadow: var(--lg-edge);
     font-size: 13px;
     font-weight: 600;
 }

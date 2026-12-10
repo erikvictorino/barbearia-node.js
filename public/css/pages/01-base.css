@@ -167,7 +167,13 @@ footer {
     right: 10%;
     height: 2px;
     border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, transparent, var(--green-mid), var(--gold), transparent);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--green-mid),
+        var(--gold),
+        transparent
+    );
     opacity: 0.7;
 }
 
