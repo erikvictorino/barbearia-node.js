@@ -439,6 +439,40 @@ header nav ul li.nav-pilula {
     background-color: rgba(10, 10, 12, 0.52);
 }
 
+/* ===== DISTORÇÃO NOS CAMPOS DE PESQUISA ===== */
+
+html.liquid-ok .agendamento-filtro-data #filtro-data-agendamento,
+html.liquid-ok .agendamento-filtro-data #limpar-filtro-data,
+html.liquid-ok .clientes-filtro #filtro-nome-cliente {
+    background-image: var(--lg-layers-sm);
+
+    backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+
+    -webkit-backdrop-filter:
+        url(#liquid-glass-soft)
+        blur(6px)
+        saturate(160%);
+
+    border-top-color: rgba(255, 255, 255, 0.24);
+    box-shadow: var(--lg-edge);
+}
+
+/* Reflexo discreto ao passar o cursor */
+html.liquid-ok .agendamento-filtro-data #limpar-filtro-data:hover,
+html.liquid-ok .clientes-filtro #filtro-nome-cliente:focus,
+html.liquid-ok .agendamento-filtro-data #filtro-data-agendamento:focus {
+    background-image:
+        var(--lgx-gloss-soft),
+        var(--lg-glow-sm),
+        var(--lg-shine);
+
+    border-color: rgba(232, 201, 122, 0.7);
+    box-shadow: var(--lg-edge-btn);
+}
+
 
 
 
