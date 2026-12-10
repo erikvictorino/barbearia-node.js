@@ -83,7 +83,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-   background: rgba(255, 255, 255, 0.206);
+   background: rgba(255, 255, 255, 0.053);
     background-image: var(--lg-layers);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -107,7 +107,7 @@
 }
 
 .service-radio:checked ~ .service-card-inner {
-    background: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18));
+    background: linear-gradient(160deg, rgba(90, 122, 46, 0.485), rgba(201, 168, 76, 0.48));
     border: 1.5px solid transparent;
     background-image: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18)), linear-gradient(135deg, #5a7a2e, #c9a84c);
     background-origin: border-box;
