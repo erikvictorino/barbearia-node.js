@@ -607,3 +607,38 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
     will-change: opacity;
 }
 
+/* Camada adicional de reflexo, sem alterar regras existentes */
+.agendamento-form .service-card-inner::before,
+.agendamento-form .calendar-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.28),
+            rgba(255, 255, 255, 0.06) 42%,
+            rgba(255, 255, 255, 0.15)
+        ),
+        radial-gradient(
+            100% 60% at 8% 0%,
+            rgba(255, 255, 255, 0.34),
+            transparent 65%
+        );
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 1px 0 1px rgba(255, 255, 255, 0.25),
+        inset -1px 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.agendamento-form .service-card-inner > *,
+.agendamento-form .calendar-card > * {
+    position: relative;
+    z-index: 2;
+}
+
