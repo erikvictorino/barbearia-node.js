@@ -1088,8 +1088,7 @@ if (!camadaBranca) return
         return
     }
 
-    const DISTANCIA_TRANSICAO = 540
-    const DISTANCIA_DESAPARECIMENTO = 100
+    const DISTANCIA_TRANSICAO = 640
 
     function atualizarFundo() {
             const rolagemAtual = Math.max(
