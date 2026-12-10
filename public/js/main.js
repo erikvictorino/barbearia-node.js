@@ -1067,6 +1067,15 @@ const videoFundo = document.querySelector(
 )
 
 if (!camadaBranca) return
+if (window.location.pathname !== '/') {
+    camadaBranca.style.opacity = '0'
+
+    if (videoFundo) {
+        videoFundo.style.opacity = '1'
+    }
+
+    return
+}
 
     const caminhoAtual = window.location.pathname
 
@@ -1074,6 +1083,7 @@ if (!camadaBranca) return
         '/login',
         '/register',
         '/addServico'
+        
     ]
 
     const telaEditandoServico =
@@ -1102,22 +1112,12 @@ if (!camadaBranca) return
             )
 
             camadaBranca.style.opacity = String(progresso)
-
-            const telasComTransicaoDoVideo = [
-                '/agendamentosAll',
-                '/clienteAll'
-            ]
-
-            const telaAtual = window.location.pathname
-
-            if (
-                videoFundo &&
-                telasComTransicaoDoVideo.includes(telaAtual)
-            ) {
+            if (videoFundo) {
                 videoFundo.style.opacity = String(
                     1 - progresso
                 )
             }
+
     }
 
     let quadroAgendado = false
