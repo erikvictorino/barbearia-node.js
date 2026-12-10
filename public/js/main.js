@@ -1295,7 +1295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 // ================================================================
-// DESVANECIMENTO DOS ELEMENTOS AO SAÍREM DA TELA
+// DESVANECIMENTO DO CONTEÚDO DURANTE A ROLAGEM
 // ================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1308,7 +1308,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'main .agendamento-card',
             'main .service-card-inner',
             'main .calendar-card',
-            'main .agendamento-form',
+            'main .form.agendamento-form',
             'main .produtos-section',
             'main > .form'
         ].join(', ')
@@ -1316,41 +1316,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!elementos.length) return
 
+    const DISTANCIA_DESAPARECIMENTO = 300
+
     elementos.forEach((elemento) => {
         elemento.classList.add('scroll-fade-item')
     })
 
+    function limitar(valor, minimo, maximo) {
+        return Math.max(
+            minimo,
+            Math.min(maximo, valor)
+        )
+    }
+
     function atualizarDesvanecimento() {
         const alturaTela = window.innerHeight
-        const faixaTransicao = Math.min(
-            alturaTela * 0.22,
-            190
-        )
 
         elementos.forEach((elemento) => {
             const rect = elemento.getBoundingClientRect()
 
-            let opacidade = 1
-
-            if (rect.top < faixaTransicao) {
-                opacidade = rect.top / faixaTransicao
+            /*
+             * Elementos altos, como o calendário e o formulário
+             * principal, permanecem visíveis enquanto ainda ocupam
+             * alguma parte da tela.
+             */
+            if (
+                rect.top < alturaTela &&
+                rect.bottom > 0
+            ) {
+                elemento.style.opacity = '1'
+                return
             }
 
-            if (rect.bottom > alturaTela - faixaTransicao) {
-                const opacidadeInferior =
-                    (alturaTela - rect.bottom) /
-                    faixaTransicao
+            let opacidade = 0
 
-                opacidade = Math.min(
-                    opacidade,
-                    opacidadeInferior
+            /*
+             * Elemento saiu pela parte superior.
+             * Ele desaparece gradualmente nos 300px seguintes.
+             */
+            if (rect.bottom <= 0) {
+                opacidade = limitar(
+                    (rect.bottom + DISTANCIA_DESAPARECIMENTO) /
+                    DISTANCIA_DESAPARECIMENTO,
+                    0,
+                    1
                 )
             }
 
-            opacidade = Math.max(
-                0,
-                Math.min(1, opacidade)
-            )
+            /*
+             * Elemento ainda está abaixo da tela.
+             * Ele começa a aparecer quando entra na faixa
+             * de 300px antes da parte inferior.
+             */
+            if (rect.top >= alturaTela) {
+                opacidade = limitar(
+                    (
+                        alturaTela +
+                        DISTANCIA_DESAPARECIMENTO -
+                        rect.top
+                    ) / DISTANCIA_DESAPARECIMENTO,
+                    0,
+                    1
+                )
+            }
 
             elemento.style.opacity = String(opacidade)
         })
