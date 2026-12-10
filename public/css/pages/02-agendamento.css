@@ -293,6 +293,12 @@
     box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5);
 }
 
+.agendamento-form .calendar-card,
+.agendamento-form .calendar-card::before,
+.agendamento-form .calendar-card::after {
+    border-radius: 18px;
+}
+
 
 
 /* ===== HORÁRIOS ===== */
