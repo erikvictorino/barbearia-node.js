@@ -511,3 +511,64 @@ form.form > input[type="submit"]:disabled {
     transform: none;
 }
 
+.form-delete-servico {
+    width: 580px;
+    max-width: 93vw;
+    margin: -48px auto 70px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-excluir-servico {
+    display: block;
+    min-width: 180px;
+    padding: 14px 28px;
+
+    color: #fff;
+    background:
+        var(--lgx-gloss),
+        linear-gradient(
+            135deg,
+            rgba(105, 42, 35, 0.92),
+            rgba(145, 64, 45, 0.92)
+        );
+
+    border: 1px solid rgba(232, 201, 122, 0.38);
+    border-radius: 12px;
+    box-shadow:
+        0 4px 20px rgba(80, 20, 15, 0.38),
+        var(--lg-edge-btn);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn-excluir-servico:hover {
+    background:
+        var(--lgx-gloss),
+        linear-gradient(
+            135deg,
+            rgba(145, 64, 45, 0.95),
+            rgba(190, 92, 55, 0.95)
+        );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 28px rgba(100, 25, 18, 0.5),
+        var(--lg-edge-btn);
+}
+
+.btn-excluir-servico:active {
+    transform: translateY(0);
+}
+
