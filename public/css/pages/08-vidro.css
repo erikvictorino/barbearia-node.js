@@ -643,20 +643,30 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
         var(--lg-edge);
 }
 
-/* Mesmo reflexo verde e dourado nos horários */
-.agendamento-form .time-slot:not(.selected) {
+/* Reflexo verde e dourado aplicado diretamente */
+.agendamento-form .service-card-inner,
+.agendamento-form .calendar-card {
     background-image:
-        var(--lgx-specular),
-        var(--lgx-gloss-soft),
-        var(--lg-glow-sm),
-        var(--lg-shine);
+        linear-gradient(
+            135deg,
+            rgba(90, 122, 46, 0.10),
+            rgba(90, 122, 46, 0.025) 42%,
+            rgba(201, 168, 76, 0.09) 78%,
+            rgba(201, 168, 76, 0) 100%
+        ),
+        var(--lg-layers) !important;
 }
 
+.agendamento-form .time-slot:not(.selected),
 .agendamento-form .time-slot:hover:not(.disabled):not(.selected) {
     background-image:
-        var(--lgx-specular),
-        var(--lgx-gloss-soft),
-        var(--lg-glow-sm),
-        var(--lg-shine);
+        linear-gradient(
+            135deg,
+            rgba(90, 122, 46, 0.12),
+            rgba(90, 122, 46, 0.035) 45%,
+            rgba(201, 168, 76, 0.10) 80%,
+            rgba(201, 168, 76, 0) 100%
+        ),
+        var(--lg-layers-sm) !important;
 }
 
