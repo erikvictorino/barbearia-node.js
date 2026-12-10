@@ -30,12 +30,10 @@
     font-size: 16px;
 }
 
-.agendamento-form {
+.agendamento-page > form.form.agendamento-form {
     width: 760px;
     max-width: 95vw;
-    margin-top: 58px;
-    position: relative;
-
+    margin-top: 130px;
 }
 
 .agendamento-form .section-label {
