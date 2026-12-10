@@ -33,7 +33,8 @@
 .agendamento-form {
     width: 760px;
     max-width: 95vw;
-    margin-top: 68px;
+    margin-top: 58px;
+    position: relative;
 
 }
 
