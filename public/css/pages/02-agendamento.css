@@ -81,7 +81,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.09);
     background-image: var(--lg-layers);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -171,7 +171,7 @@
 /* ===== CALENDÁRIO ===== */
 .calendar-card {
     position: relative;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.08);
     background-image: var(--lg-layers);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -297,7 +297,7 @@
     padding: 10px 14px;
     width: 100%;
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.09);
     background-image: var(--lg-layers-sm);
     border: 1px solid rgba(201, 168, 76, 0.26);
     box-shadow: var(--lg-edge);
