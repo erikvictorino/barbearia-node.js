@@ -520,3 +520,9 @@ html.liquid-ok .agendamento-filtro-data #limpar-filtro-data:hover {
 
     transform: translateY(-1px);
 }
+.form-delete-servico {
+    width: 100%;
+    margin: 18px 0 0;
+    display: flex;
+    justify-content: center;
+}
