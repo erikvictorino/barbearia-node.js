@@ -292,6 +292,24 @@
     box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5);
 }
 
+/* Vidro mais transparente somente nos serviços e calendário */
+.agendamento-form .service-card-inner,
+.agendamento-form .calendar-card {
+    background-color: rgba(255, 255, 255, 0.035);
+    background-image: var(--lg-layers-sm);
+
+    backdrop-filter: blur(6px) saturate(175%);
+    -webkit-backdrop-filter: blur(6px) saturate(175%);
+
+    border-top-color: rgba(255, 243, 200, 0.62);
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        inset 0 -2px 5px rgba(232, 201, 122, 0.14),
+        var(--lg-edge);
+}
+
 /* ===== HORÁRIOS ===== */
 .time-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 
