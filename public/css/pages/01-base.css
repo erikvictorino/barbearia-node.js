@@ -87,7 +87,7 @@ body {
 }
 
 .bg-video {
-    transition: opacity 0.02s linear;
+    transition: opacity 0.01s linear;
 }
 
 /* Camada escura sobre o vídeo */
@@ -124,7 +124,7 @@ body::before {
     background-size: cover;
     background-repeat: no-repeat;
 
-    transition: opacity 0.03s linear;
+    transition: opacity 0.06s linear;
     will-change: opacity;
 }
 
