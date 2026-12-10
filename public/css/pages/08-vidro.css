@@ -604,4 +604,11 @@ html.liquid-ok .form .form-delete-servico > input.btn-excluir-servico {
         blur(6px)
         saturate(160%);
 }
+/* ===== DESVANECIMENTO DO CONTEÚDO DURANTE A ROLAGEM ===== */
+
+.scroll-fade-item {
+    opacity: 1;
+    transition: opacity 0.18s linear;
+    will-change: opacity;
+}
 

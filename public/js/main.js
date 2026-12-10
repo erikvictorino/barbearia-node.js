@@ -1294,3 +1294,91 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     })
 })
+// ================================================================
+// DESVANECIMENTO DOS ELEMENTOS AO SAÍREM DA TELA
+// ================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    const elementos = document.querySelectorAll(
+        [
+            'main .page-title',
+            'main .page-subtitle',
+            'main .agendamento-filtro-data',
+            'main .clientes-filtro',
+            'main .agendamento-card',
+            'main .service-card-inner',
+            'main .calendar-card',
+            'main .agendamento-form',
+            'main .produtos-section',
+            'main > .form'
+        ].join(', ')
+    )
+
+    if (!elementos.length) return
+
+    elementos.forEach((elemento) => {
+        elemento.classList.add('scroll-fade-item')
+    })
+
+    function atualizarDesvanecimento() {
+        const alturaTela = window.innerHeight
+        const faixaTransicao = Math.min(
+            alturaTela * 0.22,
+            190
+        )
+
+        elementos.forEach((elemento) => {
+            const rect = elemento.getBoundingClientRect()
+
+            let opacidade = 1
+
+            if (rect.top < faixaTransicao) {
+                opacidade = rect.top / faixaTransicao
+            }
+
+            if (rect.bottom > alturaTela - faixaTransicao) {
+                const opacidadeInferior =
+                    (alturaTela - rect.bottom) /
+                    faixaTransicao
+
+                opacidade = Math.min(
+                    opacidade,
+                    opacidadeInferior
+                )
+            }
+
+            opacidade = Math.max(
+                0,
+                Math.min(1, opacidade)
+            )
+
+            elemento.style.opacity = String(opacidade)
+        })
+    }
+
+    let quadroAgendado = false
+
+    function solicitarAtualizacao() {
+        if (quadroAgendado) return
+
+        quadroAgendado = true
+
+        window.requestAnimationFrame(() => {
+            atualizarDesvanecimento()
+            quadroAgendado = false
+        })
+    }
+
+    window.addEventListener(
+        'scroll',
+        solicitarAtualizacao,
+        { passive: true }
+    )
+
+    window.addEventListener(
+        'resize',
+        solicitarAtualizacao
+    )
+
+    atualizarDesvanecimento()
+})
