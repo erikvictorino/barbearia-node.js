@@ -1,0 +1,529 @@
+/* ========== style.css ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --glass-bg: rgba(20, 15, 10, 0.45);
+    --glass-border: rgba(201, 168, 76, 0.24);
+    --glass-border-top: rgba(232, 201, 122, 0.5);
+    --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --green: #5a7a2e;
+    --green-mid: #8a9e3a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --focus-grad: linear-gradient(135deg, #5a7a2e, #c9a84c);
+    --focus-shadow: 0 0 0 3px rgba(90, 122, 46, 0.25);
+    --text: #f0ece4;
+    --text-muted: rgb(255, 255, 255);
+    --input-bg: rgba(0, 0, 0, 0.35);
+    --btn-grad: linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    --btn-hover: linear-gradient(135deg, #8a9e3a, #c9a84c);
+    --blur: blur(20px);
+    --font-title: Georgia, 'Times New Roman', serif;
+    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* ===== VIDRO LÍQUIDO (ajuste aqui a intensidade do efeito) ===== */
+    /* brilho de luz na borda de baixo (centro amarelo -> borda verde): painéis/cards (suave) e botões/pílulas (forte) */
+    --lg-glow:
+    radial-gradient(
+        ellipse 42% 12% at 50% 100%,
+        rgba(255, 255, 255, 0.12),
+        rgba(220, 225, 232, 0.05) 60%,
+        rgba(180, 188, 200, 0) 100%
+    );
+
+--lg-glow-sm:
+    radial-gradient(
+        ellipse 50% 32% at 50% 100%,
+        rgba(255, 255, 255, 0.18),
+        rgba(220, 225, 232, 0.07) 60%,
+        rgba(180, 188, 200, 0) 100%
+    );
+
+--lg-shine:
+    linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.035) 40%,
+        rgba(255, 255, 255, 0) 68%
+    );
+    --lg-layers: var(--lg-glow), var(--lg-shine);
+    --lg-layers-sm: var(--lg-glow-sm), var(--lg-shine);
+    /* aro de luz interno (borda "gelo") */
+    --lg-edge: inset 0 1px 1px rgba(232, 201, 122, 0.5), inset 0 -1px 2px rgba(138, 158, 58, 0.4), inset 0 0 14px rgba(138, 158, 58, 0.07);
+    --lg-edge-btn: inset 0 1px 1px rgba(232, 201, 122, 0.55), inset 0 -2px 5px rgba(232, 201, 122, 0.22);
+    --btn-grad-lg: var(--lg-glow-sm), linear-gradient(135deg, #5a7a2e, #8a9e3a);
+    --btn-hover-lg: var(--lg-glow-sm), linear-gradient(135deg, #8a9e3a, #c9a84c);
+}
+
+html { background-color: #0a0804; scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+
+body {
+    font-family: var(--font-body);
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* =========================================================
+   FUNDO COM VÍDEO E TRANSIÇÃO CONTROLADA PELA ROLAGEM
+   ========================================================= */
+
+/* Vídeo original de fundo */
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    background: #0a0804 url('/imeg/fundo.jpeg') center / cover no-repeat;
+}
+
+.bg-video {
+    transition: opacity 0.01s linear;
+}
+
+/* Camada escura sobre o vídeo */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/*
+ * A imagem branca aparece diretamente conforme
+ * a opacidade muda durante a rolagem.
+ */
+.bg-white-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+
+    background-image:
+    linear-gradient(
+        135deg,
+        rgba(20, 24, 22, 0.14),
+        rgba(90, 122, 46, 0.08) 48%,
+        rgba(201, 168, 76, 0.08) 100%
+    ),
+    url('/imeg/fundoBranco.jpeg');
+    
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transition: opacity 0.06s linear;
+    will-change: opacity;
+    filter: brightness(0.94);
+}
+
+/*
+ * Mantém a navbar, cards, textos e conteúdo
+ * acima das camadas de fundo.
+ */
+header,
+main,
+footer {
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== GLASS CARD (formulários e seção de produtos) ===== */
+.form,
+.produtos-section {
+    position: relative;
+    z-index: 1;
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur) saturate(180%);
+    -webkit-backdrop-filter: var(--blur) saturate(180%);
+    border-radius: 28px;
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-top);
+    box-shadow: var(--glass-shadow), var(--lg-edge);
+    background-image: var(--lg-layers);
+}
+
+.form {
+    padding: 44px 52px;
+    margin-top: 90px;
+    margin-bottom: 70px;
+    width: 580px;
+    max-width: 93vw;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form::before,
+.produtos-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--green-mid),
+        var(--gold),
+        transparent
+    );
+    opacity: 0.7;
+}
+
+/* ===== TIPOGRAFIA ===== */
+.form h1 {
+    font-family: var(--font-title);
+    color: var(--text);
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.form label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* ===== INPUTS ===== */
+.form input {
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    width: 100%;
+    font-size: 15px;
+    font-family: var(--font-body);
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(201, 168, 76, 0.14);
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.form input::placeholder,
+.form textarea::placeholder { color: rgba(240, 236, 228, 0.3); }
+
+/* Foco e hover: degradê verde → amarelo */
+.form input:hover,
+.form textarea:hover { border-color: rgba(138, 158, 58, 0.4); }
+
+.form input:focus {
+    border-color: transparent;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: var(--focus-shadow), 0 0 0 1.5px #8a9e3a, inset 0 0 0 1px rgba(201, 168, 76, 0.2);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, #5a7a2e, #c9a84c);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border: 1.5px solid transparent;
+}
+
+.form textarea {
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    width: 100%;
+    font-size: 15px;
+    font-family: var(--font-body);
+    outline: none;
+    resize: vertical;
+    min-height: 90px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(201, 168, 76, 0.14);
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.form textarea:focus {
+    border-color: rgba(138, 158, 58, 0.8);
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: var(--focus-shadow);
+}
+
+/* ===== BOTÃO DO FORM (login etc.) ===== */
+.form button {
+    background: var(--btn-grad-lg);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 28px auto 0;
+    cursor: pointer;
+    min-width: 180px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4), var(--lg-edge-btn);
+}
+
+.form button:hover {
+    background: var(--btn-hover-lg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55), var(--lg-edge-btn);
+}
+
+.form button:active { transform: translateY(0); }
+
+/* ===== LINKS DO FORM ===== */
+.form a {
+    color: var(--text-muted);
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    margin-top: 16px;
+    display: block;
+    transition: color 0.25s;
+}
+
+.form a:hover { color: var(--gold-light); text-decoration: underline; }
+
+/* ===== IMAGEM DENTRO DOS FORMULÁRIOS ===== */
+.form img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 12px;
+}
+
+/* ===== HEADER / NAV ===== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 14px 32px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+    box-shadow: inset 0 -1px 1px rgba(201, 168, 76, 0.16), 0 8px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Botão hamburguer — só aparece no mobile */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    box-shadow: var(--lg-edge);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: rgba(240, 236, 228, 0.85);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Animação das 3 linhas → X quando aberto */
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+header nav { width: 100%; display: flex; justify-content: center; }
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Botões de vidro líquido no nav */
+header nav ul li a {
+    display: inline-block;
+    color: rgba(240, 236, 228, 0.8);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.55);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), var(--lg-edge);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+header nav ul li a:hover {
+    color: #fff;
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    border-color: rgba(138, 158, 58, 0.5);
+    border-top-color: rgba(201, 168, 76, 0.7);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), var(--lg-edge);
+    transform: translateY(-1px);
+}
+
+/* link ativo (Início / Produtos) */
+header nav ul li a.active {
+    color: #fff;
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    border-color: rgba(138, 158, 58, 0.5);
+    border-top-color: rgba(201, 168, 76, 0.7);
+}
+
+/* contador do carrinho */
+.cart-count {
+    display: inline-block;
+    min-width: 18px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    border-radius: 50px;
+    background: var(--btn-grad-lg);
+    box-shadow: var(--lg-edge-btn);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    text-align: center;
+    padding: 14px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+}
+
+/* ========== BOTÃO PRINCIPAL VERDE (Agendar, Cadastrar, Concluir, Pronto) ========== */
+form.form > input[type="submit"],
+.btn-concluir,
+.btn-agendar,
+.form input.btn-agendar,
+.form button.btn-agendar,
+.service-empty .empty-link {
+    background: var(--btn-grad-lg);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 10px auto 0;
+    cursor: pointer;
+    min-width: 180px;
+    width: auto;
+    align-self: center;
+    display: block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(89, 120, 46, 0.4), var(--lg-edge-btn);
+}
+
+form.form > input[type="submit"] { margin-top: 28px; }
+.btn-concluir { margin-top: 16px; }
+
+/* link "Cadastrar serviço" (estado vazio) é um <a>, não ocupa a linha toda */
+.service-empty .empty-link {
+    display: inline-block;
+    margin: 16px 0 0;
+    min-width: 0;
+    text-decoration: none;
+}
+
+form.form > input[type="submit"]:hover:not(:disabled),
+.btn-concluir:hover:not(:disabled),
+.btn-agendar:hover:not(:disabled),
+.form input.btn-agendar:hover:not(:disabled),
+.form button.btn-agendar:hover:not(:disabled),
+.service-empty .empty-link:hover {
+    background: var(--btn-hover-lg);
+    color: #ffffff;
+    border: none;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(89, 120, 46, 0.55), var(--lg-edge-btn);
+    text-decoration: none;
+}
+
+form.form > input[type="submit"]:active:not(:disabled),
+.btn-concluir:active:not(:disabled),
+.btn-agendar:active:not(:disabled),
+.form input.btn-agendar:active:not(:disabled),
+.form button.btn-agendar:active:not(:disabled),
+.service-empty .empty-link:active { transform: translateY(0); }
+
+.btn-agendar:disabled,
+.form input.btn-agendar:disabled,
+form.form > input[type="submit"]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-delete-servico {
+    width: 580px;
+    max-width: 93vw;
+    margin: -48px auto 70px;
+    display: flex;
+    justify-content: center;
+}
+
+
+
+

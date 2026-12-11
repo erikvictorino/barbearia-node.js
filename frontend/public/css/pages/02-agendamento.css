@@ -1,0 +1,365 @@
+/* ========== AGENDAMENTO / SERVIÇOS ========== */
+.agendamento-page {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 110px 20px 80px;
+}
+
+.page-title {
+    font-family: var(--font-title);
+    color: var(--text);
+    font-size: 34px;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    text-shadow: 3px 3px 6px rgb(0, 0, 0);
+    max-width: 650px;
+    margin: 18px auto 35px;
+     text-align: justify;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.agendamento-page > form.form.agendamento-form {
+    width: 760px;
+    max-width: 95vw;
+    margin-top: 220px;
+}
+
+.agendamento-form .section-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 26px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.agendamento-form .section-label:first-of-type { margin-top: 0; }
+
+/* ===== LISTA DE SERVIÇOS (CARDS) ===== */
+.service-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.service-item { position: relative; }
+
+.agendamento-form .service-card {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    margin-top: 0;
+    text-transform: none;
+}
+
+.agendamento-form .service-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* card de vidro (serviço e produto) */
+.service-card-inner,
+.produto-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.11);
+    background-image: var(--lg-layers);
+   backdrop-filter: blur(9px) saturate(170%);
+-webkit-backdrop-filter: blur(9px) saturate(170%);
+    border-radius: 18px;
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+    box-shadow:
+   0 8px 28px rgba(0, 0, 0, 0.28),
+    var(--lg-edge);
+    transition: all 0.25s ease;
+}
+
+.service-card-inner {
+    padding: 18px 14px 20px;
+    height: 100%;
+}
+
+.service-card:hover .service-card-inner,
+.produto-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(138, 158, 58, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), var(--lg-edge);
+}
+
+.service-radio:checked ~ .service-card-inner {
+    background: linear-gradient(160deg, rgba(90, 122, 46, 0.485), rgba(201, 168, 76, 0.48));
+    border: 1.5px solid transparent;
+    background-image: linear-gradient(160deg, rgba(90, 122, 46, 0.35), rgba(201, 168, 76, 0.18)), linear-gradient(135deg, #5a7a2e, #c9a84c);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: var(--focus-shadow), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.service-card-inner img {
+    width: 100%;
+    max-width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.164);
+}
+
+.service-card-inner h1 {
+    font-family: var(--font-title);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-shadow: none;
+    letter-spacing: normal;
+}
+
+.service-card-inner h2 { color: var(--gold-light); font-size: 13px; font-weight: 600; }
+
+.service-card-inner .edit-link {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.service-card-inner .edit-link:hover { color: var(--gold-light); text-decoration: underline; }
+
+.check-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--btn-grad);
+    color: #fff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.service-radio:checked ~ .check-badge { opacity: 1; transform: scale(1); }
+
+/* ===== CALENDÁRIO ===== */
+.calendar-card {
+    position: relative;
+   background: rgba(255, 255, 255, 0.11);
+    background-image: var(--lg-layers);
+    backdrop-filter: blur(9px) saturate(170%);
+-webkit-backdrop-filter: blur(9px) saturate(170%);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    border-top: 1px solid rgba(232, 201, 122, 0.5);
+   box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    var(--lg-edge);
+    padding: 18px 20px 22px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.calendar-month {
+    color: var(--text);
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* reset comum dos botões do calendário e dos horários */
+.agendamento-form .calendar-nav,
+.agendamento-form .calendar-day,
+.agendamento-form .time-slot {
+    margin: 0;
+    min-width: 0;
+    color: var(--text);
+    letter-spacing: normal;
+    text-transform: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.agendamento-form .calendar-nav {
+    background: rgba(255, 255, 255, 0.11);
+    background-image: var(--lg-layers-sm);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: var(--lg-edge);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.agendamento-form .calendar-nav:hover:not(:disabled) {
+    background: var(--lg-glow-sm), linear-gradient(135deg, rgba(90, 122, 46, 0.4), rgba(201, 168, 76, 0.3));
+    border-color: rgba(138, 158, 58, 0.5);
+    transform: none;
+    box-shadow: var(--lg-edge);
+}
+
+.agendamento-form .calendar-nav:disabled { opacity: 0.25; cursor: not-allowed; }
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+.agendamento-form .calendar-day {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: inset 0 1px 1px rgba(232, 201, 122, 0.22);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0;
+}
+
+.agendamento-form .calendar-day:hover:not(.disabled) {
+    border-color: rgba(138, 158, 58, 0.5);
+    background: rgba(138, 158, 58, 0.15);
+    transform: none;
+    box-shadow: none;
+}
+
+.agendamento-form .calendar-day.empty { visibility: hidden; cursor: default; }
+
+.agendamento-form .calendar-day.disabled {
+    color: rgba(240, 236, 228, 0.2);
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.agendamento-form .calendar-day.today { border-color: var(--gold); }
+
+.agendamento-form .calendar-day.selected {
+    background: var(--btn-grad);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5);
+}
+
+.agendamento-form .calendar-card,
+.agendamento-form .calendar-card::before,
+.agendamento-form .calendar-card::after {
+    border-radius: 18px;
+}
+
+
+
+/* ===== HORÁRIOS ===== */
+.time-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+
+.agendamento-form .time-slot {
+    padding: 10px 14px;
+    width: 100%;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.09);
+    background-image: var(--lg-layers-sm);
+    border: 1px solid rgba(201, 168, 76, 0.26);
+    box-shadow: var(--lg-edge);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.agendamento-form .time-slot:hover:not(.disabled) {
+    border-color: rgba(138, 158, 58, 0.5);
+    background: var(--lg-glow-sm), rgba(138, 158, 58, 0.18);
+    transform: translateY(-1px);
+    box-shadow: var(--lg-edge);
+}
+
+.agendamento-form .time-slot.selected {
+    background: var(--btn-grad);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(89, 120, 46, 0.5);
+}
+
+.agendamento-form .time-slot.disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* ===== ERRO DE FORMULÁRIO ===== */
+.form-error {
+    color: #e07a7a;
+    font-size: 13px;
+    text-align: center;
+    min-height: 16px;
+    margin-top: 18px;
+}
+
+/* ========== FLASH MESSAGE ========== */
+.flash-message {
+    position: relative;
+    z-index: 1;
+    margin: 100px auto 0;
+    max-width: 90vw;
+    padding: 12px 24px;
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.07);
+    background-image: var(--lg-layers-sm);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), var(--lg-edge);
+}
+

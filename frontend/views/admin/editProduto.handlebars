@@ -1,0 +1,40 @@
+<title>Editar produto</title>
+<div class="form">
+    <h1>Editar produto</h1>
+    <form action="/editProduto" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="{{produto.id}}">
+        <div class="form-control">
+            <label for="image">Imagem {{#if produto.image}}(deixe vazio para manter a atual){{else}}(opcional){{/if}}</label>
+            {{#if produto.image}}
+            <img src="{{produto.image}}" alt="{{produto.nome}}">
+            {{/if}}
+            <input type="file" name="image" id="image" accept="image/*">
+        </div>
+        <div class="form-control">
+            <label for="nome">Nome:</label>
+            <input type="text" name="nome" id="nome" placeholder="Digite o nome" value="{{produto.nome}}" required>
+        </div>
+        <div class="form-control">
+            <label for="descricao">Descrição (opcional):</label>
+            <textarea name="descricao" id="descricao" rows="3" placeholder="Digite a descrição">{{produto.descricao}}</textarea>
+        </div>
+        <div class="form-control">
+            <label for="preco">Valor (R$):</label>
+            <input type="number" name="preco" id="preco" step="0.01" min="0" placeholder="Digite o valor" value="{{produto.preco}}" required>
+        </div>
+        <div class="form-control">
+        <label for="estoque">Quantidade em estoque:</label>
+        <input type="number" name="estoque" id="estoque" min="0" step="1" value="0" placeholder="ex: 20" required>
+        </div>
+        <div class="form-control">
+            <label for="link">Link (opcional, deixe vazio para remover):</label>
+            <input type="text" name="link" id="link" placeholder="ex: https://loja.com/produto" value="{{produto.link}}">
+        </div>
+        <input type="submit" value="salvar">
+    </form>
+    <form action="/editProduto/delete" method="post" onsubmit="return confirm('Excluir este produto?')">
+        <input type="hidden" name="id" value="{{produto.id}}">
+        <input type="submit" value="Excluir">
+    </form>
+    <a href="/#produtos">Cancelar</a>
+</div>

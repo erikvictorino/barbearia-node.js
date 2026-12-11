@@ -1,0 +1,10 @@
+/* CSS global de entrada. A ordem dos imports preserva a cascata original. */
+@import url('./pages/01-base.css');
+@import url('./pages/02-agendamento.css');
+@import url('./pages/03-listas.css');
+@import url('./pages/04-produtos.css');
+@import url('./pages/05-carrinho.css');
+@import url('./pages/06-estoque.css');
+@import url('./pages/07-responsivo.css');
+@import url('./pages/08-vidro.css');
+@import url('./pages/09-fidelidade.css');

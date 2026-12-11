@@ -1,0 +1,45 @@
+<div class="agendamento-page">
+    <h1 class="page-title">Meu Carrinho</h1>
+    <p class="page-subtitle">Confira os produtos escolhidos e finalize o seu pedido</p>
+
+    <div class="agendamento-lista">
+        <div class="agendamento-card agendamento-vazio" id="carrinhoVazio" hidden>
+            <p>Seu carrinho está vazio.</p>
+            <a href="/#produtos">Ver produtos</a>
+        </div>
+
+        <div id="carrinhoItens"></div>
+
+        {{!-- INTEGRAÇÃO: action do back-end que registra o Pedido --}}
+        <form action="/pedido" method="POST" id="carrinhoForm" class="agendamento-card carrinho-resumo" hidden>
+            <div class="agendamento-card-header">
+                <h2>Resumo do pedido</h2>
+                <span class="status-badge" id="carrinhoTotalItens">0 item(ns)</span>
+            </div>
+            <div class="agendamento-info">
+                <p><strong>Total:</strong> <span id="carrinhoTotal">R$ 0,00</span></p>
+            </div>
+            <div id="carrinhoCampos"></div>
+            <p class="form-error" id="carrinhoErro"></p>
+            <input type="submit" value="Pronto" class="btn-agendar" id="carrinhoPronto">
+        </form>
+    </div>
+</div>
+
+<template id="tplCarrinhoItem">
+    <div class="agendamento-card carrinho-item" data-id="">
+        <div class="agendamento-card-header">
+            <h2 class="ci-nome"></h2>
+            <span class="status-badge ci-subtotal"></span>
+        </div>
+        <div class="agendamento-info">
+            <p><strong>Preço unitário:</strong> <span class="ci-unit"></span></p>
+        </div>
+        <div class="carrinho-qtd">
+            <button type="button" class="qtd-btn" data-acao="menos" aria-label="Diminuir">&minus;</button>
+            <span class="qtd-valor">1</span>
+            <button type="button" class="qtd-btn" data-acao="mais" aria-label="Aumentar">+</button>
+            <button type="button" class="carrinho-remover" data-acao="remover">Remover</button>
+        </div>
+    </div>
+</template>

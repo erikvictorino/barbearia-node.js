@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>The barber</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' href='/css/style.css'>
+    <script src='/js/api.js' defer></script>
+    <script src='/js/demo-data.js' defer></script>
+    <script src='/js/app.js' defer></script>
+    <script src='/js/main.js' defer></script>
+</head>
+<body data-page="admin-pedidos">
+    <!-- ===== Vidro líquido: filtros de distorção (não aparecem na tela) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <!-- distorção forte: painéis grandes -->
+        <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="noise"/>
+            <feGaussianBlur in="noise" stdDeviation="3" result="softNoise"/>
+            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <!-- distorção leve: navbar e cards menores -->
+        <filter id="liquid-glass-soft" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.01 0.02" numOctaves="2" seed="7" result="noise"/>
+            <feGaussianBlur in="noise" stdDeviation="2" result="softNoise"/>
+            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+
+<script>
+    // só liga o efeito em navegadores baseados em Chromium (Chrome, Edge, Opera, Samsung).
+    // Safari e Firefox não suportam esse filtro dentro do backdrop-filter e continuam com o visual atual.
+    (function () {
+        var ua = navigator.userAgent;
+        if (/Chrome\/|Chromium\//.test(ua) && !/Firefox|FxiOS/.test(ua)) {
+            document.documentElement.classList.add('liquid-ok');
+        }
+    })();
+</script>
+    <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="/imeg/fundo.jpeg">
+        <source src="/imeg/fundo.mp4" type="video/mp4">
+    </video>
+    <div
+        class="bg-white-transition"
+        aria-hidden="true">
+    </div>
+    
+    <header>
+        <button class="nav-toggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav>
+            <ul>
+                    <li><a href="/">Início</a></li>
+                    <li><a href="/#produtos">Produtos</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/register">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="flash-message" id="flashMessage" hidden></div>
+    <main>
+    </main>
+    <footer>
+        <p>&copy; 2026 The Barber. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('header nav');
+        if (toggle && nav) {
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('open');
+                nav.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
