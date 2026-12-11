@@ -11,8 +11,8 @@ e o `editServico` reformulado.
 
 ```
 projeto-barbearia/
-├── app.js, server.js, app/, config/, public/, ...   back-end Express (intocado)
-└── frontend/                                        site estático (novo)
+├── backend/     app.js, server.js, app/, config/, public/, .env, node_modules, ...
+└── frontend/    site estático
     ├── index.html, login.html, register.html, redefinir.html,
     │   reset-password.html, agendamento.html, carrinho.html, admin/*.html
     ├── public/     css/, js/ (main.js + api.js/app.js/demo-data.js), imeg/
@@ -21,9 +21,11 @@ projeto-barbearia/
     └── package.json
 ```
 
-O back-end na raiz continua renderizando os `.handlebars` como antes. O site estático em
-`frontend/` roda separado e não depende disso: quando o back tiver as rotas `/api/*`, basta
+O back-end em `backend/` continua renderizando os `.handlebars` como antes. O site estático
+em `frontend/` roda separado e não depende disso: quando o back tiver as rotas `/api/*`, basta
 rodar `API_TARGET=backend npm start` dentro de `frontend/`.
+
+Para subir o back: `cd backend && npm start` (porta 3000).
 
 ## Rodar
 
