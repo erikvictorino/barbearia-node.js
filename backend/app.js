@@ -55,7 +55,7 @@ app.use(flash())
 app.use(checkUser)
 
 // middleware para ROTAS
-app.use('/', authRoutes)
+app.use('/api', authRoutes)
 app.use('/api', homeRoutes)
 app.use('/', servicoRoutes)
 app.use('/', userRoutes)

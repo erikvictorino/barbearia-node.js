@@ -11,19 +11,18 @@ e o `editServico` reformulado.
 
 ```
 projeto-barbearia/
-├── backend/     app.js, server.js, app/, config/, public/, .env, node_modules, ...
+├── backend/     app.js, server.js, app/, api/index.js, config/, .env, node_modules, ...
 └── frontend/    site estático
     ├── index.html, login.html, register.html, redefinir.html,
     │   reset-password.html, agendamento.html, carrinho.html, admin/*.html
     ├── public/     css/, js/ (main.js + api.js/app.js/demo-data.js), imeg/
-    ├── views/      .handlebars antigos, só como referência (não usados)
     ├── server.js   servidor de desenvolvimento + API de prévia + proxy
     └── package.json
 ```
 
-O back-end em `backend/` continua renderizando os `.handlebars` como antes. O site estático
-em `frontend/` roda separado e não depende disso: quando o back tiver as rotas `/api/*`, basta
-rodar `API_TARGET=backend npm start` dentro de `frontend/`.
+Os `.handlebars`, a pasta `public/` do back e o `vercel.json` foram removidos — o back está
+sendo convertido para API e o front estático não depende mais de renderização no servidor.
+Quando as rotas `/api/*` estiverem prontas, rode `API_TARGET=backend npm start` em `frontend/`.
 
 Para subir o back: `cd backend && npm start` (porta 3000).
 
@@ -72,8 +71,8 @@ status HTTP e corpo `{ message: "..." }` — o front mostra essa mensagem no `.f
 
 ## O que precisa mudar no back-end da raiz (você faz, eu não mexi)
 
-1. **`app.js`**: remover `app.engine('handlebars')`, `app.set('view engine')`,
-   `app.set('views')` e `express.static('public')`. Manter `express.json()`,
+1. **`app.js`**: ✅ `app.engine('handlebars')`, `app.set('view engine')`, `app.set('views')`
+   e `express.static('public')` já foram removidos. Manter `express.json()`,
    `express.urlencoded()`, cookie-parser, session/flash e CORS.
 2. **CORS**: se o front estiver em outro domínio/porta, `app.use(cors({ origin: '<url-do-front>', credentials: true }))`
    (o pacote `cors` já está no `package.json`). Com proxy no mesmo domínio, não precisa.
@@ -82,15 +81,18 @@ status HTTP e corpo `{ message: "..." }` — o front mostra essa mensagem no `.f
 4. **Middlewares**: `checkToken` e `checkFuncao` hoje redirecionam para `/login` e respondem
    403 em JSON. Para API: responder `401 { message }` / `403 { message }`, sem redirect.
    `checkUser` continua popular `res.locals` ou passa a devolver o usuário no `/api/me`.
-5. **Rotas faltantes** (hoje só existem nas views, não nas routers):
-   `/addProduto`, `/editProduto`, `/editProduto/delete`, `/pedido`, `/pedidosAll`,
-   `/carrinho`, `/contato`, `/horarios-ocupados`. Criar as versões `/api/...`.
+5. **Rotas faltantes** (referenciadas pelo front, mas ausentes nas routers):
+   `/api/me`, `/api/fidelidade`, `/api/produtos`, `/api/carrinho`, `/api/pedido`,
+   `/api/admin/pedidos`, `/api/horarios-ocupados`, `/api/admin/servicos` (e `/editar`,
+   `/excluir`), `/api/admin/concluir-agendamento`. Reaproveitar os roteadores existentes,
+   mudando só os caminhos e o ponto de montagem para `/api`.
 6. **Flash**: como o front é estático, a mensagem deve voltar no JSON (`message`) ou num
    `GET /api/flash`. Hoje o flash só aparece dentro do template renderizado.
 7. **Upload**: multipart/`multer` + Cloudinary continua igual; só trocar o `res.redirect`
    por JSON com `redirect`.
-8. **`vercel.json`**: remover `app/views/**` e `public/**` do `includeFiles` quando o back
-   não renderizar mais nada.
+8. **`vercel.json`**: ✅ arquivo removido (não era mais usado). As dependências
+   `express-handlebars` e `ejs` também saíram do `package.json`; rode `npm install` no
+   `backend/` para sincronizar o `package-lock.json`.
 9. **Programa de fidelidade (versão nova do projeto)**: o `main.js` original marca os pontos com
    `// CONECTAR COM OS DADOS REAIS AQUI`. O back precisa calcular e gravar a contagem de
    agendamentos **concluídos**, o benefício (11º serviço grátis) e o consumo do benefício —
@@ -98,8 +100,8 @@ status HTTP e corpo `{ message: "..." }` — o front mostra essa mensagem no `.f
    estático já lê `/api/fidelidade` e aplica o desconto na tela; sem essa parte do back, o
    desconto é só visual.
 10. A imagem `fundoBranco.jpg` virou `fundoBranco.jpeg` na versão nova — os CSS e o HTML
-    atualizados já usam o novo nome.
-11. Depois disso, o `express.static('public')` e o view engine não são mais necessários na raiz.
+    atualizados já usam o novo nome. Depois que tudo isso estiver pronto, a API de prévia
+    do `frontend/server.js` pode ser desligada.
 
 Depois que você aplicar isso, eu removo a API de prévia e deixo o front falando direto com
 o back real.

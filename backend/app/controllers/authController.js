@@ -9,32 +9,26 @@ import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 
 export default class authController {
-    static login(req, res) {
-        res.render('auth/login')
-    }
     static async loginPost(req, res) {
         const { telefone, senha } = req.body
 
         //se não vier telefone ou telefone for igual a string vazia cai no if
         //mesma condição para senha
         if (!telefone || telefone.trim() === "" || !senha) {
-            req.flash( 'message', 'Telefone e senha são obrigatorios' )
-            return res.redirect('/login')
+            return res.status(400).json({message: 'Telefone e senha são obrigatorios'})
         }
 
         //resgatando cliente
         const user = await Cliente.findOne({ where: { telefone } })
 
         if (!user) {
-            req.flash('message', 'Telefone ou senha incorretos')
-            return res.redirect('/login')
+            return res.status(400).json({message: 'Telefone ou senha incorretos'})
         }
         //comparando senhas
         const senhaCerta = bcrypt.compareSync(senha, user.senha)
 
         if (!senhaCerta) {
-            req.flash('message', 'Usuario ou senha incorretos tente novamente')
-            return res.redirect('/login')
+            return res.status(400).json({message: 'Usuario ou senha incorretos tente novamente'})
         }
         const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' })
         res.cookie(
@@ -46,12 +40,7 @@ export default class authController {
                 maxAge: 3600000,
             }
         )
-        req.flash('message', 'Logado com sucesso')
-        return res.redirect('/')
-    }
-
-    static redefinirSenha(req, res) {
-        res.render('auth/emailParaRedefinirSenha')
+        return res.status(200).json({redirect: '/', message: 'Logado com sucesso'})
     }
 
     static async redefinirSenhaPost(req, res) {
@@ -62,8 +51,7 @@ export default class authController {
             //verificando se o usuario existe no banco de dados
             const user = await Cliente.findOne({ where: { email } })
             if (!user) {
-                req.flash('message', 'Se o e-mail estiver cadastrado, você receberá um link')
-                return res.redirect('/redefinir')
+                return res.status(400).json({message: 'Email não encontrado'})
             }
             //gerando o token de reset
             const resetToken = crypto.randomBytes(32).toString("hex")
@@ -103,26 +91,18 @@ export default class authController {
                 <p>Esse link expira em 15 minutos.</p>
                 `,
                 )
-                req.flash('message', 'Email enviado com sucesso')
-                return res.redirect('/redefinir')
+                return res.status(200).json({redirect: '/redefinir', message: 'Email enviado com sucesso'})
             } catch (error) {
                 //se o envio do email falhar o token recen criado é destroido
                 await resetPass.destroy({
                     where: { token: resetToken }
                 })
-                req.flash('message', 'Não foi possível enviar o e-mail de redefinição de senha. Tente novamente.')
-                return res.redirect('/redefinir')
+                return res.status(500).json({message: 'Não foi possível enviar o e-mail de redefinição de senha. Tente novamente.'})
             }
         } catch (error) {
             console.error("Erro em requestPasswordReset:", error)
-            req.flash('message', 'Erro interno')
-            return res.redirect('/redefinir')
+            return res.status(500).json({message: 'Não foi possível enviar o e-mail de redefinição de senha. Tente novamente.'})
         }
-    }
-
-    static resetPassword(req, res) {
-        const token = req.params.token
-        res.render('auth/redefinir', { token })
     }
 
     //criando a função para salvar a nova senha 
@@ -133,8 +113,7 @@ export default class authController {
         const { novaSenha, confirmarNovaSenha } = req.body
 
         if (novaSenha !== confirmarNovaSenha) {
-            req.flash('message', 'As senhas não conferem, tente novamente')
-            return res.redirect(`/reset-password/${token}`)
+            return res.status(400).json({message: 'As senhas não conferem, tente novamente '})
         }
 
         try {
@@ -142,8 +121,7 @@ export default class authController {
             const resetToken = await resetPass.findOne({ where: { token } })
             //verificando se o token existe ou se ainda esta valido
             if (!resetToken || resetToken.expiresAt < new Date()) {
-                req.flash('message', 'Token invalido ou expirado, tente novamente')
-                return res.redirect(`/reset-password/${token}`)
+                return res.status(400).json({message: 'Token invalido ou expirado, tente novamente'})
             }
             //encriptando a nova senha do usuario
             const salt = bcrypt.genSaltSync(10)
@@ -160,17 +138,12 @@ export default class authController {
             await resetPass.destroy({
                 where: { id: resetToken.id }
             })
-            req.flash('message', 'Senha atualizada com sucesso')
-            return res.redirect('/')
+            return res.status(200).json({redirect: '/login', message: 'Senha atualizada com sucesso.'})
+           
         } catch (error) {
             console.log(error)
-            req.flash('message', 'Erro interno')
-            return res.redirect('/login')
+            return res.status(500).json({message: 'Erro interno'})
         }
-    }
-
-    static register(req, res) {
-        res.render('auth/register')
     }
 
     static async registerPost(req, res) {
@@ -179,38 +152,31 @@ export default class authController {
         //validando se veio todos os dados
         //se não vier nome ou nome for igual a string vazia mostra erro
         if (!nome || nome.trim() === "") {
-            req.flash( 'message', 'Nome é obrigatorio' )
-            return res.redirect('/register')
+            return res.status(400).json({message: 'Nome é obrigatório'})
         }
         //se não vier telefone ou telefone for igual a string vazia mostra erro
         else if (!telefone || telefone.trim() === "") {
-            req.flash( 'message', 'Telefone é obrigatorio' )
-            return res.redirect('/register')
+            return res.status(400).json({message: 'Telefone é obrigatório'})
         }
         //se não vier email ou email for igual a string vazia mostra erro
         else if (!email || email.trim() === "") {
-            req.flash( 'message', 'E-mail é obrigatorio' )
-            return res.redirect('/register')
+            return res.status(400).json({message: 'E-mail é obrigatório'})
         }
         else if (!senha) {
-            req.flash( 'message', 'senha é obrigatoria' )
-            return res.redirect('/register')
+            return res.status(400).json({message: 'Senha é obrigatório'})
         }
         else if (!confirma_senha) {
-            req.flash( 'message', 'Contra senha é obrigatorio' )
-            return res.redirect('/register')
+            return res.status(400).json({message: 'Contra senha é obrigatório'})
         }
 
         if (senha !== confirma_senha) {
-            req.flash('message', 'As senhas não conferem, tente novamente')
-            return res.redirect('/register')
+            return res.status(400).json({message: 'As senhas não conferem, tente novamente'})
         }
 
         const checkIfUserExists = await Cliente.findOne({ where: { telefone } })
 
         if (checkIfUserExists) {
-            req.flash('message', 'Este telefone já possui uma conta. Faça login ou redefina sua senha caso não se lembre dela.')
-            return res.redirect('/login')
+            return res.status(400).json({message: 'Este telefone já possui uma conta. Faça login ou redefina sua senha caso não se lembre dela.'})
         }
 
         const salt = bcrypt.genSaltSync(10)
@@ -226,7 +192,6 @@ export default class authController {
 
         try {
             const novoCliente = await Cliente.create(cliente)
-            req.flash('message', 'Cadastro realizado com sucesso')
             const token = jwt.sign({ id: novoCliente.id }, process.env.JWT_SECRET, { expiresIn: '1h' })
             res.cookie(
                 'token',
@@ -237,15 +202,14 @@ export default class authController {
                     maxAge: 3600000,
                 }
             )
-            return res.redirect('/')
+            return res.status(200).json({redirect: '/', message: 'Cadastro realizado com sucesso'})
         } catch (err) {
             console.log(err)
-            req.flash('message', 'Erro ao realizar cadastro')
-            return res.redirect('/register')
+            return res.status(500).json({message: 'Erro ao realizar cadastro'})
         }
     }
     static logout(req, res) {
         res.clearCookie('token')
-        return res.redirect('/login')
+        return res.status(200).json({redirect: '/login', message: 'Até mais!'})
     }
 }

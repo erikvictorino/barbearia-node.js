@@ -22,7 +22,7 @@
         itens += '<li><a href="/agendamento">Agendamento</a></li>'
         itens += '<li><a href="/contato">Contato</a></li>'
       }
-      itens += '<li><a href="/logout" data-api-get="/logout">Logout</a></li>'
+      itens += '<li><a href="/logout" data-api-post="/logout">Logout</a></li>'
     } else {
       itens += '<li><a href="/login">Login</a></li><li><a href="/register">Cadastro</a></li>'
     }
@@ -480,11 +480,13 @@
         }
       })
     })
-    document.querySelectorAll('[data-api-get]').forEach(link => {
+    document.querySelectorAll('[data-api-get], [data-api-post]').forEach(link => {
       link.addEventListener('click', async (evento) => {
         evento.preventDefault()
+        const usarPost = link.hasAttribute('data-api-post')
+        const destino = link.getAttribute(usarPost ? 'data-api-post' : 'data-api-get')
         try {
-          const resposta = await window.api.get(link.getAttribute('data-api-get'))
+          const resposta = usarPost ? await window.api.post(destino) : await window.api.get(destino)
           irPara((resposta && resposta.redirect) || '/login', resposta && resposta.message)
         } catch (erro) { location.href = '/login' }
       })
@@ -516,23 +518,25 @@
     const pagina = document.body.dataset.page || ''
     const main = $('main')
     if (main) {
+      const comoLista = (valor, chave, fallback) => Array.isArray(valor) ? valor : (valor && Array.isArray(valor[chave]) ? valor[chave] : fallback)
       if (pagina === 'home') {
-        const servicos = await window.api.getOr('/servicos', window.DEMO.servicos)
+        const respostaServicos = await window.api.getOr('/servicos', window.DEMO.servicos)
+        const servicos = comoLista(respostaServicos, 'servicos', window.DEMO.servicos)
         const produtos = await window.api.getOr('/produtos', window.DEMO.produtos)
         const fidelidade = await window.api.getOr('/fidelidade', window.DEMO.fidelidade)
         main.innerHTML = htmlServicos(servicos, user, isAdmin, fidelidade) + htmlProdutos(produtos, user, isAdmin)
       } else if (pagina === 'agendamento') {
-        const lista = await window.api.getOr('/agendamentos', window.DEMO.agendamentos)
-        main.innerHTML = htmlAgendamentos(lista)
+        const resposta = await window.api.getOr('/agendamentos', window.DEMO.agendamentos)
+        main.innerHTML = htmlAgendamentos(comoLista(resposta, 'agendamento', window.DEMO.agendamentos))
       } else if (pagina === 'admin-agendamentos') {
-        const lista = await window.api.getOr('/admin/agendamentos', window.DEMO.admin.agendamentos)
-        main.innerHTML = htmlAdminAgendamentos(lista)
+        const resposta = await window.api.getOr('/admin/agendamentos', window.DEMO.admin.agendamentos)
+        main.innerHTML = htmlAdminAgendamentos(comoLista(resposta, 'agendamentoAll', window.DEMO.admin.agendamentos))
       } else if (pagina === 'admin-clientes') {
-        const lista = await window.api.getOr('/admin/clientes', window.DEMO.admin.clientes)
-        main.innerHTML = htmlClientes(lista)
+        const resposta = await window.api.getOr('/admin/clientes', window.DEMO.admin.clientes)
+        main.innerHTML = htmlClientes(comoLista(resposta, 'clientesAll', window.DEMO.admin.clientes))
       } else if (pagina === 'admin-pedidos') {
-        const lista = await window.api.getOr('/admin/pedidos', window.DEMO.admin.pedidos)
-        main.innerHTML = htmlPedidos(lista)
+        const resposta = await window.api.getOr('/admin/pedidos', window.DEMO.admin.pedidos)
+        main.innerHTML = htmlPedidos(comoLista(resposta, 'pedidos', window.DEMO.admin.pedidos))
       }
     }
 

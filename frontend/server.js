@@ -64,7 +64,7 @@ function lerCorpo(req) {
 async function proxy(req, res, url) {
   const opcoes = {
     hostname: '127.0.0.1', port: 3000, method: req.method,
-    path: '/api' === url.pathname.slice(0, 4) ? url.pathname.replace(/^\/api/, '') : url.pathname,
+    path: url.pathname + url.search,
     headers: Object.assign({}, req.headers, { host: '127.0.0.1:3000' }),
   }
   const modulo = req.method === 'GET' || req.method === 'HEAD' ? require('http') : require('http')
