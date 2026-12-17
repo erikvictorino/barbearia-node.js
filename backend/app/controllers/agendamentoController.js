@@ -9,29 +9,28 @@ export default class AgendamentoController {
     static async servicos(req, res) {
         try {
             const servicos = await Servicos.findAll({ raw: true })
-            return res.render('agendamento/servico', { servicos })
+            return res.status(200).json({ servicos })
         } catch (error) {
             console.log(error)
+            return res.status(500).json({ message: "Erro interno tente novamente mais tarde" })
         }
     }
     //este metodo vai servir para criar os agendamentos no banco
     static async agendamentoPost(req, res) {
         if (!req.user.id) {
-            return res.redirect('/')
+            return res.status(401).json({ message: "Faça login para fazer um agendamento"})
         }
 
         try {
             //verificando se o usuario enviou a data
             if (!req.body.data) {
-                req.flash('message', 'escolha uma data para o seu agendamento')
-                return res.redirect('/')
+                return res.status(400).json({message: 'escolha uma data para o seu agendamento'})
             }
-            //montando expressão regular
-            const regex = /^[0-9]{4}[-][0-9]{2}[-][0-9]{2}$/
+            //montando expressão regular para as datas do agendamento
+            const regexData = /^[0-9]{4}[-][0-9]{2}[-][0-9]{2}$/
             //verificando se a data enviada esta no formato certo aaaa-mm-dd
-            if (!regex.test(req.body.data)) {
-                req.flash('message', 'Formato de data Errado')
-                return res.redirect('/')
+            if (!regexData.test(req.body.data)) {
+                return res.status(400).json({message: 'Formato de data Errado'})
             }
             //transformando string em number
             const dataUser = req.body.data.split('-').map(Number)
@@ -41,8 +40,7 @@ export default class AgendamentoController {
 
             //comparando dia, mes e ano que o usuario escolheu com dia, mes e ano que o js interpretou
             if (dataEscolhida.getFullYear() !== dataUser[0] || dataEscolhida.getMonth() + 1 !== dataUser[1] || dataEscolhida.getDate() !== dataUser[2]) {
-                req.flash('message', 'Erro interno tente novamente')
-                return res.redirect('/')
+                return res.status(400).json({message: 'Escolha uma data Valida para seu agendamento'})
             }
 
             //data de hoje com horario
@@ -51,8 +49,7 @@ export default class AgendamentoController {
             const dataHoje = new Date(data.getFullYear(), data.getMonth(), data.getDate())
             //verificando se a data escolhida esta no passado
             if (dataEscolhida < dataHoje) {
-                req.flash('message', 'Não é possivel escolher data anterior a de hoje')
-                return res.redirect('/')
+                return res.status(400).json({message: 'Não é possivel escolher data anterior a de hoje'})
             }
 
             //pedir para o fronte enviar um array de Ids
@@ -64,8 +61,7 @@ export default class AgendamentoController {
             }
             //validação caso array venha vazio
             if (!Array.isArray(servicosIds) || servicosIds.length === 0) {
-                req.flash('message', 'Escolha o serviço desejado')
-                return res.redirect('/')
+                return res.status(400).json({message: 'Escolha o serviço desejado'})
             }
 
             //criando um novo array apenas com ids unicos
@@ -87,8 +83,7 @@ export default class AgendamentoController {
                 //checando se o serviço escolhido existe no banco
                 //se o tamanho de idsUnicos for diferente do tamanho servicos 
                 if (idsUnicos.size !== servicos.length) {
-                    req.flash('message', 'O(s) serviço(s) escolhido não existe')
-                    return res.redirect('/')
+                    return res.status(400).json({message: 'O(s) serviço(s) escolhido não existe'})
                 }
 
                 let duracaoNovo = 0
@@ -97,8 +92,11 @@ export default class AgendamentoController {
                     duracaoNovo = duracaoNovo + servicos[i].duracao
                 }
 
-
-
+                //criando uma expressão regular para validar horas e minutos e aceitar somente no formato HH:MM
+                const regexHoras = /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/
+                if (!regexHoras.test(req.body.hora)) {
+                    return res.status(400).json({message: 'Formato de hora Errada'})
+                }
 
                 //separando as horas dos minutos
                 const horaInicio = req.body.hora.split(':')
@@ -114,8 +112,7 @@ export default class AgendamentoController {
                 const horarioFechamentoEmMinutos = (18 * 60) + 30
                 //verificando se o tempo de serviço não ultrapassa o horario de fechamento
                 if (fimNovoEmMinutos > horarioFechamentoEmMinutos) {
-                    req.flash('message', 'Horario escolhido ultrapassa o horario de atendimento')
-                    return res.redirect('/')
+                    return res.status(400).json({message: 'Horario escolhido ultrapassa o horario de atendimento'})
                 }
 
                 //pegando os agendamentos da data que o usuario escolheu o serviço 
@@ -153,8 +150,7 @@ export default class AgendamentoController {
                     // E se o fim do novo agendamento é posterior ao início do agendamento existente.
                     // Se ambas as condições forem verdadeiras, existe conflito de horário.
                     if (inicioNovoEmMinutos < fimExistente && fimNovoEmMinutos > inicioExistente) {
-                        req.flash('message', 'O horário escolhido já está ocupado')
-                        return res.redirect('/')
+                        return res.status(400).json({message: 'O horário escolhido já está ocupado'})
                     }
                 }
 
@@ -184,29 +180,28 @@ export default class AgendamentoController {
 
                 //se for adm vai ser redirecionado para ver todos os agendamentos
                 if (req.user.tipo_usuario === 'admin') {
-                    return res.redirect('/agendamentosAll')
+                    return res.status(200).json({redirect: '/agendamentosAll', message: "Agendamento Criado com sucesso"})
                 }
                 //caso seja user normal, vai ver os agendamentos correspondente a seu id
-                return res.redirect('/agendamento')
+                return res.status(200).json({redirect: '/agendamento', message: "Agendamento Criado com sucesso"})
             }
             //se os tamanhos forem diferentes interrompe processo
             else {
-                req.flash('message', "Serviços duplicados")
-                return res.redirect('/')
+                return res.status(400).json({message: "Serviços duplicados"})
             }
         } catch (error) {
             console.log(error)
-            req.flash('message', 'Problemas internos')
-            return res.redirect('/')
+            return res.status(500).json({message: 'Problemas internos'})
         }
     }
 
     static async dashboard(req, res) {
-        const userId = req.user.id
         if (!req.user.id) {
-            return res.redirect('/login')
+            return res.status(401).json({message: "Faça login para acessar esse serviço"})
         }
-        //buscando cliente no banco
+        const userId = req.user.id
+        try {
+            //buscando cliente no banco
         const cliente = await Cliente.findOne({
             where: {
                 id: userId
@@ -223,19 +218,17 @@ export default class AgendamentoController {
         })
         //tranformando os agendamentos e serviços buscados em uma array e guardando em uma variavel
         const agendamento = cliente.agendamentos.map((result) => result.get({ plain: true }))
-        /*
-        let emptyAgendamento = false
-        if(agendamento.length === 0){
-            emptyAgendamento = true
+        return res.status(200).json({ agendamento })
+        } catch (error) {
+            console.log(error)
+            return res.status(500).json({message: 'Erro interno tente novamente mais tarde'})
         }
-        */
-        res.render('agendamento/agendamento', { agendamento })
     }
 
     //este metodo vai servir para o barbeiro ver todos os agendamentos 
     static async agendamentoAll(req, res) {
         if (!req.user.id) {
-            return res.redirect('/login')
+            return res.status(401).json({message: "Faça login para acessar esse serviço"})
         }
         try {
             const todosAgendamentos = await Agendamento.findAll({
@@ -255,11 +248,10 @@ export default class AgendamentoController {
                 agendamento.concluido = agendamento.status === 'concluido'
                 return agendamento
             })
-            return res.render('admin/agendamentosAll', { agendamentoAll })
+            return res.status(200).json({ agendamentoAll })
         } catch (error) {
             console.log(error)
-            req.flash('message', 'Erro interno')
-            return res.redirect('/')
+            return res.status(500).json({message: 'Erro interno'})
         }
     }
     /* método para usuario cancelar o agendamento
@@ -278,11 +270,9 @@ export default class AgendamentoController {
 
             //verificando se o agendamento existe no banco e se ja esta concluido
             if (!verifyAgendamento) {
-                req.flash('message', 'Agendamento Inexistente')
-                return res.redirect('/agendamentosAll')
-            } else if(verifyAgendamento.status === 'concluido'){
-                req.flash('message', 'Serviço já foi concluido')
-                return res.redirect('/agendamentosAll')
+                return res.status(400).json({ message: 'Agendamento Inexistente'})
+            } else if (verifyAgendamento.status === 'concluido') {
+                return res.status(400).json({message: 'Serviço já foi concluido'})
             }
 
             //mudando coluna status para concluido
@@ -292,14 +282,10 @@ export default class AgendamentoController {
 
             //atualizando status do agendamento
             const agendamentoConcluido = await Agendamento.update(data, { where: { id: idAgendamento } })
-            
-            req.flash('message', 'Agendamento Concluido com sucesso!')
-            return res.redirect('/agendamentosAll')
+
+            return res.status(200).json({redirect: '/agendamentosAll', message: 'Agendamento Concluido com sucesso!'})
         } catch (error) {
-            req.flash('message', 'Erro! tente novamente mais tarde')
-            return res.redirect('/agendamentosAll')
+            return res.status(500).json({message: 'Erro! tente novamente mais tarde'})
         }
-
-
     }
 }

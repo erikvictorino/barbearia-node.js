@@ -9,13 +9,6 @@ import cookieParser from 'cookie-parser'
 import checkUser from './app/middlewares/checkUser.js'
 //importando framework que vai ser usado no projeto
 import express from 'express'
-//importando a template engine do projeto
-import exphbs from 'express-handlebars'
-import path from 'path'
-import { fileURLToPath } from 'url'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
 
 import session from 'express-session'
 
@@ -32,11 +25,6 @@ import userRoutes from './app/routes/userRoutes.js'
 
 //iniciando express na variavel app
 const app = express()
-
-//configuração da template engine
-app.engine('handlebars', exphbs.engine())
-app.set('view engine', 'handlebars')
-app.set('views', path.join(__dirname, 'app/views'))
 
 // configuração para receber dados do body das requisições (formulários)
 app.use(
@@ -65,12 +53,10 @@ app.use(
 //ativando as flash message
 app.use(flash())
 app.use(checkUser)
-//pasta public
-app.use(express.static(path.join(__dirname, 'public')))
 
 // middleware para ROTAS
 app.use('/', authRoutes)
-app.use('/', homeRoutes)
+app.use('/api', homeRoutes)
 app.use('/', servicoRoutes)
 app.use('/', userRoutes)
 
