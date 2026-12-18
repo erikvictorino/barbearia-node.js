@@ -11,7 +11,7 @@ import jwt from 'jsonwebtoken'
 export default class authController {
     static async loginPost(req, res) {
         const { telefone, senha } = req.body
-
+        
         //se não vier telefone ou telefone for igual a string vazia cai no if
         //mesma condição para senha
         if (!telefone || telefone.trim() === "" || !senha) {

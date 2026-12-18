@@ -5,8 +5,7 @@ async function checkToken(req, res, next){
     const token = req.cookies.token
 
     if(!token){
-        req.flash('message', 'Faça login para realizar esse serviço')
-        return res.redirect('/login')
+        return res.status(401).json({message: "Faça login para realizar esse serviço"})
     }
 
     try {
@@ -19,15 +18,13 @@ async function checkToken(req, res, next){
     })
     if(!user){
         res.clearCookie('token')
-        req.flash('message', 'Usuario não encontrado')
-        return res.redirect('/login')
+        return res.status(401).json({message: "Usuario não encontrado"})
     }
     req.user = user
     return next()
     } catch (err) {
         res.clearCookie('token')
-        req.flash('message', 'Sessão expirada faça login novamente')
-        return res.redirect('/login')
+        return res.status(401).json({message: "Sessão expirada, faça login novamente"})
     }
 }
 export default checkToken

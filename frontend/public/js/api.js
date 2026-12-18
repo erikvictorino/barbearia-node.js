@@ -55,17 +55,5 @@
     request,
   }
 
-  // Busca com fallback para os dados da prévia enquanto o back-end não tem a rota.
-  api.getOr = async function (path, fallback) {
-    try {
-      const dados = await api.get(path)
-      return dados === null || dados === undefined ? fallback : dados
-    } catch (erro) {
-      if (erro.status === 401) throw erro
-      window.__USANDO_PREVIA = true
-      return fallback
-    }
-  }
-
   window.api = api
 })()

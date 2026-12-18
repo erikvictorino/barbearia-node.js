@@ -518,25 +518,26 @@
     const pagina = document.body.dataset.page || ''
     const main = $('main')
     if (main) {
-      const comoLista = (valor, chave, fallback) => Array.isArray(valor) ? valor : (valor && Array.isArray(valor[chave]) ? valor[chave] : fallback)
+      // aceita a lista direto ou dentro de um envelope ({ servicos: [...] })
+      const comoLista = (valor, chave) => Array.isArray(valor) ? valor : (valor && Array.isArray(valor[chave]) ? valor[chave] : [])
+      // sem dados falsos: se a rota não responder, a tela mostra o estado vazio
+      const buscarLista = async (caminho, chave) => {
+        try { return comoLista(await window.api.get(caminho), chave) } catch (erro) { return [] }
+      }
       if (pagina === 'home') {
-        const respostaServicos = await window.api.getOr('/servicos', window.DEMO.servicos)
-        const servicos = comoLista(respostaServicos, 'servicos', window.DEMO.servicos)
-        const produtos = await window.api.getOr('/produtos', window.DEMO.produtos)
-        const fidelidade = await window.api.getOr('/fidelidade', window.DEMO.fidelidade)
+        const servicos = await buscarLista('/servicos', 'servicos')
+        const produtos = await buscarLista('/produtos', 'produtos')
+        let fidelidade = null
+        try { fidelidade = await window.api.get('/fidelidade') } catch (erro) { fidelidade = null }
         main.innerHTML = htmlServicos(servicos, user, isAdmin, fidelidade) + htmlProdutos(produtos, user, isAdmin)
       } else if (pagina === 'agendamento') {
-        const resposta = await window.api.getOr('/agendamentos', window.DEMO.agendamentos)
-        main.innerHTML = htmlAgendamentos(comoLista(resposta, 'agendamento', window.DEMO.agendamentos))
+        main.innerHTML = htmlAgendamentos(await buscarLista('/agendamentos', 'agendamento'))
       } else if (pagina === 'admin-agendamentos') {
-        const resposta = await window.api.getOr('/admin/agendamentos', window.DEMO.admin.agendamentos)
-        main.innerHTML = htmlAdminAgendamentos(comoLista(resposta, 'agendamentoAll', window.DEMO.admin.agendamentos))
+        main.innerHTML = htmlAdminAgendamentos(await buscarLista('/admin/agendamentos', 'agendamentoAll'))
       } else if (pagina === 'admin-clientes') {
-        const resposta = await window.api.getOr('/admin/clientes', window.DEMO.admin.clientes)
-        main.innerHTML = htmlClientes(comoLista(resposta, 'clientesAll', window.DEMO.admin.clientes))
+        main.innerHTML = htmlClientes(await buscarLista('/admin/clientes', 'clientesAll'))
       } else if (pagina === 'admin-pedidos') {
-        const resposta = await window.api.getOr('/admin/pedidos', window.DEMO.admin.pedidos)
-        main.innerHTML = htmlPedidos(comoLista(resposta, 'pedidos', window.DEMO.admin.pedidos))
+        main.innerHTML = htmlPedidos(await buscarLista('/admin/pedidos', 'pedidos'))
       }
     }
 

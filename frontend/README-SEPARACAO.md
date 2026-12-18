@@ -15,14 +15,14 @@ projeto-barbearia/
 └── frontend/    site estático
     ├── index.html, login.html, register.html, redefinir.html,
     │   reset-password.html, agendamento.html, carrinho.html, admin/*.html
-    ├── public/     css/, js/ (main.js + api.js/app.js/demo-data.js), imeg/
-    ├── server.js   servidor de desenvolvimento + API de prévia + proxy
+    ├── public/     css/, js/ (main.js + api.js + app.js), imeg/
+    ├── dev-server.js  servidor estático + proxy para o back-end (:3000)
     └── package.json
 ```
 
 Os `.handlebars`, a pasta `public/` do back e o `vercel.json` foram removidos — o back está
 sendo convertido para API e o front estático não depende mais de renderização no servidor.
-Quando as rotas `/api/*` estiverem prontas, rode `API_TARGET=backend npm start` em `frontend/`.
+O front não tem mais dados de demonstração: tudo vem do back. Suba os dois para navegar.
 
 Para subir o back: `cd backend && npm start` (porta 3000).
 
@@ -36,15 +36,10 @@ npm start
 Abra **http://localhost:5173**. O servidor:
 
 - serve os HTML/CSS/JS/imagens;
-- responde `/api/*` com uma **API de prévia** que usa os mesmos dados do banco atual
-  (serviços `teste`/`teste2`, produtos vazios, agendamentos vazios);
-- com `API_TARGET=backend npm start`, encaminha `/api/*` para o Express na porta 3000.
+- encaminha **todas** as chamadas `/api/*` para o back-end Express na porta 3000;
+- se o back estiver parado, responde `503 { message: "Back-end indisponível..." }`.
 
-Validei no navegador: home, login (com troca da navbar), agendamento completo e página de
-agendamentos — sem erros no console, visual idêntico ao original.
-
-> A API de prévia existe só para você ver o site funcionando enquanto o back não tem as
-> rotas JSON. Assim que elas existirem, rode com `API_TARGET=backend` e a prévia sai do caminho.
+> Não existe mais API de prévia nem dados falsos. O que aparece na tela é o que está no banco.
 
 ## Contrato que o front espera do back
 
@@ -100,8 +95,5 @@ status HTTP e corpo `{ message: "..." }` — o front mostra essa mensagem no `.f
    estático já lê `/api/fidelidade` e aplica o desconto na tela; sem essa parte do back, o
    desconto é só visual.
 10. A imagem `fundoBranco.jpg` virou `fundoBranco.jpeg` na versão nova — os CSS e o HTML
-    atualizados já usam o novo nome. Depois que tudo isso estiver pronto, a API de prévia
-    do `frontend/server.js` pode ser desligada.
-
-Depois que você aplicar isso, eu removo a API de prévia e deixo o front falando direto com
-o back real.
+    atualizados já usam o novo nome. ✅ A API de prévia e os dados de demonstração foram
+    removidos; o front fala direto com o back.

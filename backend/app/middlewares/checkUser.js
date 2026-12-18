@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken'
 import Cliente from '../models/Cliente.js'
 
 async function checkUser (req, res, next){
-    res.locals.user = null
+    req.user = null
     const token = req.cookies.token
 
     if(token){
@@ -18,8 +18,7 @@ async function checkUser (req, res, next){
                 res.clearCookie('token')
                 return next()
             }
-            res.locals.user = user
-            res.locals.isAdmin = user.tipo_usuario === 'admin'
+            req.user = user
         } catch (error) {
             console.log(error.message)
         }
