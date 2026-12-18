@@ -57,8 +57,8 @@ app.use(checkUser)
 // middleware para ROTAS
 app.use('/api', authRoutes)
 app.use('/api', homeRoutes)
-app.use('/', servicoRoutes)
-app.use('/', userRoutes)
+app.use('/api', servicoRoutes)
+app.use('/api', userRoutes)
 
 async function start(){
     try {

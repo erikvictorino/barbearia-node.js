@@ -1,14 +1,11 @@
 import Cliente from '../models/Cliente.js'
-
 export default class clienteController{
     static async clientesAll(req, res){
         try {
             const clientesAll = await Cliente.findAll({raw: true})
-            return res.render('admin/clientesAll', {clientesAll})
+            return res.status(200).json({clientesAll})
         } catch (error) {
-            req.flash('message', 'Erro interno')
-            return res.redirect('/')
+            return res.status(500).json({message: 'Erro interno'})
         }
     }
-
 }

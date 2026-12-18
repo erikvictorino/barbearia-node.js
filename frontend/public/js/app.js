@@ -548,7 +548,7 @@
 
     if (pagina === 'edit-servico' || pagina === 'edit-produto') {
       const id = params.get('id') || (location.pathname.match(/\/(\d+)/) || [])[1] || ''
-      const base = pagina === 'edit-servico' ? '/servicos/' : '/produtos/'
+      const base = pagina === 'edit-servico' ? '/admin/servicos/' : '/produtos/'
       try {
         const item = await window.api.get(base + encodeURIComponent(id))
         preencherEdicao(item)

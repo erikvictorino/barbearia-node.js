@@ -4,6 +4,6 @@ import Cliente from '../controllers/clienteController.js'
 import checkToken from '../middlewares/checkToken.js'
 import authorizeRoles from '../middlewares/checkFuncao.js'
 
-router.get('/clienteAll', checkToken, authorizeRoles('admin'), Cliente.clientesAll)
+router.get('/admin/clientes', checkToken, authorizeRoles('admin'), Cliente.clientesAll)
 
 export default router
