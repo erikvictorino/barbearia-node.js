@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://SEU-BACKEND.vercel.app/api/:path*"
+      "destination": "https://backend-edaxlufxb-etech3.vercel.app"
     },
     {
       "source": "/css/:path*",
